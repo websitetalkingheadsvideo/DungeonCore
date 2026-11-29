@@ -1,0 +1,12 @@
+{
+  "source_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v4-lower-wings.blend",
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v5-shoulder-fix.blend",
+  "fixes": [
+    "Shoulders/torso |x|<20, z 98-136: strip all wing_* weights; bind spine_04/05/clavicle",
+    "Wing skin only for |x|>=20 with upper/lower Y split",
+    "Flutter: wing_*_01 and *_04 locked; upper 02/03 on local Z; lower 05/06 on local X with higher amplitude",
+    "Removed lower-wing animation lag"
+  ],
+  "wing_weight_x_min_cm": 20.0,
+  "created": "2026-11-28"
+}

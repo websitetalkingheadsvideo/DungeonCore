@@ -1,0 +1,15 @@
+{
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v13-three-wings.blend",
+  "wing_tiers": {
+    "top": "z>125 -> wing_*_01-03",
+    "middle": "115<z<=125 and y<8 -> wing_*_01-03",
+    "bottom": "y>=8 and z<=125 OR z<=115 -> wing_*_04-06 only"
+  },
+  "animation": {
+    "top_middle_bones": "wing_*_02/_03 local Y",
+    "bottom_bones": "wing_*_04/_05/_06 local Z (0.35 rad peak)",
+    "roots": "wing_*_01 locked 0"
+  },
+  "fix": "Hanging lower membranes (y>=10, z 115-125) were on wing_01/02; moved to wing_04-06",
+  "created": "2026-11-28"
+}

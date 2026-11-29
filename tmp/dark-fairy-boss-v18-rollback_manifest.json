@@ -1,0 +1,7 @@
+{
+  "task": "rollback failed wing rig / weight passes",
+  "canonical_original": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Failry_Boss_v2.blend",
+  "rollback_open_in_blender": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v18-restored-original.blend",
+  "note": "v2 was never modified during wing work; v18 is a byte-identical working copy after open+save. Use v2 or v18 — not v3–v17.",
+  "abandoned_versions": "v3-wing-rig through v17-limb-sides"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "hub-fan wing rig per user diagram",
+  "parent": "Dark_Fairy_Boss_v18-restored-original.blend",
+  "output": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v19-hub-fan-rig.blend",
+  "hierarchy_per_side": [
+    "spine_05 -> wing_{l|r}_hub (spine to dorsal shoulder)",
+    "wing_*_hub -> wing_*_{top|mid|bot} (fan, free roots at hub tail)"
+  ],
+  "weighting": "Manual REPLACE per Blender manual; no Armature Deform auto-weights",
+  "blender_manual_context7": [
+    "Empty vertex groups + manual weights recommended over automatic for overlaps",
+    "One parent bone can have multiple child chains (fan)",
+    "Bone parenting: only assigned verts follow that bone"
+  ],
+  "notes": "No wing-specific chapter in Blender manual — standard armature/weight paint workflow",
+  "audit": {
+    "R_wing_shell": "100% dominant wing_* (30864 verts)"
+  },
+  "animation": "wing_idle_flutter 1-48, local Y sin flap; top/mid/bot phase-offset"
+}

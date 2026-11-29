@@ -1,0 +1,18 @@
+{
+  "task": "dark-fairy-boss wing isolation + limb restore",
+  "parent": "Dark_Fairy_Boss_v15-arm-free.blend",
+  "output": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v17-limb-sides.blend",
+  "intermediate": "Dark_Fairy_Boss_v16-arm-limb-restore.blend",
+  "changes": [
+    "v16: strip wing from arm corridor; restore ~128k spine/thigh verts to nearest same-side limb bones",
+    "v17: fix cross-side finger weights; mid-wing hull forced to wing_*_02/03",
+    "Re-assigned wing_idle_flutter on armature"
+  ],
+  "audits_v17": {
+    "R_hand": "0 wing; clavicle_r dominant (y<12 hand band)",
+    "R_forearm": "cc_base_r_upperarmtwist01 after forearm pass",
+    "R_mid_hull": "wing_r_02 dominant",
+    "wing_r_02_pose_probe_delta": "~2.3e-5 on forearm sample vert",
+    "flutter_motion_scan": "timeout on full mesh; action wing_idle_flutter assigned"
+  }
+}

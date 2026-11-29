@@ -1,0 +1,14 @@
+{
+  "source_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v6-flap-axis-fix.blend",
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v7-sync-flap.blend",
+  "animation": {
+    "action": "wing_idle_flutter",
+    "driven_bones": ["wing_*_02", "wing_*_03", "wing_*_04", "wing_*_05", "wing_*_06"],
+    "locked_bones": ["wing_*_01"],
+    "axis": "rotation_euler Y",
+    "sync": "identical angle per side on same frames (left +, right -)",
+    "peak_rad": 0.2,
+    "trough_rad": -0.15
+  },
+  "created": "2026-11-28"
+}

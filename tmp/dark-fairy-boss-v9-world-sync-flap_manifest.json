@@ -1,0 +1,10 @@
+{
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v9-world-sync-flap.blend",
+  "animation": {
+    "action": "wing_idle_flutter",
+    "method": "Apply identical armature-space rotation about +Z to all wing_*_02..06; paired L+/R- at peak so both wings move same world direction",
+    "peak": {"left_rad": 0.22, "right_rad": -0.22},
+    "locked": ["wing_*_01"]
+  },
+  "created": "2026-11-28"
+}

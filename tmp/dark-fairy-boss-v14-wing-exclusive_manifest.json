@@ -1,0 +1,8 @@
+{
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v14-wing-exclusive.blend",
+  "problem": "Bottom-wing rule (y>=8) weighted entire upper arms; wing_l/r_04 dominated ~18k arm verts each",
+  "rule": "Wing bones may affect ONLY wing hull verts; hard forbid zone |x|<58, y<22, z 98-132 (arms/shoulders)",
+  "audit_arm_zone_wing_influence": 0,
+  "wing_hull": "|x|>=34, not in forbid zone, tier by y/z as v13",
+  "created": "2026-11-28"
+}

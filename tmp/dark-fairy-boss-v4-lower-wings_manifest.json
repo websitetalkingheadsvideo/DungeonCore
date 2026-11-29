@@ -1,0 +1,25 @@
+{
+  "source_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v3-wing-rig.blend",
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v4-lower-wings.blend",
+  "mesh": "dark_fairy_queen",
+  "armature": "Armature",
+  "wing_bones": {
+    "upper_parent": "spine_05",
+    "upper": ["wing_l_01", "wing_l_02", "wing_l_03", "wing_r_01", "wing_r_02", "wing_r_03"],
+    "lower_parent": "spine_04",
+    "lower": ["wing_l_04", "wing_l_05", "wing_l_06", "wing_r_04", "wing_r_05", "wing_r_06"]
+  },
+  "lower_weight_selection": {
+    "y_min": 7.5,
+    "z_range_cm": [94.0, 126.0],
+    "abs_x_min_cm": 22.0,
+    "segment_abs_x_cm": [26.0, 48.0]
+  },
+  "animation": {
+    "action": "wing_idle_flutter",
+    "frames": "1-336",
+    "flap_axis": "rotation_euler Z",
+    "lower_lag_frames": 4
+  },
+  "created": "2026-11-28"
+}

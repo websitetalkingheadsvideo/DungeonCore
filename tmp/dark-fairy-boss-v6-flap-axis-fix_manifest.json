@@ -1,0 +1,14 @@
+{
+  "source_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v5-shoulder-fix.blend",
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v6-flap-axis-fix.blend",
+  "fixes": {
+    "upper_mid_twist": "wing_*_02/_03 flutter on rotation_euler Y (not Z)",
+    "lower_no_motion": "Animate wing_*_04/_05/_06 on rotation_euler Z; _04 was locked in v5 but carries most lower membrane",
+    "root_lock": "wing_*_01 only remains locked for shoulder"
+  },
+  "validation_mm_at_frame_11": {
+    "middle_wing_vert": 23.3,
+    "lower_wing_vert": 82.4
+  },
+  "created": "2026-11-28"
+}

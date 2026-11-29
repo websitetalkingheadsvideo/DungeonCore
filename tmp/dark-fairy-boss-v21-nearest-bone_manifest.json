@@ -1,0 +1,15 @@
+{
+  "task": "fix 2-of-3 wings + visible seam",
+  "parent": "Dark_Fairy_Boss_v19-hub-fan-rig.blend",
+  "output": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v21-nearest-bone.blend",
+  "root_causes": [
+    "wing_*_hub had weights but 0° keys → frozen wedge vs moving neighbors (seam at ~|x|=40)",
+    "Hard Z/Y tier planes split mid pair to almost nothing; top/bot met on a line"
+  ],
+  "fixes": [
+    "hub use_deform=false, zero hub weights",
+    "Assign top/mid/bot by nearest bone segment (no plane cuts)",
+    "Strip arm-twist on outer membrane"
+  ],
+  "tier_verts_example_R": { "top": 27176, "mid": 8262, "bot": 12138 }
+}

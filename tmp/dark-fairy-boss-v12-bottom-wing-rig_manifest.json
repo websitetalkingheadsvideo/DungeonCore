@@ -1,0 +1,10 @@
+{
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v12-bottom-wing-rig.blend",
+  "weight_rule": {
+    "top_middle_wings": "wing_*_01-03 only for |x|>=20 and z>115",
+    "bottom_wings": "wing_*_04-06 only for |x|>=20 and 94<=z<=115",
+    "no_cross_tier": "middle bones cannot influence bottom band; stripped arm twists in bottom band"
+  },
+  "animation": "unchanged wing_idle_flutter from v10/v6 (drives 02-06)",
+  "created": "2026-11-28"
+}

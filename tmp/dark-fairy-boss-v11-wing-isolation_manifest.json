@@ -1,0 +1,16 @@
+{
+  "source_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v10-restored-from-v6.blend",
+  "output_blend": "imports/hi3d/Dark-fairy-Boss/exports/Dark_Fairy_Boss_v11-wing-isolation.blend",
+  "weight_rules": {
+    "volumes": {
+      "upper_L": "x<=-20, y<7.5, z 105-152 -> wing_l_01..03",
+      "upper_R": "x>=20, y<7.5, z 105-152 -> wing_r_01..03",
+      "lower_L": "x<=-20, y>=7.5, z 94-126 -> wing_l_04..06",
+      "lower_R": "x>=20, y>=7.5, z 94-126 -> wing_r_04..06",
+      "torso": "|x|<20, z 98-136 -> spine/clavicle only"
+    },
+    "assignment": "nearest wing bone segment; one bone at weight 1.0; stripped orphan wing weights elsewhere"
+  },
+  "bleed_audit_after": "0 cross-side / cross-tier / torso-on-wing issues",
+  "created": "2026-11-28"
+}
