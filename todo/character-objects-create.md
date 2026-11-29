@@ -62,7 +62,7 @@ See [Monsters-11-23-26.md](./Monsters-11-23-26.md) per family. Workers need `Wor
 | `Invader.Mage.Phase` | Phase | `/Game/Invaders/ParagonPhase` | `/Game/Invaders/ParagonPhase` · guess_path |
 | `Invader.Mage.Wraith` | Wraith | `/Game/Invaders/ParagonWraith` | `/Game/Invaders/ParagonWraith` · guess_path |
 | `Invader.Tank.Greystone` | Greystone | `/Game/Invaders/ParagonGreystone` | `/Game/Invaders/ParagonGreystone` · guess_path |
-| `Invader.Tank.Rampage` | Rampage | `/Game/Invaders/ParagonRampage` | `/Game/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage` · guess_path |
+| `Invader.Tank.Rampage` | Rampage | `/Game/Invaders/ParagonRampage` | `/Game/Invaders/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage` · guess_path |
 | `Invader.Tank.Riktor` | Riktor | `/Game/Invaders/ParagonRiktor` | `/Game/Invaders/ParagonRiktor` · guess_path |
 | `Invader.Tank.Steel` | Steel | `/Game/Invaders/ParagonSteel` | `/Game/Invaders/ParagonSteel` · guess_path |
 

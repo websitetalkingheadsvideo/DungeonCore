@@ -155,7 +155,7 @@ DEFENDER_FAMILIES: dict[str, dict[str, str]] = {
         "Minion": "/Game/Monsters/Mutants/Minion/Mutant_Minion_Unreal",
         "Elite": "/Game/Monsters/Mutants/mutant_worker_v2",
         "Boss": "/Game/Monsters/Mutants/Boss/Mutant_Boss",
-        "Hero": "/Game/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage",
+        "Hero": "/Game/Invaders/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage",
     },
 }
 
@@ -821,7 +821,7 @@ def _wanderer_common_sheet() -> dict[str, Any]:
 
 def paragon_mesh_guess(paragon_ref: str) -> str:
     if paragon_ref == "Rampage":
-        return "/Game/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage"
+        return "/Game/Invaders/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage"
     slug = paragon_ref.replace(" ", "").replace(".", "")
     return f"/Game/Invaders/Paragon{slug}"
 
@@ -1931,7 +1931,7 @@ def main() -> None:
         invader_sheet("Invader.GothicKnight.Common", "Bruiser", "Gothic Knight", "/Game/Invaders/GKnight/Meshes/SK_GothicKnight_VA", line="Common"),
         invader_sheet("Invader.Champion.Terra", "Champion", "Terra", "/Game/Invaders/ParagonTerra", line="Paragon", paragon_ref="Terra", ref_tier="Veteran"),
         invader_sheet("Invader.Tank.Greystone", "Tank", "Greystone", "/Game/Invaders/ParagonGreystone", line="Paragon", paragon_ref="Greystone", ref_tier="Veteran"),
-        invader_sheet("Invader.Tank.Rampage", "Tank", "Rampage", "/Game/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage", line="Paragon", paragon_ref="Rampage", ref_tier="Veteran"),
+        invader_sheet("Invader.Tank.Rampage", "Tank", "Rampage", "/Game/Invaders/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage", line="Paragon", paragon_ref="Rampage", ref_tier="Veteran"),
         invader_sheet("Invader.Bruiser.Kwang", "Bruiser", "Kwang", "/Game/Invaders/ParagonKwang", line="Paragon", paragon_ref="Kwang", ref_tier="Standard"),
         invader_sheet("Invader.Mage.Phase", "Mage", "Phase", "/Game/Invaders/ParagonPhase", line="Paragon", paragon_ref="Phase", ref_tier="Standard"),
         invader_sheet("Invader.Mage.Aurora", "Mage", "Aurora", "/Game/Invaders/ParagonAurora", line="Paragon", paragon_ref="Aurora", ref_tier="Standard"),

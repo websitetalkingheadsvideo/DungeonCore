@@ -2158,7 +2158,7 @@
       "FamilyId": "Mutants",
       "Tier": "Hero",
       "DisplayName": "Rampage",
-      "MeshRef": "/Game/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage",
+      "MeshRef": "/Game/Invaders/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage",
       "StatSource": "ParagonWiki",
       "ReferenceTier": "Veteran",
       "Vitals": {
@@ -3087,7 +3087,7 @@
       "EntityKind": "Invader",
       "ArchetypeId": "Tank",
       "DisplayName": "Rampage",
-      "MeshRef": "/Game/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage",
+      "MeshRef": "/Game/Invaders/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
       "ReferenceTier": "Veteran",
