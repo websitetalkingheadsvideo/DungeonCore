@@ -29,12 +29,14 @@ description: Finish the git pipeline — commit if needed, then push. Never depl
 2. `git status -sb` (or `git status --short --branch`).
 3. `git --no-pager diff --stat` (optional: last ~40 lines of diff if diagnosing).
 4. **If working tree is dirty** (unstaged and/or untracked and/or staged but uncommitted):
-   - `git add -A`
+   - Every untracked path must be **tracked or deleted** before you finish — never left as `??`. See [next-no-untracked.mdc](../rules/next-no-untracked.mdc).
+   - Default: `git add -A` (do not selectively skip).
+   - If something must not enter the repo: **delete it** or add a **`.gitignore`** entry in this same `/next`, then re-stage.
    - `git commit -m "<short message>"` — message should reflect what changed (e.g. `chore: create-canvas upload flow` or `fix: …`). If many unrelated areas, `chore: workspace sync` is acceptable for this command.
 5. **`git fetch origin`** — refresh remote refs before rebase and push.
 6. **If behind remote and push would non-fast-forward:** `git pull --rebase` (resolve if needed; if messy, stop and report).
 7. **`git push`** — run it. Report success or the exact error (rejected, no upstream, auth).
-8. Final `git status -sb` to confirm clean and synced (or ahead/behind as appropriate).
+8. Final `git status -sb` to confirm **no `??` lines**, clean working tree, and synced (or ahead/behind as appropriate). If any `??` remain, `/next` failed — fix before reporting success.
 
 ## When not to push
 
@@ -59,4 +61,5 @@ If push **succeeded**, say so explicitly (`git push` OK + final `git status -sb`
 
 - Refuse `git push` for this command.
 - Run Pair deploy as part of `/next`.
+- Leave untracked (`??`) files after `/next` — delete them, track them, or `.gitignore` them.
 - Waste the user's time on normal Windows CRLF noise unless it **blocked** commit/push.

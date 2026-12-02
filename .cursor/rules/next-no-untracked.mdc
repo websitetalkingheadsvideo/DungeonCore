@@ -1,0 +1,27 @@
+---
+description: /next must leave zero untracked files — delete or track, never skip
+alwaysApply: true
+---
+
+# `/next` — no untracked leftovers
+
+Hard user rule: after `/next` finishes successfully, `git status` must show **no `??` untracked paths**.
+
+## Required
+
+- On `/next`, every untracked path is either **tracked** (`git add -A` + commit) or **deleted** before you finish. No third option.
+- Do **not** selectively skip paths because they look like junk, scratch, calibration, screenshots, large binaries, or “not real work.”
+- Final check: `git status -sb` with **zero** `??` lines. If any remain, `/next` is not done.
+
+## Allowed ways to keep something out of the repo
+
+1. **Delete it** from disk in that same `/next`, or
+2. **`.gitignore` it** (commit the ignore rule in that same `/next`) so it stops appearing as untracked.
+
+Silent “left untracked on purpose” is forbidden.
+
+## Forbidden
+
+- Ending `/next` with leftover `??` paths
+- Staging only “meaningful” files while other untracked paths remain
+- Asking the user whether to skip after the fact instead of delete-or-track
