@@ -67,6 +67,8 @@ Effect tags and tuning rules: [Invader archetype kits (2 actives)](#invader-arch
 | `Tier` | enum | Worker, Minion, Elite, Boss, Hero | — |
 | `ArchetypeId` | enum | **Required** — combat role + two-actives template ([summary](#invader-archetypes--two-skills-summary)) | **Required** — same enum |
 | `DisplayName` | text | Player-facing name | Party-facing name |
+| `Tagline` | text | One-line flavor under the header (gallery / inspect) | Same |
+| `ShortDescription` | text | 1–2 sentence blurb for the inspect panel | Same |
 | `MeshRef` | soft path | From [Monsters.md](./Monsters.md) | From intruder table |
 | `ParagonRef` | optional name | e.g. `Sevarog` for Hero | e.g. `Greystone` |
 | `InvaderLine` | enum | — | `Common` \| `Paragon` (surface raids only) |
@@ -87,6 +89,24 @@ When `ParagonRef` is set, **overview ratings** and **vitals** are **derived** fr
 | Hero | **Explicit** | Paragon Hero: match kit (e.g. Sevarog → **Tank**, The Fey → **Mage**, Narbash → **Cleric**). |
 
 JSON defaults: [defenderArchetypeDefaultsByTier](../Data/character-sheets.json) in [character-sheets.json](../Data/character-sheets.json).
+
+---
+
+## Inspect / gallery panel (viewport)
+
+Compact sheet docked **beside** the selected mesh (prototype: `L_MonsterTierGallery`, key **I** — see [TODO.md](../TODO.md) Gallery inspect sheet). Not a full-screen takeover.
+
+| Order | Section | Source |
+| --- | --- | --- |
+| 1 | Header | `SheetId` · `ArchetypeId` (optional subtitle: `DisplayName`) |
+| 2 | **Tagline** | `Tagline` |
+| 3 | **Short Description** | `ShortDescription` |
+| 4 | **Vitals** | `Vitals` |
+| 5 | **Ratings** | `Ratings` (1–10 chips) |
+| 6 | **Abilities** | Primary / Secondary from `Abilities[]` |
+| 7 | **Knowledges** | `StartingKnowledgeTags` — **hide** when empty |
+
+Defender rows for the six gallery families ship drafted `Tagline` / `ShortDescription`. Invader rows may be `""` until authored.
 
 ---
 
@@ -386,11 +406,14 @@ Optional fields on `EntityKind == Defender`:
 ## Implementation checklist
 
 - [x] `UDungeonCharacterSheetData` + `UCharacterSheetSubsystem` + runtime components — see [tmp/character-sheet-ue-system.md](../tmp/character-sheet-ue-system.md)
+- [x] `Tagline` + `ShortDescription` on schema + JSON (30 gallery defenders drafted; invaders stubbed)
+- [ ] Gallery / inspect panel live on `L_MonsterTierGallery` (**I** key) — C++ widget + subsystem ported into live module; needs Live Coding / editor compile then [patch-gallery-inspect-i-v1.py](../tmp/patch-gallery-inspect-i-v1.py)
 - [ ] `UDungeonMonsterDefinition` : sheet + `FamilyId` + `Tier`
 - [ ] `UInvaderDefinition` : sheet + behavior block from Invaders.md
 - [ ] One CSV/DT per family tier + invader archetype; Paragon rows automated from wiki template later
 - [ ] Combat component reads vitals; GAS or simple cooldown map for `Abilities[]`
 - [ ] Document chosen scalars in C++ or `DefaultGame.ini` after anchor test
+- [ ] Draft `Tagline` / `ShortDescription` for invader sheets (Common + Paragon)
 
 ---
 

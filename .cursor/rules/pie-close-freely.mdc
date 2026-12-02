@@ -1,0 +1,19 @@
+---
+description: If PIE is open and you need it closed, stop it immediately — do not ask or stall.
+alwaysApply: true
+---
+
+# PIE — just close it
+
+If Play-In-Editor (PIE) is running and it blocks what you need (Live Coding Cmd focus, Slate/MCP on the editor, asset capture, compile, viewport work, etc.):
+
+1. **Stop PIE immediately** via Unreal MCP (`EditorToolset.EditorAppToolset.StopPIE`) or the equivalent editor API.
+2. **Do not ask** the user for permission.
+3. **Do not** treat PIE focus as a reason to stall, skip Live Coding, or demand an editor restart.
+4. Leave the **editor** open so the user can verify; only stop the play session.
+
+```
+✅ IsPIERunning → true → StopPIE → continue the task
+❌ "PIE has focus, please stop it" / waiting on the user
+❌ Closing or killing the whole Unreal Editor just to clear PIE
+```

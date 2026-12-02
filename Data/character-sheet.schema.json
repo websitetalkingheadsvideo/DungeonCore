@@ -15,8 +15,16 @@
     "Abilities"
   ],
   "properties": {
-    "SheetId": { "type": "string", "minLength": 1 },
-    "EntityKind": { "enum": ["Defender", "Invader"] },
+    "SheetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "EntityKind": {
+      "enum": [
+        "Defender",
+        "Invader"
+      ]
+    },
     "FamilyId": {
       "enum": [
         "Orcs",
@@ -29,7 +37,13 @@
       ]
     },
     "Tier": {
-      "enum": ["Worker", "Minion", "Elite", "Boss", "Hero"]
+      "enum": [
+        "Worker",
+        "Minion",
+        "Elite",
+        "Boss",
+        "Hero"
+      ]
     },
     "ArchetypeId": {
       "enum": [
@@ -47,15 +61,42 @@
         "Scout"
       ]
     },
-    "DisplayName": { "type": "string" },
-    "MeshRef": { "type": "string" },
-    "ParagonRef": { "type": "string" },
-    "InvaderLine": { "enum": ["Common", "Paragon"] },
+    "DisplayName": {
+      "type": "string"
+    },
+    "Tagline": {
+      "type": "string",
+      "description": "One-line flavor under the header (gallery / inspect panel)."
+    },
+    "ShortDescription": {
+      "type": "string",
+      "description": "1–2 sentence blurb for the inspect panel."
+    },
+    "MeshRef": {
+      "type": "string"
+    },
+    "ParagonRef": {
+      "type": "string"
+    },
+    "InvaderLine": {
+      "enum": [
+        "Common",
+        "Paragon"
+      ]
+    },
     "StatSource": {
-      "enum": ["ParagonWiki", "TierBaseline", "HandTuned"]
+      "enum": [
+        "ParagonWiki",
+        "TierBaseline",
+        "HandTuned"
+      ]
     },
     "ReferenceTier": {
-      "enum": ["Fodder", "Standard", "Veteran"]
+      "enum": [
+        "Fodder",
+        "Standard",
+        "Veteran"
+      ]
     },
     "Vitals": {
       "type": "object",
@@ -71,17 +112,53 @@
         "AbilityDefense"
       ],
       "properties": {
-        "MaxHealth": { "type": "number", "minimum": 0 },
-        "HealthRegenPerSec": { "type": "number", "minimum": 0 },
-        "MoveSpeed": { "type": "number", "minimum": 0 },
-        "BasicDamage": { "type": "number", "minimum": 0 },
-        "AttackPeriod": { "type": "number", "exclusiveMinimum": 0 },
-        "CleavePct": { "type": "number", "minimum": 0, "maximum": 1 },
-        "BasicAffinity": { "enum": ["Physical", "Energy"] },
-        "BasicDefense": { "type": "number", "minimum": 0 },
-        "AbilityDefense": { "type": "number", "minimum": 0 },
-        "MaxStamina": { "type": "number", "minimum": 0 },
-        "StaminaRegenPerSec": { "type": "number", "minimum": 0 }
+        "MaxHealth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "HealthRegenPerSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "MoveSpeed": {
+          "type": "number",
+          "minimum": 0
+        },
+        "BasicDamage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "AttackPeriod": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "CleavePct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "BasicAffinity": {
+          "enum": [
+            "Physical",
+            "Energy"
+          ]
+        },
+        "BasicDefense": {
+          "type": "number",
+          "minimum": 0
+        },
+        "AbilityDefense": {
+          "type": "number",
+          "minimum": 0
+        },
+        "MaxStamina": {
+          "type": "number",
+          "minimum": 0
+        },
+        "StaminaRegenPerSec": {
+          "type": "number",
+          "minimum": 0
+        }
       },
       "additionalProperties": false
     },
@@ -94,53 +171,122 @@
         "Mobility"
       ],
       "properties": {
-        "BasicDamage": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "AbilityDamage": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "Durability": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "Mobility": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "Intelligence": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "Wisdom": { "type": "integer", "minimum": 1, "maximum": 10 },
-        "Agility": { "type": "integer", "minimum": 1, "maximum": 10 }
+        "BasicDamage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "AbilityDamage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "Durability": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "Mobility": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "Intelligence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "Wisdom": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "Agility": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
       },
       "additionalProperties": false
     },
     "Abilities": {
       "type": "array",
-      "items": { "$ref": "#/$defs/Ability" },
+      "items": {
+        "$ref": "#/$defs/Ability"
+      },
       "minItems": 0,
       "maxItems": 4
     },
-    "ExpeditionGear": { "$ref": "#/$defs/ExpeditionGear" },
-    "InvaderBehavior": { "$ref": "#/$defs/InvaderBehavior" },
-    "DefenderAI": { "$ref": "#/$defs/DefenderAI" },
+    "ExpeditionGear": {
+      "$ref": "#/$defs/ExpeditionGear"
+    },
+    "InvaderBehavior": {
+      "$ref": "#/$defs/InvaderBehavior"
+    },
+    "DefenderAI": {
+      "$ref": "#/$defs/DefenderAI"
+    },
     "StartingKnowledgeTags": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "MeshPipeline": {
-      "enum": ["Hi3D", "Fab", "ParagonVault", "InUE"]
+      "enum": [
+        "Hi3D",
+        "Fab",
+        "ParagonVault",
+        "InUE"
+      ]
     },
-    "MeshTargetPath": { "type": "string" },
+    "MeshTargetPath": {
+      "type": "string"
+    },
     "PartyTemplates": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "minItems": 1
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "EntityKind": { "const": "Invader" } } },
-      "then": {
-        "required": ["InvaderLine", "InvaderBehavior"],
+      "if": {
         "properties": {
-          "Abilities": { "minItems": 2, "maxItems": 2 }
+          "EntityKind": {
+            "const": "Invader"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "InvaderLine",
+          "InvaderBehavior"
+        ],
+        "properties": {
+          "Abilities": {
+            "minItems": 2,
+            "maxItems": 2
+          }
         }
       }
     },
     {
-      "if": { "properties": { "EntityKind": { "const": "Defender" } } },
+      "if": {
+        "properties": {
+          "EntityKind": {
+            "const": "Defender"
+          }
+        }
+      },
       "then": {
-        "required": ["FamilyId", "Tier", "DefenderAI"]
+        "required": [
+          "FamilyId",
+          "Tier",
+          "DefenderAI"
+        ]
       }
     }
   ],
@@ -158,20 +304,48 @@
         "EffectTags"
       ],
       "properties": {
-        "AbilityId": { "type": "string" },
-        "Slot": {
-          "enum": ["Passive", "Primary", "Secondary", "Ultimate"]
+        "AbilityId": {
+          "type": "string"
         },
-        "DisplayName": { "type": "string" },
-        "DamageType": { "enum": ["None", "Basic", "Ability"] },
-        "BaseDamage": { "type": "number", "minimum": 0 },
-        "CooldownSec": { "type": "number", "minimum": 0 },
-        "RangeUU": { "type": "number", "minimum": 0 },
+        "Slot": {
+          "enum": [
+            "Passive",
+            "Primary",
+            "Secondary",
+            "Ultimate"
+          ]
+        },
+        "DisplayName": {
+          "type": "string"
+        },
+        "DamageType": {
+          "enum": [
+            "None",
+            "Basic",
+            "Ability"
+          ]
+        },
+        "BaseDamage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "CooldownSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "RangeUU": {
+          "type": "number",
+          "minimum": 0
+        },
         "EffectTags": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
-        "ParagonAbilityKey": { "type": "string" }
+        "ParagonAbilityKey": {
+          "type": "string"
+        }
       },
       "additionalProperties": false
     },
@@ -185,11 +359,22 @@
         "HasSustainedFlight"
       ],
       "properties": {
-        "HasRope": { "type": "boolean" },
-        "RopeLengthUU": { "type": "number", "minimum": 0 },
-        "HasLockpick": { "type": "boolean" },
-        "CanClimbWalls": { "type": "boolean" },
-        "HasSustainedFlight": { "type": "boolean" }
+        "HasRope": {
+          "type": "boolean"
+        },
+        "RopeLengthUU": {
+          "type": "number",
+          "minimum": 0
+        },
+        "HasLockpick": {
+          "type": "boolean"
+        },
+        "CanClimbWalls": {
+          "type": "boolean"
+        },
+        "HasSustainedFlight": {
+          "type": "boolean"
+        }
       },
       "additionalProperties": false
     },
@@ -204,28 +389,90 @@
         "LootGreed"
       ],
       "properties": {
-        "Caution": { "type": "number", "minimum": 0, "maximum": 1 },
-        "CohesionBias": { "type": "number", "minimum": -1, "maximum": 1 },
-        "FollowerWeight": { "type": "number", "minimum": 0, "maximum": 1 },
-        "HelperWeight": { "type": "number", "minimum": 0, "maximum": 1 },
-        "ScoutRating": { "type": "number", "minimum": 0, "maximum": 1 },
-        "LootGreed": { "type": "number", "minimum": 0, "maximum": 1 }
+        "Caution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "CohesionBias": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "FollowerWeight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "HelperWeight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ScoutRating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "LootGreed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       },
       "additionalProperties": false
     },
     "DefenderAI": {
       "type": "object",
       "properties": {
-        "WorkerRole": { "enum": ["None", "Dig", "Build", "Both"] },
-        "AggroStyle": { "enum": ["Guard", "Chase", "Stationary"] },
-        "LeashRadiusUU": { "type": "number", "minimum": 0 },
-        "PreferredRange": { "enum": ["Melee", "Short", "Long"] },
-        "UsesParagonAnimSet": { "type": "boolean" },
-        "IntruderResponse": { "enum": ["Fight", "Flee", "Hold"] },
-        "FleeOnRaidIntel": { "type": "boolean" },
-        "HarassInvaders": { "type": "boolean" },
-        "PackTactics": { "type": "boolean" },
-        "ChaseInjuredTargetsOnly": { "type": "boolean" },
+        "WorkerRole": {
+          "enum": [
+            "None",
+            "Dig",
+            "Build",
+            "Both"
+          ]
+        },
+        "AggroStyle": {
+          "enum": [
+            "Guard",
+            "Chase",
+            "Stationary"
+          ]
+        },
+        "LeashRadiusUU": {
+          "type": "number",
+          "minimum": 0
+        },
+        "PreferredRange": {
+          "enum": [
+            "Melee",
+            "Short",
+            "Long"
+          ]
+        },
+        "UsesParagonAnimSet": {
+          "type": "boolean"
+        },
+        "IntruderResponse": {
+          "enum": [
+            "Fight",
+            "Flee",
+            "Hold"
+          ]
+        },
+        "FleeOnRaidIntel": {
+          "type": "boolean"
+        },
+        "HarassInvaders": {
+          "type": "boolean"
+        },
+        "PackTactics": {
+          "type": "boolean"
+        },
+        "ChaseInjuredTargetsOnly": {
+          "type": "boolean"
+        },
         "InjuredTargetHpPct": {
           "type": "number",
           "minimum": 0,
