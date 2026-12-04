@@ -12,6 +12,10 @@ Companion to [Random Events.md](../Random%20Events.md). Build order: [todo/rando
 - [x] **Randomness is the one chaos knob** — event roll frequency *and* Hero spawn rate (corrected 3 Dec 2026; docs previously had them as separate settings)
 - [x] No separate Random Events tier; `RandomEventsTier` retired
 - [x] Independent of Map Size and Difficulty / Crisis Discipline
+- [x] **Roll model approved** 3 Dec 2026 — fixed tick, roll at Randomness chance, blocked rolls skipped not banked
+- [x] **Targeting + camera model approved** 3 Dec 2026 — fixed / computed / none, resolve before announce, no camera steal on instant events
+- [x] **Dungeon Tier approved** 3 Dec 2026 — tier 0–4 from rooms OR core level, `minTier`/`maxTier`, three rate ramps
+- [x] **events.json is the catalog of record** — markdown tables mirror it
 - [ ] Playtest roll chances (10 / 20 / 40% per 2 min tick)
 - [ ] Playtest min distances (entrance ≥8, interior ≥5)
 - [ ] Choice slate: confirm soft-pause vs hard pause
@@ -51,7 +55,13 @@ Companion to [Random Events.md](../Random%20Events.md). Build order: [todo/rando
 - [ ] Event catalog data + first-pass pool
 - [ ] Will delivery + fused warning path
 - [ ] Choice slate
-- [ ] Scaling by dug fraction × core level
+- [ ] Scaling by dug fraction × core level (effect size)
+- [ ] **Dungeon Tier 0–4** from rooms built OR core level, whichever first
+- [ ] `minTier` / `maxTier` gate per event; retired events leave the deck
+- [ ] Roll-rate multiplier by tier (0 / .5 / .75 / 1 / 1)
+- [ ] Bane share cap by tier (0 / 20 / 35 / 50 / 50%)
+- [ ] Bane cooldown + max-banes-in-a-row by tier
+- [ ] Playtest tier thresholds (2 / 6 / 15 / 30 rooms)
 - [ ] Scout party → Invaders intel hook
 - [ ] Target queries: `DigFront`, `Worker`, `Room`, `Tunnel:Connecting`, `Item:*`, `Entrance`, `CoreRing`, `Location:*`, `FogEdge`, `Deepest`, `Owner`, `None`
 - [ ] Resolve target **before** announce; empty resolve discards the roll

@@ -49,7 +49,7 @@ A roll blocked by a gate (tutorial, core defense, active event, cooldown) is
 - **One at a time.** No stacking; a short cooldown follows each event.
 - **No streaks.** Never more than two bad events in a row; the next one is good or neutral/choice.
 - **Never fatal.** A bad event can hurt, but can't destroy the core on its own.
-- **Scales with the dungeon.** Rewards and threats grow with **dug fraction × core level**, so late events still matter. Map Size alone does not buff events (a Large undug mountain is not “harder events”).
+- **Scales with the dungeon.** Two separate things scale: **which events are in the deck** (Dungeon Tier, below) and **how big the effect is** (`ScaleBy`, dug fraction × core level). Map Size alone does neither — a Large undug mountain is not “harder events”.
 - **Biome-aware.** Some events only happen in certain biomes (see Event pool).
 - **Map Size is a separate knob.** A Large undug mountain is not "harder events"; bounds and location counts don't touch the roll.
 
@@ -58,6 +58,60 @@ A roll blocked by a gate (tutorial, core defense, active event, cooldown) is
 - [Will](./Will.md) announces each event with one telemetry ping: **what** happened, **why it matters**, **where** — see [Where it happens](#where-it-happens--target-and-camera) for how the place is chosen and what the camera does.
 - Bad events with a fuse (e.g. a monster pack approaching) get a short warning first, using Will's scout sense one room ahead.
 - Choice events open a small slate (no full-screen modal). **Lean:** soft-pause / slow-mo briefly; hard pause remains open if playtest hates soft-pause.
+
+## Scaling up — Dungeon Tier
+
+A dungeon two rooms old should not take two banes back to back. The gate for
+that is **Dungeon Tier**, and the thing to get right is what measures it.
+
+**Not clock time.** Minutes elapsed punishes a careful player and rewards one
+who rushes, and it says nothing about whether the dungeon can absorb a hit. Tier
+is derived from what the dungeon **is**:
+
+| Tier | Name | Rooms built | or Core level | What opens |
+| ---: | --- | ---: | ---: | --- |
+| **0** | Seed | 0 | 1 | Tutorial unfinished or under 2 rooms — **no events at all** |
+| **1** | Burrow | 2 | 1 | First events: small boons, soft banes |
+| **2** | Warren | 6 | 2 | Real threats; placed items now exist to break |
+| **3** | Hold | 15 | 3 | Full pool; early trinket boons retire |
+| **4** | Deep | 30 | 4 | Late pool at full rate |
+
+**Either column qualifies**, whichever is reached first, so a deep narrow
+dungeon advances as well as a sprawling shallow one.
+
+### Two fields, not one
+
+Per event (`minTier` / `maxTier` in [events.json](./Random%20Events/events.json)):
+
+- **`minTier`** — the first tier it can be rolled. This is the "after x rooms" idea.
+- **`maxTier`** — the last tier it stays in the deck. **Omit it and the event
+  never retires.**
+
+`maxTier` is the half that's easy to miss. A **free mana stone** is a gift at
+three rooms and a shrug at forty; **hollow wall** saving one square of dig cost
+stops being news. Five events retire at T3 so the late deck isn't diluted with
+trinkets: worker tribe, free mana stone, abandoned cache, hollow wall, old mine
+shaft.
+
+Keep this separate from `ScaleBy`, which sets how *big* an effect is once it
+fires. Tier decides whether the card is in the deck; `ScaleBy` decides how hard
+it hits.
+
+### Three rate ramps
+
+Gating the deck isn't enough on its own — a young dungeon also needs a lower
+rate and more recovery time:
+
+| | T0 | T1 | T2 | T3 | T4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Roll rate** × Randomness chance | 0 | **0.5** | 0.75 | 1.0 | 1.0 |
+| **Share of rolls allowed to be a Bane** | 0% | **20%** | 35% | 50% | 50% |
+| **Cooldown after a bane** (min) | — | **6** | 4 | 2 | 2 |
+| **Max banes in a row** | — | **1** | 1 | 2 | 2 |
+
+The bane share is what directly answers being slammed: at T1 four rolls in five
+can only come up good or neutral, and two banes can never land back to back. A
+new dungeon on High Randomness is quieter than a mature one on Low.
 
 ## Where it happens — target and camera
 
@@ -244,59 +298,59 @@ Target column uses the queries in [Where it happens](#where-it-happens--target-a
 
 ### Boons (good)
 
-| Event | Effect | Where it happens |
-| --- | --- | --- |
-| **Wandering worker tribe** | A small group of workers from a family joins the dungeon for free | Walks in through an entrance — `Entrance` |
-| **Free mana stone** | A mana stone appears in fog; dig to it to claim a generator (ties to [Future.md](./Future.md) mana generators) | In fog beside a tunnel; dig to reach it — `FogEdge` |
-| **Ore vein** | Next dig hits a vein: essence burst or rare material (ties to Future.md ore veins) — or targets a revealed Resource location | Worker uncovers it while digging, else a revealed vein — `DigFront` → `Location:Resource` |
-| **Ley surge** | Essence income boosted for a few minutes | Dungeon-wide — camera stays put — `None` |
-| **Stray creature** | A lone creature wanders in and can be absorbed for a new pattern | Walks in through an entrance — `Entrance` |
-| **Abandoned cache** | Old loot found in fog; usable as invader bait | In fog beside a tunnel; dig to reach it — `FogEdge` |
-| **Bat roost** | A dug tunnel opens into a bat colony. Leave it and the bats stay as free scouts, lifting fog around the entrances and pinging anything that comes in; clear it and you get the room back. Guano feeds a Fungal Warren bonus | Worker uncovers it while digging — `DigFront` |
-| **Underground spring** | A small permanent mana trickle appears in that room | One finished room, at random — `Room` |
-| **Hollow wall** | The next dig breaks into an already-open chamber: free room space at no mana cost | Worker uncovers it while digging — `DigFront` |
-| **Veteran returns** | A worker thought lost walks back in, a level up | Walks in through an entrance — `Entrance` |
-| **Great bones** | Something large died here long ago; absorbing it raises one monster pattern a tier | Worker uncovers it while digging — `DigFront` |
-| **Ley eddy** | The next store purchase is free | Dungeon-wide — camera stays put — `None` |
-| **Rich seam** | For a short window, digging *refunds* mana instead of costing it | Worker uncovers it while digging — `DigFront` |
+| Event | Effect | Where it happens | Tier |
+| --- | --- | --- | ---: |
+| **Wandering worker tribe** | A small group of workers from a family joins the dungeon for free | Walks in through an entrance — `Entrance` | T1–T3 |
+| **Free mana stone** | A mana stone appears in fog; dig to it to claim a generator (ties to [Future.md](./Future.md) mana generators) | In fog beside a tunnel; dig to reach it — `FogEdge` | T1–T3 |
+| **Ore vein** | Next dig hits a vein: essence burst or rare material (ties to Future.md ore veins) — or targets a revealed Resource location | Worker uncovers it while digging, else a revealed vein — `DigFront` → `Location:Resource` | T1+ |
+| **Ley surge** | Essence income boosted for a few minutes | Dungeon-wide — camera stays put — `None` | T1+ |
+| **Stray creature** | A lone creature wanders in and can be absorbed for a new pattern | Walks in through an entrance — `Entrance` | T1+ |
+| **Abandoned cache** | Old loot found in fog; usable as invader bait | In fog beside a tunnel; dig to reach it — `FogEdge` | T1–T3 |
+| **Bat roost** | A dug tunnel opens into a bat colony. Leave it and the bats stay as free scouts, lifting fog around the entrances and pinging anything that comes in; clear it and you get the room back. Guano feeds a Fungal Warren bonus | Worker uncovers it while digging — `DigFront` | T1+ |
+| **Underground spring** | A small permanent mana trickle appears in that room | One finished room, at random — `Room` | T1+ |
+| **Hollow wall** | The next dig breaks into an already-open chamber: free room space at no mana cost | Worker uncovers it while digging — `DigFront` | T1–T3 |
+| **Veteran returns** | A worker thought lost walks back in, a level up | Walks in through an entrance — `Entrance` | T2+ |
+| **Great bones** | Something large died here long ago; absorbing it raises one monster pattern a tier | Worker uncovers it while digging — `DigFront` | T2+ |
+| **Ley eddy** | The next store purchase is free | Dungeon-wide — camera stays put — `None` | T1+ |
+| **Rich seam** | For a short window, digging *refunds* mana instead of costing it | Worker uncovers it while digging — `DigFront` | T1+ |
 
 ### Banes (bad)
 
-| Event | Effect | Where it happens |
-| --- | --- | --- |
-| **Tunnel collapse** | A dug tunnel section caves in and must be re-dug. Prefers a *connecting* run, so a whole branch of the dig graph is cut off until it is cleared; anything out on the far side is stranded and walks home the long way or not at all | A tunnel linking a whole branch — `Tunnel:Connecting` |
-| **Wandering monster pack** | Hostile pack enters from fog/an open entrance and heads for the core (warning first) | Walks in through an entrance, else In fog beside a tunnel; dig to reach it — `Entrance` → `FogEdge` |
-| **Ley drought** | Essence income reduced for a few minutes | Dungeon-wide — camera stays put — `None` |
-| **Scout party** | Invader scouts map part of the dungeon; the next raid knows the layout ([Invaders.md](./Invaders.md)) | Walks in through an entrance — `Entrance` |
-| **Unstable vein** | A crystal vein in a wall overloads; white-hot zone state until fixed | One finished room, at random, else A random tunnel stretch — `Room` → `Tunnel` |
-| **Flooded seam** | Water seeps into the lowest dug row; those rooms are unusable until drained (Sewers water BP) | Lowest stratum dug so far — `Deepest` |
-| **Gas pocket** | The dig front breaks into foul air — warning first, then that room is lethal until it vents | Worker uncovers it while digging — `DigFront` |
-| **Vermin nest** | Rats chew a placed generator; it is offline until repaired | At a placed generator — `Item:Generator` |
-| **Trap misfire** | A placed trap flips friendly and hits your own monsters until it is reset | At a placed trap — `Item:Trap` |
-| **Prospector** | A lone human slips in, robs a vein or cache and leaves. Catch him before he reaches an exit or the resource is gone | Walks in through an entrance, else a revealed vein — `Entrance` → `Location:Resource` |
-| **Damp rot** | Workers at half speed for a few minutes | Dungeon-wide — camera stays put — `None` |
-| **Something answers** | Digging deep wakes a lower stratum; a monster from it wanders up ([Dungeon Core Levels.md](./Dungeon%20Core%20Levels.md)) | Lowest stratum dug so far — `Deepest` |
+| Event | Effect | Where it happens | Tier |
+| --- | --- | --- | ---: |
+| **Tunnel collapse** | A dug tunnel section caves in and must be re-dug. Prefers a *connecting* run, so a whole branch of the dig graph is cut off until it is cleared; anything out on the far side is stranded and walks home the long way or not at all | A tunnel linking a whole branch — `Tunnel:Connecting` | T2+ |
+| **Wandering monster pack** | Hostile pack enters from fog/an open entrance and heads for the core (warning first) | Walks in through an entrance, else In fog beside a tunnel; dig to reach it — `Entrance` → `FogEdge` | T2+ |
+| **Ley drought** | Essence income reduced for a few minutes | Dungeon-wide — camera stays put — `None` | T1+ |
+| **Scout party** | Invader scouts map part of the dungeon; the next raid knows the layout ([Invaders.md](./Invaders.md)) | Walks in through an entrance — `Entrance` | T2+ |
+| **Unstable vein** | A crystal vein in a wall overloads; white-hot zone state until fixed | One finished room, at random, else A random tunnel stretch — `Room` → `Tunnel` | T2+ |
+| **Flooded seam** | Water seeps into the lowest dug row; those rooms are unusable until drained (Sewers water BP) | Lowest stratum dug so far — `Deepest` | T2+ |
+| **Gas pocket** | The dig front breaks into foul air — warning first, then that room is lethal until it vents | Worker uncovers it while digging — `DigFront` | T1+ |
+| **Vermin nest** | Rats chew a placed generator; it is offline until repaired | At a placed generator — `Item:Generator` | T2+ |
+| **Trap misfire** | A placed trap flips friendly and hits your own monsters until it is reset | At a placed trap — `Item:Trap` | T2+ |
+| **Prospector** | A lone human slips in, robs a vein or cache and leaves. Catch him before he reaches an exit or the resource is gone | Walks in through an entrance, else a revealed vein — `Entrance` → `Location:Resource` | T2+ |
+| **Damp rot** | Workers at half speed for a few minutes | Dungeon-wide — camera stays put — `None` | T1+ |
+| **Something answers** | Digging deep wakes a lower stratum; a monster from it wanders up ([Dungeon Core Levels.md](./Dungeon%20Core%20Levels.md)) | Lowest stratum dug so far — `Deepest` | T3+ |
 
 ### Choices (mixed)
 
-| Event | Choice | Where it happens |
-| --- | --- | --- |
-| **Strange relic** | Absorb for a big essence gain, but it draws stronger invaders | Worker uncovers it while digging — `DigFront` |
-| **Lost traveler** | Let them go (reputation up) or absorb them (essence, reputation down) | Walks in through an entrance — `Entrance` |
-| **Rival echo** | A faint ley voice offers a trade: territory now for a debt later | At the core — `CoreRing:0` |
-| **Deserter** | A raid survivor is hiding in the tunnels: absorb him for essence, or spare him and he feeds the next raid bad intel | One finished room, at random — `Room` |
-| **Dwarven surveyor** | He knows the mountain. Pay a large fee to reveal every unrevealed location footprint, or send him away | Walks in through an entrance — `Entrance` |
-| **Starving beast** | Something hungry is at an entrance: feed it mana and it guards that way for free, or refuse and it comes in hostile | Walks in through an entrance — `Entrance` |
-| **Sealed door** | A walled-up door in the stone. Open it (loot or hazard, unknown) or wall it up again for a small mana refund | Worker uncovers it while digging — `DigFront` |
+| Event | Choice | Where it happens | Tier |
+| --- | --- | --- | ---: |
+| **Strange relic** | Absorb for a big essence gain, but it draws stronger invaders | Worker uncovers it while digging — `DigFront` | T2+ |
+| **Lost traveler** | Let them go (reputation up) or absorb them (essence, reputation down) | Walks in through an entrance — `Entrance` | T1+ |
+| **Rival echo** | A faint ley voice offers a trade: territory now for a debt later | At the core — `CoreRing:0` | T3+ |
+| **Deserter** | A raid survivor is hiding in the tunnels: absorb him for essence, or spare him and he feeds the next raid bad intel | One finished room, at random — `Room` | T3+ |
+| **Dwarven surveyor** | He knows the mountain. Pay a large fee to reveal every unrevealed location footprint, or send him away | Walks in through an entrance — `Entrance` | T2+ |
+| **Starving beast** | Something hungry is at an entrance: feed it mana and it guards that way for free, or refuse and it comes in hostile | Walks in through an entrance — `Entrance` | T2+ |
+| **Sealed door** | A walled-up door in the stone. Open it (loot or hazard, unknown) or wall it up again for a small mana refund | Worker uncovers it while digging — `DigFront` | T2+ |
 
 ### Biome-specific
 
-| Biome | Event | Where it happens |
-| --- | --- | --- |
-| Gothic | **Restless dead**: a crypt wall cracks; undead wander out (fight or absorb) | One finished room, at random — `Room` |
-| Goblin Tunnels | **Old mine shaft**: a rail line found in fog (ties to Future.md rails) | In fog beside a tunnel; dig to reach it — `FogEdge` |
-| Fungal Warren | **Spore bloom**: spores spread; slows everyone in affected rooms for a while | One finished room, at random — `Room` |
-| Sunken Ruins | **Flood surge**: water rises in low rooms; some tiles cut off temporarily | Lowest stratum dug so far — `Deepest` |
+| Biome | Event | Where it happens | Tier |
+| --- | --- | --- | ---: |
+| Gothic | **Restless dead**: a crypt wall cracks; undead wander out (fight or absorb) | One finished room, at random — `Room` | T2+ |
+| Goblin Tunnels | **Old mine shaft**: a rail line found in fog (ties to Future.md rails) | In fog beside a tunnel; dig to reach it — `FogEdge` | T1–T3 |
+| Fungal Warren | **Spore bloom**: spores spread; slows everyone in affected rooms for a while | One finished room, at random — `Room` | T2+ |
+| Sunken Ruins | **Flood surge**: water rises in low rooms; some tiles cut off temporarily | Lowest stratum dug so far — `Deepest` | T2+ |
 
 ---
 
