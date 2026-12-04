@@ -31,11 +31,33 @@ Card option: **Random Events — Low / Medium / High**. Default **Medium**. Save
 - No random events fire until the [Tutorial](./Tutorial.md) ends (or is skipped).
 - Full design and event list: [Random Events.md](./Random%20Events.md).
 
+## Map Size
+
+**Map Size — Small / Medium / Large** (default **Medium**). Saved with the game. **Not built** on the card yet.
+
+Hard dig bounds = side of the mountain. Sets footprint and how many pre-placed **locations** are stamped into undug stone at Start Game (revealed when dig reaches them). Digging to the edge opens an entrance (raw cave mouth); seal with the Store **Entrance** module. Independent of **Randomness**.
+
+| Size | Bounds (blocks) | Pre-placed locations | Entrance-tagged |
+| --- | --- | ---: | ---: |
+| Small | 25×25 | 3 | 1 |
+| Medium | 35×35 | 5 | 1–2 |
+| Large | 49×49 | 8 | 2–3 |
+
+Details: [Random Events.md](./Random%20Events.md#map-size-and-locations).
+
 ## Randomness
 
-**Randomness — Low / Medium / High** (default **Medium**). Saved with the game. **Not built** on the card yet (fourth row TBD).
+**Randomness — Low / Medium / High** (default **Medium**). Saved with the game. **Not built** on the card yet.
 
-Controls how often a family's **Hero** special replaces any creature spawn ([Monsters.md](./Monsters.md#hero-tier-special-spawn)): Low **0.1%**, Medium **1%**, High **5%**. Separate from Random Events frequency above.
+**One chaos knob, two jobs.** There is no separate Random Events row on the card.
+
+| Randomness | Hero special replaces a spawn | Random event roll (per 2 min tick) | Expected events |
+| --- | ---: | ---: | --- |
+| Low | **0.1%** | **10%** | ~1 per 20 min |
+| Medium | **1%** | **20%** | ~1 per 10 min |
+| High | **5%** | **40%** | ~1 per 5 min |
+
+Hero spawns: [Monsters.md](./Monsters.md#hero-tier-special-spawn). Event pool, gates and roll model: [Random Events.md](./Random%20Events.md#setting--randomness). Separate from Map Size above.
 
 ## Crisis Discipline
 
@@ -49,7 +71,7 @@ When workers **flee** (raid warning → safe room) or **die** mid–worker task,
 | Standard (default) | **Standard Delve** | Up to **half** the job’s total work saved |
 | Iron Ley | **Iron Ley Compact** | No progress saved — task restarts from zero |
 
-Independent of **Random Events** and **Randomness**. Will FAQ line (draft): *"Iron Ley means a panicked worker drops their tools. Sanctuary means they bag the work first."*
+Independent of **Randomness**. Will FAQ line (draft): *"Iron Ley means a panicked worker drops their tools. Sanctuary means they bag the work first."*
 
 ## Theme kits
 
@@ -97,6 +119,7 @@ The player meets [Will](./Will.md) here, before the first real choice.
   - What is the core color for? (cosmetic only for now)
   - What is "Guided awakening"?
   - What do Random Events do?
+  - What does Map Size do?
 - On confirm, Will follows the camera through the breach into the [Tutorial](./Tutorial.md).
 
 ## Wall fixtures

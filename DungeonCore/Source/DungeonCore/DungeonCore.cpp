@@ -3,4 +3,7 @@
 #include "DungeonCore.h"
 #include "Modules/ModuleManager.h"
 
+/** DungeonCore.h declares the category; UE_LOG(LogDungeonCore, ...) needs this one definition. */
+FLogCategoryLogDungeonCore LogDungeonCore;
+
 IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, DungeonCore, "DungeonCore" );

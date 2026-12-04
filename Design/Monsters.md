@@ -18,7 +18,7 @@ Each family has **at most one** named special in the **Hero** column (not the sa
 | Medium (default) | 1% |
 | High | 5% |
 
-**Spawn logic** (roll + replace) is **not built in UE yet** — independent of [Random Events](./Random%20Events.md) and [New Game](./New%20Game.md) **Randomness**. **Meshes** below are in the project unless noted.
+**Spawn logic** (roll + replace) is **not built in UE yet**. The Hero roll shares the **Randomness** knob with [Random Events](./Random%20Events.md) — one setting drives both, so raising it makes Heroes *and* random events more common ([New Game](./New%20Game.md#randomness)). **Meshes** below are in the project unless noted.
 
 | Family           | Hero name                   | In UE (mesh) | Role (draft) |
 | ---------------- | ----------------------------- | ------------ | ------------ |
