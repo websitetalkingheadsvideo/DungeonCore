@@ -43,3 +43,6 @@ imports/
 imports/mixamo/
 
 Models/
+
+# Local rig / Blender scratch backups
+rig_backups/

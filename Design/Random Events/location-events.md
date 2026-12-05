@@ -83,8 +83,11 @@ LocationEventDef : EventDef
 
 ## Bandit Camp *(new location — see [locations.md](./locations.md))*
 
-Data for every event below, with its `where` and camera rule, is in
-[events.json](./events.json) under `locationEvents`.
+Rows for every event below are in **[events-locations.json](./events-locations.json)**
+— its own table, deliberately not part of `DT_RandomEvents`. **Blocked on there
+being a location system at all:** the table, its row struct and the per-location
+draw all need C++ first. Per-location cooldown moved to code with the rest of the
+gate order.
 
 Pack: **Medieval Fantasy Cave Camp**
 ([asset candidates](./location-asset-candidates.md), Tier A).

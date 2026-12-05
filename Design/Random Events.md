@@ -6,12 +6,12 @@ Unplanned moments during play—good and bad—that keep a run from feeling scri
 
 | System | Knob / owner | Job |
 | --- | --- | --- |
-| **Randomness** | Low / Medium / High | **One chaos knob.** How often a random event is rolled for, *and* Hero-tier spawn rate ([Monsters.md](./Monsters.md)) |
+| **Randomness** | Low / Medium / High | **One chaos knob.** How often a random event is rolled for, *and* Hero-tier spawn **chance per spawned defender** ([Monsters.md](./Monsters.md)) |
 | **Map Size** | Small / Medium / Large | Mountain dig bounds + pre-placed **locations** |
 | **Locations** | Map gen at Start Game | World content the dig reveals ([locations.md](./Random%20Events/locations.md)) |
 | **Location events** | Per revealed location | Ongoing events a revealed location fires ([location-events.md](./Random%20Events/location-events.md)) |
 
-Short design checklist: [checklist.md](./Random%20Events/checklist.md). Build plan: [todo/random-events-plan.md](../todo/random-events-plan.md).
+Short design checklist: [checklist.md](./Random%20Events/checklist.md). Art this pool needs: [asset-needs.md](./Random%20Events/asset-needs.md). Build plan: [todo/random-events-plan.md](../todo/random-events-plan.md).
 
 ## Setting — Randomness
 
@@ -19,6 +19,10 @@ There is **no separate Random Events setting.** **Randomness: Low / Medium / Hig
 (default **Medium**), set on the [New Game](./New%20Game.md) card and saved with the
 game, is the one chaos knob. It drives two things: how often a random event is
 rolled for, and the Hero-tier spawn chance in [Monsters.md](./Monsters.md).
+
+The Hero figure is **a chance per spawned defender, not a rate** — it is rolled in
+`BP_DungeonGrid.ResolveBody`, has nothing to do with elapsed time, and is not an
+event-system field. One Randomness value, read by two unrelated systems.
 
 - Controls **how often** events are rolled, not which ones. Good and bad scale together.
 - **Low** = fewer ups and downs. **High** = more swings both ways.
@@ -89,13 +93,17 @@ Per event (`minTier` / `maxTier` in [events.json](./Random%20Events/events.json)
 
 `maxTier` is the half that's easy to miss. A **free mana stone** is a gift at
 three rooms and a shrug at forty; **hollow wall** saving one square of dig cost
-stops being news. Five events retire at T3 so the late deck isn't diluted with
-trinkets: worker tribe, free mana stone, abandoned cache, hollow wall, old mine
-shaft.
+stops being news. Five rows carry `maxTier: 3` so the late deck isn't diluted with trinkets:
+worker tribe, free mana stone, abandoned cache, hollow wall, old mine shaft.
 
-Keep this separate from `ScaleBy`, which sets how *big* an effect is once it
-fires. Tier decides whether the card is in the deck; `ScaleBy` decides how hard
-it hits.
+**`maxTier` is inclusive** — the last tier the row still appears in. `maxTier: 3`
+means T1–T3, gone at T4.
+
+`ScaleBy` is **cut**. Every row now carries an explicit `magnitude` +
+`magnitudeUnit` + `durationSeconds` instead, which is what the effect code
+actually needs. The rule that replaces it: **author magnitudes as multipliers or
+as fractions of a scaling quantity, never as flat numbers.** `1.5× mana income`
+and `0.15 of mana capacity` stay meaningful at tier 4; `+200 mana` does not.
 
 ### Three rate ramps
 
@@ -108,6 +116,10 @@ rate and more recovery time:
 | **Share of rolls allowed to be a Bane** | 0% | **20%** | 35% | 50% | 50% |
 | **Cooldown after a bane** (min) | — | **6** | 4 | 2 | 2 |
 | **Max banes in a row** | — | **1** | 1 | 2 | 2 |
+
+These four rows are **tuning and live in code / run settings, not in the
+catalogue.** Shipping them inside `events.json` would mean every content edit
+also ships the balance table. They are recorded here as the design intent.
 
 The bane share is what directly answers being slammed: at T1 four rolls in five
 can only come up good or neutral, and two banes can never land back to back. A
@@ -144,6 +156,17 @@ map, and forcing one would send the camera somewhere arbitrary.
 | `Deepest` | The lowest dug stratum ([Dungeon Core Levels.md](./Dungeon%20Core%20Levels.md)) |
 | `Owner` | The location that owns the event (location events only) |
 | `None` | Dungeon-wide; no camera move |
+
+### Eligibility first, then the draw
+
+**Corrected 3 Dec 2026.** An earlier pass had this as pick-then-discard, which
+is wrong: a row that cannot possibly apply should never be in the draw. Each row
+carries `requires` predicates — `PlacedItem:Generator`, `OpenEntrance`,
+`WorkerDigging`, `DugDepth>=2`, `RaidsSurvived>=1` — and those **filter the pool
+before the weighted pick**. Vermin nest is not in the deck until a generator is
+placed.
+
+What remains after that is a genuine rare failure, handled below.
 
 ### Resolve before announcing
 
@@ -291,6 +314,74 @@ Mountain edge is the hard bound, but digging **into** an edge cell **opens an en
 - Distinct from interior **Door / archway** room thresholds ([Theme.md](./Theme.md), [General.md](./General.md)).
 
 ---
+
+## Catalogue contract
+
+Settled 3 Dec 2026 after a code review of the first `events.json`. What belongs
+where, so a content edit never ships a balance change:
+
+| Part | Home | Why |
+| --- | --- | --- |
+| Event rows: id, display, weight, category, target, tier, magnitude, duration | **data** — [events.json](./Random%20Events/events.json) | Content |
+| Gate order, cooldown, bane streak | **code** | `EvaluateGates` already owns the order |
+| Resolve algorithm (eligibility, empty-resolve behaviour) | **code** | Algorithm shape, not content |
+| `category` / `delivery` / `camera` / `trigger` / state enums | **code** | UENUMs |
+| Per-tier rate, bane share, bane cooldown | **code / run settings** | Tuning |
+| Roll interval + Randomness chances | **code** (already `constexpr`) | This doc is the record only |
+| `where` prose, effect text, all notes | **doc** — this file | `where` restates `target` and would drift from it |
+| Expected time between events | **derived** | interval ÷ chance; authored, it lies after the first edit |
+
+Against `FDungeonRandomEventRow` as it stands — `DisplayName`, `bBane`,
+`Weight`, `Target`, `Cell`, `MinRunSeconds`, `MinDefenders` — every row in
+`events.json` fills those seven flat, and parks everything else under a
+`proposed` object that needs C++ first. **The row name is the event key**; there
+is no separate key column. The pool **replaces** the three placeholder rows:
+`LeySurge` stays, `DeepHorror` stays, `BatInvasion` is superseded by `BatRoost`.
+
+The 16 target queries **replace** the five current `Target` values, they are not
+added alongside. Migration: `Global`→`None`, `Core`→`CoreRing:0`,
+`Breach`→`Entrance`, `RandomRoom`→`Room`, `ExplicitCell`→ keep using the
+`Cell` column.
+
+### Decisions this raised
+
+1. **`category` is the source of truth; `bBane` is derived** (`category == Bane`)
+   until a category enum exists. A **Choice never counts toward the bane streak**,
+   however risky — streak protection exists to stop unasked-for punishment, and
+   the player opted into the downside.
+2. **Bane share rolls the category first, then draws a row inside it.** A weight
+   nudge cannot enforce a share: add ten banes and the ratio silently moves. If
+   the chosen category has no eligible row, re-roll the category once, then skip
+   the check.
+3. **`maxTier` is inclusive** — last tier the row appears in.
+4. **`ScaleBy` is cut**, replaced by explicit magnitude (see Dungeon Tier above).
+5. **Duration is its own field.** `delivery` is how the player finds out;
+   `durationSeconds` is how long it lasts. Ley drought is `Instant` delivery,
+   180 s duration.
+6. **Item-dependent rows are eligibility-filtered**, never picked and discarded.
+
+### Still unresolved
+
+- **Dungeon Tier needs C++.** Nothing in the event system can read `roomsBuilt`
+  or `coreLevel`. Until it can, `MinRunSeconds` / `MinDefenders` approximate it
+  per row (0/300/900/1800 s, 0/2/5/10 defenders) — a stopgap that leans on
+  clock time, which is the measure this design rejects. Not the intent; replace it.
+- **`oncePerRun` has no durable store.** History is 32 entries and `Transient`,
+  so a long run forgets and re-fires. Needs its own `TSet<FName>`.
+- **Location events are blocked** on there being any location system at all.
+
+### Biome resolved as theme
+
+`biomeMask` had nothing to select on, but the concept already exists under
+another name: the **run theme** chosen on `WBP_NewGame` and saved with the run
+([Theme.md](./Theme.md)). Renamed `themeMask`, values `Gothic`, `GoblinTunnels`,
+`FungalWarren`, `SunkenRuins`. No new concept needed — the event system just
+needs read access to the theme. Empty mask = eligible under any theme.
+
+Families, where an event grants or spawns one: by **name only**, from the six
+spawnable ones — Orcs, EvilFairies, Fungal, Spiders, Undead, Mutants. Never by
+`ECharacterFamilyId` index, which has seven entries in a different order, and
+never `Goblins`, which has no spawn art.
 
 ## Event pool (first pass)
 

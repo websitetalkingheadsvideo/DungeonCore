@@ -47,11 +47,11 @@ One character at a time: agent asks → you answer → agent patches `Data/chara
 
 ### `Invader.Thief.Common`
 
-- Display **Thief**; actives **Lockpick** + **Climb walls** (`ClimbWall` tag; `CanClimbWalls` on gear).
+- Display **Eva**; actives **Lockpick** + **Climb walls** (`ClimbWall` tag; `CanClimbWalls` on gear).
 - **Below Wanderer** — 18 HP, 3 basic, 13/10 def.
 - **Agility 9** / Mobility 8; **INT 4 / WIS 4**.
 - Tags: `Knows_MimicRisk`, `Knows_LeyTraps`, `Knows_MirageVeil`.
-- Mesh: **Hi3D** → `/Game/Invaders/Thief/`.
+- Mesh: **Eva** → `/Game/Invaders/Eva/Mesh/SK_Eva`.
 
 ### `Fungal.Hero` (Fungal Queen)
 

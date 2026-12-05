@@ -15,7 +15,22 @@ Companion to [Random Events.md](../Random%20Events.md). Build order: [todo/rando
 - [x] **Roll model approved** 3 Dec 2026 — fixed tick, roll at Randomness chance, blocked rolls skipped not banked
 - [x] **Targeting + camera model approved** 3 Dec 2026 — fixed / computed / none, resolve before announce, no camera steal on instant events
 - [x] **Dungeon Tier approved** 3 Dec 2026 — tier 0–4 from rooms OR core level, `minTier`/`maxTier`, three rate ramps
-- [x] **events.json is the catalog of record** — markdown tables mirror it
+- [x] **events.json is the catalogue of record** — markdown tables mirror it
+- [x] **Catalogue contract settled** 3 Dec 2026 after code review — data / code / doc split; tuning out of the catalogue
+- [x] `category` source of truth, `bBane` derived; Choice never counts toward the bane streak
+- [x] Bane share = roll category first, then draw inside it
+- [x] `maxTier` inclusive; `ScaleBy` cut for explicit magnitude + duration
+- [x] Item-dependent rows eligibility-filtered, not pick-then-discard
+- [x] `biomeMask` → `themeMask`, sourced from the run theme already on WBP_NewGame
+- [x] Target queries REPLACE the five current values (migration noted)
+- [x] New pool REPLACES the three DT_RandomEvents placeholders
+- [ ] **C++: Dungeon Tier** — expose roomsBuilt / coreLevel to the event system
+- [ ] **C++: row struct** — category, delivery, camera, duration, magnitude, fuse, requires, themeMask
+- [ ] **C++: `oncePerRun`** needs its own durable `TSet<FName>` (history is 32 and Transient)
+- [ ] **C++: location events** — own DataTable, row struct and per-location draw
+- [ ] Reconcile bane streak: code hardcodes 3, design says 1/1/2/2 — pick one home
+- [ ] Replace MinRunSeconds stopgap with real tier once C++ lands
+- [ ] Playtest magnitudes — every number in events.json is a first guess
 - [ ] Playtest roll chances (10 / 20 / 40% per 2 min tick)
 - [ ] Playtest min distances (entrance ≥8, interior ≥5)
 - [ ] Choice slate: confirm soft-pause vs hard pause
@@ -39,6 +54,22 @@ Companion to [Random Events.md](../Random%20Events.md). Build order: [todo/rando
 - [ ] Expand [locations.md](./locations.md) into a real catalog (tags, footprint size, rewards)
 - [ ] Bandit Camp + Infested Cave added as locations — need footprint size and rewards
 - [ ] Import / wire Tier A packs from [location-asset-candidates.md](./location-asset-candidates.md) as needed
+
+## Art
+
+- [x] **`Denizen` category and name approved** 4 Dec 2026 ([Denizens.md](../Denizens.md)) — build list in [todo/denizen-characters-plan.md](../../todo/denizen-characters-plan.md)
+- [ ] C++: third `EntityKind`, `DenizenRole`, `ArchetypeId` optional, 0–1 active cap
+- [ ] `/Game/Denizens/` content folder
+
+See [asset-needs.md](./asset-needs.md) (4 Dec 2026).
+
+- [ ] 6 new characters: bandit fighter ×2, bandit scout, Gollum, hatchling, ghost, starving beast
+- [ ] 14 new props (6 arrive inside the Tier A packs)
+- [ ] 14 VFX / materials — none exist yet
+- [ ] UI: Will ping, world marker, fog-edge marker, choice slate, camera snap-back
+- [ ] Download Cave Camp (camp + waterfall), Alien Cave Biome, Abandonned Temple
+- [ ] Wall-embedded ore vein variant from `Environments/Crystal_Cave`
+- [ ] Decide hatchling colour family; confirm Gollum needs no gallery tier slot
 
 ## Store
 

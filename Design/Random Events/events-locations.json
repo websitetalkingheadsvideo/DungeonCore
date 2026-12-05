@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 2,
+  "generated": "2026-12-03",
+  "catalogOf": "DT_LocationEvents (does not exist yet)",
+  "designRecord": "Design/Random Events/location-events.md",
+  "status": "BLOCKED on a location system. There is no location concept in the project today, so this table, its row struct and its per-location draw all need C++ first. Kept separate from DT_RandomEvents deliberately: these cannot share the global row type or the single weighted draw.",
+  "whyNotOneTable": [
+    "Eligibility is per-location state (Revealed/Occupied/BeingWorked/Cleared/Abandoned), not global.",
+    "Reactive triggers fire off world conditions with no scheduler check at all.",
+    "Each location needs its own cooldown and its own draw, or a revealed location's events would compete with the global pool for one slot."
+  ],
+  "triggers": {
+    "OnReveal": "Dig front first contacts the footprint",
+    "Timed": "Picked on a scheduler check, like a global row",
+    "Reactive": "A world condition is met; no timer, bypasses the one-at-a-time gate",
+    "Decay": "The location has sat unresolved"
+  },
+  "locations": [
+    "BanditCamp",
+    "InfestedCave",
+    "UnderGroundLake",
+    "DarkCathedral",
+    "VeinOfOre",
+    "WaterfallEntrance"
+  ],
+  "note": "cooldownMinutes dropped: it equalled the check interval and could never block. Per-location cooldown belongs in code with the rest of the gate order.",
+  "rows": [
+    {
+      "rowName": "BanditsReturn",
+      "DisplayName": "Bandits return",
+      "OwnerLocation": "BanditCamp",
+      "RequiresState": "Abandoned",
+      "Trigger": "Timed",
+      "Weight": 10,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 4.0,
+        "magnitudeUnit": "HostilesSpawned",
+        "fuseSeconds": 20,
+        "oncePerLocation": true
+      }
+    },
+    {
+      "rowName": "BanditScout",
+      "DisplayName": "Bandit scout",
+      "OwnerLocation": "BanditCamp",
+      "RequiresState": "Occupied",
+      "Trigger": "Timed",
+      "Weight": 8,
+      "Target": "Worker",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 90,
+        "magnitude": 1.0,
+        "magnitudeUnit": "RaidsWithFullIntel",
+        "fuseSeconds": 15
+      }
+    },
+    {
+      "rowName": "BanditDrunkenNight",
+      "DisplayName": "Drunken night",
+      "OwnerLocation": "BanditCamp",
+      "RequiresState": "Occupied",
+      "Trigger": "Timed",
+      "Weight": 6,
+      "Target": "Owner",
+      "bBane": false,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 120,
+        "magnitude": 0.0,
+        "magnitudeUnit": "HostileAlertnessMultiplier"
+      }
+    },
+    {
+      "rowName": "BanditSmokeSignal",
+      "DisplayName": "Smoke signal",
+      "OwnerLocation": "BanditCamp",
+      "RequiresState": "Occupied",
+      "Trigger": "Timed",
+      "Weight": 6,
+      "Target": "Entrance",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 3.0,
+        "magnitudeUnit": "InvadersSpawned",
+        "fuseSeconds": 20
+      }
+    },
+    {
+      "rowName": "EggHatches",
+      "DisplayName": "Egg hatches",
+      "OwnerLocation": "InfestedCave",
+      "RequiresState": "Occupied",
+      "Trigger": "Timed",
+      "Weight": 10,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "HostilesSpawned"
+      }
+    },
+    {
+      "rowName": "ClutchStirs",
+      "DisplayName": "The clutch stirs",
+      "OwnerLocation": "InfestedCave",
+      "RequiresState": "Occupied",
+      "Trigger": "Timed",
+      "Weight": 7,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 3.0,
+        "magnitudeUnit": "HostilesSpawned",
+        "fuseSeconds": 25
+      }
+    },
+    {
+      "rowName": "TakeAnEgg",
+      "DisplayName": "Take an egg",
+      "OwnerLocation": "InfestedCave",
+      "RequiresState": "Occupied",
+      "Trigger": "OnReveal",
+      "Weight": 8,
+      "Target": "Owner",
+      "bBane": false,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "PatternsGranted",
+        "oncePerLocation": true
+      }
+    },
+    {
+      "rowName": "BiomassCreep",
+      "DisplayName": "Biomass creep",
+      "OwnerLocation": "InfestedCave",
+      "RequiresState": "Occupied",
+      "Trigger": "Decay",
+      "Weight": 7,
+      "Target": "Room",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "TilesClaimedPerInterval"
+      }
+    },
+    {
+      "rowName": "GollumNotices",
+      "DisplayName": "Gollum notices",
+      "OwnerLocation": "UnderGroundLake",
+      "RequiresState": "Revealed",
+      "Trigger": "OnReveal",
+      "Weight": 10,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "HostilesSpawned",
+        "oncePerLocation": true
+      }
+    },
+    {
+      "rowName": "GollumHunts",
+      "DisplayName": "Gollum hunts",
+      "OwnerLocation": "UnderGroundLake",
+      "RequiresState": "Revealed",
+      "Trigger": "Reactive",
+      "Weight": 10,
+      "Target": "Worker",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "UnitsKilled",
+        "reactiveCondition": "LoneUnitWithin:6"
+      }
+    },
+    {
+      "rowName": "GollumSteals",
+      "DisplayName": "Gollum steals",
+      "OwnerLocation": "UnderGroundLake",
+      "RequiresState": "Revealed",
+      "Trigger": "Timed",
+      "Weight": 7,
+      "Target": "Item:Generator",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 60,
+        "magnitude": 1.0,
+        "magnitudeUnit": "ItemsStolen",
+        "targetFallback": "Room"
+      }
+    },
+    {
+      "rowName": "LakeSomethingInWater",
+      "DisplayName": "Something in the water",
+      "OwnerLocation": "UnderGroundLake",
+      "RequiresState": "BeingWorked",
+      "Trigger": "Timed",
+      "Weight": 7,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "HostilesSpawned"
+      }
+    },
+    {
+      "rowName": "LakeRises",
+      "DisplayName": "The lake rises",
+      "OwnerLocation": "UnderGroundLake",
+      "RequiresState": "BeingWorked",
+      "Trigger": "Decay",
+      "Weight": 6,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 0.5,
+        "magnitudeUnit": "ClearingProgressFractionLost"
+      }
+    },
+    {
+      "rowName": "CathedralGhostsWake",
+      "DisplayName": "Ghosts wake",
+      "OwnerLocation": "DarkCathedral",
+      "RequiresState": "Revealed",
+      "Trigger": "Timed",
+      "Weight": 9,
+      "Target": "Room",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 120,
+        "magnitude": 1.0,
+        "magnitudeUnit": "RoomsDisabled"
+      }
+    },
+    {
+      "rowName": "CathedralChoir",
+      "DisplayName": "The choir",
+      "OwnerLocation": "DarkCathedral",
+      "RequiresState": "Revealed",
+      "Trigger": "Timed",
+      "Weight": 6,
+      "Target": "Owner",
+      "bBane": false,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "RaidsRedirected"
+      }
+    },
+    {
+      "rowName": "CathedralConsecrated",
+      "DisplayName": "Consecrated ground",
+      "OwnerLocation": "DarkCathedral",
+      "RequiresState": "Occupied",
+      "Trigger": "Timed",
+      "Weight": 6,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 0.7,
+        "magnitudeUnit": "UndeadFamilyPowerMultiplier"
+      }
+    },
+    {
+      "rowName": "VeinCollapses",
+      "DisplayName": "The vein collapses",
+      "OwnerLocation": "VeinOfOre",
+      "RequiresState": "BeingWorked",
+      "Trigger": "Timed",
+      "Weight": 8,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "WorkFacesLost"
+      }
+    },
+    {
+      "rowName": "VeinDeepStrike",
+      "DisplayName": "Deep strike",
+      "OwnerLocation": "VeinOfOre",
+      "RequiresState": "BeingWorked",
+      "Trigger": "Timed",
+      "Weight": 7,
+      "Target": "Owner",
+      "bBane": false,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 2.0,
+        "magnitudeUnit": "YieldMultiplierAndWorkerCapBonus",
+        "oncePerLocation": true
+      }
+    },
+    {
+      "rowName": "VeinProspectors",
+      "DisplayName": "Prospectors",
+      "OwnerLocation": "VeinOfOre",
+      "RequiresState": "Revealed",
+      "Trigger": "Timed",
+      "Weight": 6,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 3.0,
+        "magnitudeUnit": "InvadersSpawned",
+        "fuseSeconds": 25,
+        "oncePerLocation": true
+      }
+    },
+    {
+      "rowName": "FallsFlashFlood",
+      "DisplayName": "Flash flood",
+      "OwnerLocation": "WaterfallEntrance",
+      "RequiresState": "Revealed",
+      "Trigger": "Timed",
+      "Weight": 8,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 60,
+        "magnitude": 3.0,
+        "magnitudeUnit": "TilesUnusable"
+      }
+    },
+    {
+      "rowName": "FallsSmugglers",
+      "DisplayName": "Smugglers",
+      "OwnerLocation": "WaterfallEntrance",
+      "RequiresState": "Revealed",
+      "Trigger": "Timed",
+      "Weight": 6,
+      "Target": "Owner",
+      "bBane": false,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 0.1,
+        "magnitudeUnit": "ManaCapacityFraction"
+      }
+    },
+    {
+      "rowName": "FallsFrozenOver",
+      "DisplayName": "Frozen over",
+      "OwnerLocation": "WaterfallEntrance",
+      "RequiresState": "Revealed",
+      "Trigger": "Timed",
+      "Weight": 5,
+      "Target": "Owner",
+      "bBane": true,
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 180,
+        "magnitude": 1.0,
+        "magnitudeUnit": "EntrancesSealed"
+      }
+    }
+  ]
+}

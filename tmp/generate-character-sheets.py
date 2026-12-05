@@ -724,14 +724,12 @@ def _thief_common_sheet() -> dict[str, Any]:
     row = invader_sheet(
         "Invader.Thief.Common",
         "Thief",
-        "Thief",
-        "",
+        "Eva",
+        "/Game/Invaders/Eva/Mesh/SK_Eva",
         line="Common",
         ref_tier="Fodder",
         knowledge=["Knows_MimicRisk", "Knows_LeyTraps", "Knows_MirageVeil"],
     )
-    row["MeshPipeline"] = "Hi3D"
-    row["MeshTargetPath"] = "/Game/Invaders/Thief/"
     row["StatSource"] = "HandTuned"
     row["Vitals"].update(
         {
@@ -851,7 +849,7 @@ def write_character_objects_todo(sheets: list[dict[str, Any]]) -> None:
         "| SheetId | Display | Pipeline | Target `/Game/` path | Status |",
         "| --- | --- | --- | --- | --- |",
         "| `Invader.Wanderer.Common` | Wanderer | Fab / Hi3D | `Invaders/Wanderer/` | missing · blocked_hi3d |",
-        "| `Invader.Thief.Common` | Thief | Fab Medieval Assassin Girl | `Invaders/Thief/` | missing · Fab |",
+        "| `Invader.Thief.Common` | Eva | Fab Eva | `Invaders/Eva/` | in_ue · Thief |",
         "| `Invader.Champion.WarriorQueen` | Warrior Queen | Hi3D / CC (rigged) | `Invaders/WarriorQueen/` | missing · blocked_hi3d |",
         "| `Invader.Cleric.FireflySlot` | Firefly Cleric (optional) | Hi3D / Firefly | `Invaders/Cleric/` | missing · use **Zinx** until ready |",
         "",
@@ -1929,6 +1927,7 @@ def main() -> None:
         invader_sheet("Invader.ElfMage.Common", "Mage", "Elf Mage", "/Game/Invaders/Elf-Mage/Elf_Mage", line="Common"),
         invader_sheet("Invader.Paladin.Common", "Tank", "Paladin", "/Game/Invaders/Paladin/Paladin", line="Common"),
         invader_sheet("Invader.GothicKnight.Common", "Bruiser", "Gothic Knight", "/Game/Invaders/GKnight/Meshes/SK_GothicKnight_VA", line="Common"),
+        invader_sheet("Invader.Knight2.Common", "Tank", "Knight 2", "/Game/Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1", line="Common"),
         invader_sheet("Invader.Champion.Terra", "Champion", "Terra", "/Game/Invaders/ParagonTerra", line="Paragon", paragon_ref="Terra", ref_tier="Veteran"),
         invader_sheet("Invader.Tank.Greystone", "Tank", "Greystone", "/Game/Invaders/ParagonGreystone", line="Paragon", paragon_ref="Greystone", ref_tier="Veteran"),
         invader_sheet("Invader.Tank.Rampage", "Tank", "Rampage", "/Game/Invaders/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage", line="Paragon", paragon_ref="Rampage", ref_tier="Veteran"),

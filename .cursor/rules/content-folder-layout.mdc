@@ -1,0 +1,36 @@
+---
+description: Allowed top-level folders under DungeonCore/Content (/Game)
+alwaysApply: true
+---
+
+# Content folder layout
+
+Only these **top-level** folders may exist under `DungeonCore/Content/` (Unreal `/Game/`):
+
+| Folder | Put here |
+| --- | --- |
+| `Animation` | Shared / retargeted anims not owned by a character folder |
+| `CharacterCreator` | CC import staging / pipeline |
+| `Data` | Data assets, tables, configs used by the game |
+| `Environments` | Environment packs, tiles, biomes (migrate Fab env here) |
+| `Fab` | Temporary Fab drop / staging — move out into the right bucket ASAP |
+| `Invaders` | Surface adventurers / raid meshes (Eva, Knight2, Firefly party, Paragon under Invaders, …) |
+| `Maps` | Levels / umaps |
+| `Monsters` | Dungeon defender families |
+| `Props` | Reusable props, weapons, dressing |
+| `Python` | Editor / project Python |
+| `SFX` | Sound |
+| `UI` | UMG, textures, fonts for HUD/menus |
+| `VFX` | Niagara / cascade / VFX materials |
+
+## Hard rules
+
+- **No loose pack roots** at `Content/` (e.g. do not leave `Content/Eva`, `Content/Knight2`, or a Fab pack name as a sibling of `Invaders`). Move under the matching bucket (`Invaders/`, `Monsters/`, `Environments/`, `Props/`).
+- **Do not invent** new top-level folders (`Characters/`, `Characters2/`, `Marketplace/`, pack seller names, etc.) without explicit user approval.
+- `Collections`, `Developers`, and `Engine` in the Content Browser are **UE chrome**, not project Content folders — ignore them for this allowlist.
+- When migrating Fab / library packs, prefer `Environments/<PackName>` or `Props/` per [asset-library-first.mdc](asset-library-first.mdc); character packs go under `Invaders/` or `Monsters/` by role.
+
+## Agent behavior
+
+- If a new asset lands at Content root, **move or tell the user to move** it into the correct top-level folder before wiring `MeshRef` / docs.
+- Document `/Game/` paths using the final folder (e.g. `/Game/Invaders/Eva/...`), not a temporary root path.

@@ -74,7 +74,7 @@ When a hero’s **E** is passive-only (Greystone **Deflect**, Kwang **Gift of th
 
 **Common / Fab invaders** (no `ParagonRef`): use the archetype template names in [Character-Sheets.md — Invader archetype kits](./Character-Sheets.md#invader-archetype-kits-2-actives); same `Primary` / `Secondary` slots, hand-tuned numbers.
 
-**Thief (Common):** Fab **Medieval Assassin Girl** → `ArchetypeId = Thief` — expedition **lockpick** + **climb walls** on sheet; combat actives **Lockpick** + **Smoke vanish** ([Character-Sheets.md](./Character-Sheets.md)). Not a Paragon row.
+**Thief (Common):** **Eva** (`/Game/Invaders/Eva/Mesh/SK_Eva`) → `ArchetypeId = Thief`, sheet `Invader.Thief.Common` — expedition **lockpick** + **climb walls**; DisplayName **Eva**. Alt mesh: `Medieval_Assassin_Girl`. Not a Paragon row.
 
 **Assassin candidates** (Paragon burst, not Thief kit): **Countess** — Dark Tide + Shadow Slip; **Kallari** — Slash + Backdash Blade; **Revenant** — Scar + Hellfire Rounds; **Yin** — Lash Kick + Backlash.
 

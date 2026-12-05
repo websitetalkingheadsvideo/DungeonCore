@@ -63,6 +63,9 @@ Effect tags and tuning rules: [Invader archetype kits (2 actives)](#invader-arch
 | --- | --- | --- | --- |
 | `SheetId` | name | e.g. `Orcs.Elite` | e.g. `Invader.Tank` |
 | `EntityKind` | enum | `Defender` | `Invader` |
+
+**Proposed third value: `Denizen`** — the mountain's existing inhabitants, neither the player's monsters nor raiding adventurers ([Denizens.md](./Denizens.md), 4 Dec 2026). Needs C++. It makes `ArchetypeId` **optional** (a rat swarm has no combat role) and is capped at **0–1 active**, so the invader two-actives rule is untouched.
+
 | `FamilyId` | enum | Orcs, Undead, … | — |
 | `Tier` | enum | Worker, Minion, Elite, Boss, Hero | — |
 | `ArchetypeId` | enum | **Required** — combat role + two-actives template ([summary](#invader-archetypes--two-skills-summary)) | **Required** — same enum |

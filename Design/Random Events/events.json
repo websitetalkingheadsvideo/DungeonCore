@@ -1,1143 +1,905 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "generated": "2026-12-03",
-  "game": "Dungeon Core",
-  "designSource": [
-    "Design/Random Events.md",
-    "Design/Random Events/location-events.md"
-  ],
-  "status": "First pass. More events wanted; weights are placeholders for playtest.",
-  "randomness": {
-    "note": "One chaos knob on the New Game card. Drives event roll frequency AND Hero spawn rate. There is no separate Random Events setting.",
-    "rollIntervalMinutes": 2,
-    "tiers": {
-      "Low": {
-        "eventRollChance": 0.1,
-        "heroSpawnChance": 0.001,
-        "expectedEventEvery": "20 min"
-      },
-      "Medium": {
-        "eventRollChance": 0.2,
-        "heroSpawnChance": 0.01,
-        "expectedEventEvery": "10 min"
-      },
-      "High": {
-        "eventRollChance": 0.4,
-        "heroSpawnChance": 0.05,
-        "expectedEventEvery": "5 min"
-      }
+  "catalogOf": "DT_RandomEvents",
+  "designRecord": "Design/Random Events.md",
+  "scope": "Content only. Gate order, resolve algorithm, UENUMs and all per-tier tuning live in code, not here.",
+  "placeholderRows": {
+    "decision": "REPLACE, not extend.",
+    "LeySurge": "kept as row LeySurge",
+    "BatInvasion": "superseded by BatRoost (the bat content is now a choice, not an invasion)",
+    "DeepHorror": "kept as row DeepHorror, display 'Something answers'"
+  },
+  "columnContract": {
+    "shipsToday": [
+      "rowName",
+      "DisplayName",
+      "bBane",
+      "Weight",
+      "Target",
+      "Cell",
+      "MinRunSeconds",
+      "MinDefenders"
+    ],
+    "needsCpp": [
+      "category",
+      "minTier",
+      "maxTier",
+      "delivery",
+      "camera",
+      "durationSeconds",
+      "magnitude",
+      "magnitudeUnit",
+      "fuseSeconds",
+      "targetFallback",
+      "requires",
+      "oncePerRun",
+      "themeMask"
+    ],
+    "note": "Everything under each row's `proposed` object needs C++ before it can be a column. The flat fields above match FDungeonRandomEventRow as it exists today, so this file can be imported now and the proposed block ignored."
+  },
+  "targets": {
+    "replaces": [
+      "Global",
+      "Core",
+      "Breach",
+      "RandomRoom",
+      "ExplicitCell"
+    ],
+    "note": "The query set REPLACES the five current values. Do not add them alongside.",
+    "migration": {
+      "Global": "None",
+      "Core": "CoreRing:0",
+      "Breach": "Entrance",
+      "RandomRoom": "Room",
+      "ExplicitCell": "use the Cell column"
     },
-    "default": "Medium"
-  },
-  "gates": {
-    "note": "A roll blocked by a gate is skipped, not banked.",
-    "blockDuringTutorial": true,
-    "blockDuringCoreDefense": true,
-    "oneAtATime": true,
-    "postEventCooldownMinutes": 2,
-    "maxConsecutiveBanes": 2,
-    "noRepeatTargetWithinEvents": 1
-  },
-  "enums": {
-    "category": [
-      "Boon",
-      "Bane",
-      "Choice"
-    ],
-    "delivery": [
-      "Instant",
-      "FusedWarning",
-      "ChoiceSlate"
-    ],
-    "camera": [
-      "NoMove",
-      "PingOnly",
-      "AutoPan",
-      "FrameTarget",
-      "FogEdgeMarker"
-    ],
-    "scaleBy": [
+    "values": [
       "None",
-      "DugFraction",
-      "CoreLevel",
-      "DugFractionAndCoreLevel"
-    ],
-    "trigger": [
-      "OnReveal",
-      "Timed",
-      "Reactive",
-      "Decay"
-    ],
-    "locationState": [
-      "Revealed",
-      "Occupied",
-      "BeingWorked",
-      "Cleared",
-      "Abandoned"
-    ],
-    "dungeonTier": [
-      0,
-      1,
-      2,
-      3,
-      4
+      "CoreRing:0",
+      "CoreRing:N",
+      "DigFront",
+      "Worker",
+      "Room",
+      "Tunnel",
+      "Tunnel:Connecting",
+      "Item:Generator",
+      "Item:Trap",
+      "Entrance",
+      "Location:Resource",
+      "Location:Hazard",
+      "FogEdge",
+      "Deepest",
+      "ExplicitCell"
     ]
   },
-  "targetQueries": [
-    {
-      "id": "DigFront",
-      "where": "Where a worker is digging right now, or the square just finished"
-    },
-    {
-      "id": "Worker",
-      "where": "Wherever a worker happens to be working"
-    },
-    {
-      "id": "Room",
-      "where": "In one finished room, picked at random"
-    },
-    {
-      "id": "Tunnel",
-      "where": "In a random stretch of tunnel"
-    },
-    {
-      "id": "Tunnel:Connecting",
-      "where": "In a tunnel that links a whole branch to the rest of the dungeon"
-    },
-    {
-      "id": "Item:Generator",
-      "where": "At a generator the player has placed"
-    },
-    {
-      "id": "Item:Trap",
-      "where": "At a trap the player has placed"
-    },
-    {
-      "id": "Entrance",
-      "where": "Walks in through an open entrance or a dug breach"
-    },
-    {
-      "id": "CoreRing:0",
-      "where": "At the core itself"
-    },
-    {
-      "id": "CoreRing:N",
-      "where": "Within N blocks of the core"
-    },
-    {
-      "id": "Location:Resource",
-      "where": "At a revealed ore vein or other resource location"
-    },
-    {
-      "id": "Location:Hazard",
-      "where": "At a revealed hazard location"
-    },
-    {
-      "id": "FogEdge",
-      "where": "In undug stone touching a dug tile; the player digs to reach it"
-    },
-    {
-      "id": "Deepest",
-      "where": "On the lowest stratum dug so far"
-    },
-    {
-      "id": "Owner",
-      "where": "At the location that owns the event"
-    },
-    {
-      "id": "None",
-      "where": "Nowhere in particular; it affects the whole dungeon"
-    }
-  ],
-  "resolveRules": {
-    "resolveBeforeAnnounce": true,
-    "onEmptyResolve": "DiscardRollAndSkipTick",
-    "threatsPreferNearCoreOrDefenders": true,
-    "rewardsMayBeDistant": true
-  },
-  "events": [
-    {
-      "id": "boon_worker_tribe",
-      "name": "Wandering worker tribe",
-      "category": "Boon",
-      "weight": 8,
-      "effect": "A small group of workers from a family joins the dungeon for free.",
-      "where": "A group walks in through an open entrance and keeps walking to the core.",
-      "target": "Entrance",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1,
-      "maxTier": 3
-    },
-    {
-      "id": "boon_mana_stone",
-      "name": "Free mana stone",
-      "category": "Boon",
-      "weight": 10,
-      "effect": "A mana stone appears in fog; dig to it to claim a generator.",
-      "where": "Inside undug stone a short way off the nearest tunnel. The player has to dig to it.",
-      "target": "FogEdge",
-      "delivery": "Instant",
-      "camera": "FogEdgeMarker",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1,
-      "maxTier": 3
-    },
-    {
-      "id": "boon_ore_vein",
-      "name": "Ore vein",
-      "category": "Boon",
-      "weight": 10,
-      "effect": "Essence burst or rare material.",
-      "where": "A worker's dig breaks into it. If nobody is digging, it surfaces at a revealed ore vein instead.",
-      "target": "DigFront",
-      "targetFallback": "Location:Resource",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "boon_ley_surge",
-      "name": "Ley surge",
-      "category": "Boon",
-      "weight": 12,
-      "effect": "Mana income boosted for a few minutes.",
-      "where": "Nowhere in particular. The whole dungeon feels it, so the camera stays where the player left it.",
-      "target": "None",
-      "delivery": "Instant",
-      "camera": "NoMove",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "boon_stray_creature",
-      "name": "Stray creature",
-      "category": "Boon",
-      "weight": 8,
-      "effect": "A lone creature wanders in and can be absorbed for a new pattern.",
-      "where": "Wanders in alone through an open entrance.",
-      "target": "Entrance",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "boon_cache",
-      "name": "Abandoned cache",
-      "category": "Boon",
-      "weight": 8,
-      "effect": "Old loot found in fog; usable as invader bait.",
-      "where": "Sealed in undug stone next to a tunnel the player has already dug.",
-      "target": "FogEdge",
-      "delivery": "Instant",
-      "camera": "FogEdgeMarker",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1,
-      "maxTier": 3
-    },
-    {
-      "id": "boon_bat_roost",
-      "name": "Bat roost",
-      "category": "Boon",
-      "weight": 8,
-      "effect": "Leave the bats as free scouts lifting fog near entrances, or clear them for the room. Guano feeds a Fungal Warren bonus.",
-      "where": "A worker's pick opens a hole into the colony while digging a tunnel.",
-      "target": "DigFront",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "boon_spring",
-      "name": "Underground spring",
-      "category": "Boon",
-      "weight": 7,
-      "effect": "A small permanent mana trickle appears in that room.",
-      "where": "Breaks through the floor of one finished room, picked at random.",
-      "target": "Room",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "boon_hollow_wall",
-      "name": "Hollow wall",
-      "category": "Boon",
-      "weight": 9,
-      "effect": "Free room space at no mana cost.",
-      "where": "The square being dug gives way into an already-open chamber behind it.",
-      "target": "DigFront",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1,
-      "maxTier": 3
-    },
-    {
-      "id": "boon_veteran",
-      "name": "Veteran returns",
-      "category": "Boon",
-      "weight": 5,
-      "effect": "A worker thought lost walks back in, a level up.",
-      "where": "Walks back in through an open entrance on their own.",
-      "target": "Entrance",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "boon_great_bones",
-      "name": "Great bones",
-      "category": "Boon",
-      "weight": 5,
-      "effect": "Absorbing them raises one monster pattern a tier.",
-      "where": "A worker uncovers them in the stone at the dig front.",
-      "target": "DigFront",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "boon_ley_eddy",
-      "name": "Ley eddy",
-      "category": "Boon",
-      "weight": 8,
-      "effect": "The next store purchase is free.",
-      "where": "Nowhere on the map. It lands in the store, not in a room.",
-      "target": "None",
-      "delivery": "Instant",
-      "camera": "NoMove",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "boon_rich_seam",
-      "name": "Rich seam",
-      "category": "Boon",
-      "weight": 7,
-      "effect": "For a short window, digging refunds mana instead of costing it.",
-      "where": "Starts at the square being dug and then applies wherever the player digs next.",
-      "target": "DigFront",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "bane_tunnel_collapse",
-      "name": "Tunnel collapse",
-      "category": "Bane",
-      "weight": 10,
-      "effect": "Section must be re-dug. A branch of the dig graph is cut off; anything beyond it is stranded.",
-      "where": "In a stretch of finished tunnel that happens to be the only link to a whole branch.",
-      "target": "Tunnel:Connecting",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_monster_pack",
-      "name": "Wandering monster pack",
-      "category": "Bane",
-      "weight": 9,
-      "effect": "Hostile pack heads for the core.",
-      "where": "Comes in through an open entrance; if none is open, claws in from the fog at the dungeon edge.",
-      "target": "Entrance",
-      "targetFallback": "FogEdge",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "scaleBy": "DugFractionAndCoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_ley_drought",
-      "name": "Ley drought",
-      "category": "Bane",
-      "weight": 10,
-      "effect": "Mana income reduced for a few minutes.",
-      "where": "Nowhere in particular. Dungeon-wide, so the camera stays put.",
-      "target": "None",
-      "delivery": "Instant",
-      "camera": "NoMove",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "bane_scout_party",
-      "name": "Scout party",
-      "category": "Bane",
-      "weight": 8,
-      "effect": "The next raid knows the layout.",
-      "where": "Slips in at an open entrance and works inward through the tunnels.",
-      "target": "Entrance",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_unstable_vein",
-      "name": "Unstable vein",
-      "category": "Bane",
-      "weight": 7,
-      "effect": "White-hot zone state until fixed.",
-      "where": "In the wall of one finished room or tunnel, picked at random.",
-      "target": "Room",
-      "targetFallback": "Tunnel",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_flooded_seam",
-      "name": "Flooded seam",
-      "category": "Bane",
-      "weight": 7,
-      "effect": "Those rooms are unusable until drained.",
-      "where": "On the lowest stratum dug so far, where water would naturally collect.",
-      "target": "Deepest",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_gas_pocket",
-      "name": "Gas pocket",
-      "category": "Bane",
-      "weight": 8,
-      "effect": "That room is lethal until it vents.",
-      "where": "A worker's dig punches into it. It happens exactly where they are standing.",
-      "target": "DigFront",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "bane_vermin_nest",
-      "name": "Vermin nest",
-      "category": "Bane",
-      "weight": 7,
-      "effect": "A generator is offline until repaired.",
-      "where": "At one of the generators the player has placed. Needs a placed generator to fire at all.",
-      "target": "Item:Generator",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_trap_misfire",
-      "name": "Trap misfire",
-      "category": "Bane",
-      "weight": 6,
-      "effect": "A trap flips friendly and hits your own monsters until reset.",
-      "where": "At one of the traps the player has placed. Needs a placed trap to fire at all.",
-      "target": "Item:Trap",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_prospector",
-      "name": "Prospector",
-      "category": "Bane",
-      "weight": 6,
-      "effect": "Robs a vein or cache and leaves. Catch him before he reaches an exit.",
-      "where": "Sneaks in at an open entrance, then makes for a revealed vein or cache and back out again.",
-      "target": "Entrance",
-      "targetFallback": "Location:Resource",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "bane_damp_rot",
-      "name": "Damp rot",
-      "category": "Bane",
-      "weight": 8,
-      "effect": "Workers at half speed for a few minutes.",
-      "where": "Nowhere in particular. Every worker feels it, so the camera stays put.",
-      "target": "None",
-      "delivery": "Instant",
-      "camera": "NoMove",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "bane_something_answers",
-      "name": "Something answers",
-      "category": "Bane",
-      "weight": 5,
-      "effect": "A monster from a lower stratum wanders up.",
-      "where": "Climbs up from the lowest stratum the player has dug into.",
-      "target": "Deepest",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "scaleBy": "DugFractionAndCoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 3
-    },
-    {
-      "id": "choice_strange_relic",
-      "name": "Strange relic",
-      "category": "Choice",
-      "weight": 6,
-      "effect": "Absorb for a big mana gain, but it draws stronger invaders.",
-      "where": "A worker turns it up in the stone at the dig front.",
-      "target": "DigFront",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "choice_lost_traveler",
-      "name": "Lost traveler",
-      "category": "Choice",
-      "weight": 7,
-      "effect": "Let them go (reputation up) or absorb them (mana, reputation down).",
-      "where": "Blunders in through an open entrance and gets lost in the tunnels.",
-      "target": "Entrance",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 1
-    },
-    {
-      "id": "choice_rival_echo",
-      "name": "Rival echo",
-      "category": "Choice",
-      "weight": 3,
-      "effect": "A ley voice offers a trade: territory now for a debt later.",
-      "where": "At the core. It is a voice rather than a thing, so the camera frames the core chamber.",
-      "target": "CoreRing:0",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": true,
-      "biomeMask": [],
-      "minTier": 3
-    },
-    {
-      "id": "choice_deserter",
-      "name": "Deserter",
-      "category": "Choice",
-      "weight": 6,
-      "effect": "Absorb him for mana, or spare him and he feeds the next raid bad intel.",
-      "where": "Holed up in one finished room well away from the core, found when something walks in on him.",
-      "target": "Room",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 3
-    },
-    {
-      "id": "choice_surveyor",
-      "name": "Dwarven surveyor",
-      "category": "Choice",
-      "weight": 4,
-      "effect": "Pay a large fee to reveal every unrevealed location footprint, or send him away.",
-      "where": "Turns up at an open entrance and asks to come in.",
-      "target": "Entrance",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "DugFraction",
-      "oncePerRun": true,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "choice_starving_beast",
-      "name": "Starving beast",
-      "category": "Choice",
-      "weight": 6,
-      "effect": "Feed it mana and it guards that way for free, or refuse and it comes in hostile.",
-      "where": "Outside an open entrance, looking in. Whichever entrance it picks is the one it would guard.",
-      "target": "Entrance",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "choice_sealed_door",
-      "name": "Sealed door",
-      "category": "Choice",
-      "weight": 5,
-      "effect": "Open it (loot or hazard, unknown) or wall it up for a small mana refund.",
-      "where": "The dig front exposes it: a walled-up doorway in stone nobody built.",
-      "target": "DigFront",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [],
-      "minTier": 2
-    },
-    {
-      "id": "biome_restless_dead",
-      "name": "Restless dead",
-      "category": "Bane",
-      "weight": 8,
-      "effect": "A crypt wall cracks; undead wander out (fight or absorb).",
-      "where": "A crypt wall in one finished room splits open.",
-      "target": "Room",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "scaleBy": "CoreLevel",
-      "oncePerRun": false,
-      "biomeMask": [
-        "Gothic"
-      ],
-      "minTier": 2
-    },
-    {
-      "id": "biome_mine_shaft",
-      "name": "Old mine shaft",
-      "category": "Boon",
-      "weight": 8,
-      "effect": "A rail line found in fog.",
-      "where": "In undug stone next to an existing tunnel; dig through to find the old workings.",
-      "target": "FogEdge",
-      "delivery": "Instant",
-      "camera": "FogEdgeMarker",
-      "scaleBy": "None",
-      "oncePerRun": false,
-      "biomeMask": [
-        "GoblinTunnels"
-      ],
-      "minTier": 1,
-      "maxTier": 3
-    },
-    {
-      "id": "biome_spore_bloom",
-      "name": "Spore bloom",
-      "category": "Bane",
-      "weight": 8,
-      "effect": "Spores slow everyone in affected rooms for a while.",
-      "where": "Starts in one finished room and creeps into the rooms next to it.",
-      "target": "Room",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [
-        "FungalWarren"
-      ],
-      "minTier": 2
-    },
-    {
-      "id": "biome_flood_surge",
-      "name": "Flood surge",
-      "category": "Bane",
-      "weight": 8,
-      "effect": "Water rises in low rooms; some tiles cut off temporarily.",
-      "where": "On the lowest stratum dug so far, rising through the floor.",
-      "target": "Deepest",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "scaleBy": "DugFraction",
-      "oncePerRun": false,
-      "biomeMask": [
-        "SunkenRuins"
-      ],
-      "minTier": 2
-    }
-  ],
-  "locationEvents": [
-    {
-      "id": "camp_bandits_return",
-      "name": "Bandits return",
-      "ownerLocation": "BanditCamp",
-      "requiresState": "Abandoned",
-      "trigger": "Timed",
-      "weight": 10,
-      "effect": "The owners come home and attack whatever is in the room. Left alone they fortify and raid tunnels for mana.",
-      "where": "At the camp itself, walking in from the mountain side.",
-      "target": "Owner",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "cooldownMinutes": 10,
-      "oncePerLocation": true,
-      "minTier": 1
-    },
-    {
-      "id": "camp_bandit_scout",
-      "name": "Bandit scout",
-      "ownerLocation": "BanditCamp",
-      "requiresState": "Occupied",
-      "trigger": "Timed",
-      "weight": 8,
-      "effect": "Maps the dungeon. Kill him before he gets out or the next raid has your layout.",
-      "where": "Leaves the camp and moves through the player's tunnels; the camera follows him, not the camp.",
-      "target": "Worker",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "cooldownMinutes": 8,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "camp_drunken_night",
-      "name": "Drunken night",
-      "ownerLocation": "BanditCamp",
-      "requiresState": "Occupied",
-      "trigger": "Timed",
-      "weight": 6,
-      "effect": "The camp is asleep. A short window to take it with no fight.",
-      "where": "At the camp, around the fire.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 12,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "camp_smoke_signal",
-      "name": "Smoke signal",
-      "ownerLocation": "BanditCamp",
-      "requiresState": "Occupied",
-      "trigger": "Timed",
-      "weight": 6,
-      "effect": "Campfire smoke is seen outside; an invader patrol heads for the nearest entrance.",
-      "where": "Starts at the camp, but what matters is the entrance the patrol picks.",
-      "target": "Entrance",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "cooldownMinutes": 12,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "cave_egg_hatches",
-      "name": "Egg hatches",
-      "ownerLocation": "InfestedCave",
-      "requiresState": "Occupied",
-      "trigger": "Timed",
-      "weight": 10,
-      "effect": "The thing inside attacks whatever shares the room — worker, minion, or nothing.",
-      "where": "In the cave itself, at the clutch.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 6,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "cave_clutch_stirs",
-      "name": "The clutch stirs",
-      "ownerLocation": "InfestedCave",
-      "requiresState": "Occupied",
-      "trigger": "Timed",
-      "weight": 7,
-      "effect": "Three eggs will hatch shortly. Wall the room off or put monsters in it.",
-      "where": "In the cave, at the clutch. Will warns first so the player can get there.",
-      "target": "Owner",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "cooldownMinutes": 12,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "cave_take_an_egg",
-      "name": "Take an egg",
-      "ownerLocation": "InfestedCave",
-      "requiresState": "Occupied",
-      "trigger": "OnReveal",
-      "weight": 8,
-      "effect": "Absorb one for a pattern, or leave the clutch as a hazard invaders must walk through.",
-      "where": "In the cave, at the clutch.",
-      "target": "Owner",
-      "delivery": "ChoiceSlate",
-      "camera": "FrameTarget",
-      "cooldownMinutes": 0,
-      "oncePerLocation": true,
-      "minTier": 1
-    },
-    {
-      "id": "cave_biomass_creep",
-      "name": "Biomass creep",
-      "ownerLocation": "InfestedCave",
-      "requiresState": "Occupied",
-      "trigger": "Decay",
-      "weight": 7,
-      "effect": "Growth spreads one tile per interval until the cave is cleared. Spread tiles cannot hold store items.",
-      "where": "At the newest tile it has taken, not at the cave — the edge is what the player needs to see.",
-      "target": "Room",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 4,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "lake_gollum_notices",
-      "name": "Gollum notices",
-      "ownerLocation": "UnderGroundLake",
-      "requiresState": "Revealed",
-      "trigger": "OnReveal",
-      "weight": 10,
-      "effect": "He slips off the island into the dungeon.",
-      "where": "At the island, as the lake is revealed.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "AutoPan",
-      "cooldownMinutes": 0,
-      "oncePerLocation": true,
-      "minTier": 1
-    },
-    {
-      "id": "lake_gollum_hunts",
-      "name": "Gollum hunts",
-      "ownerLocation": "UnderGroundLake",
-      "requiresState": "Revealed",
-      "trigger": "Reactive",
-      "reactiveCondition": "LoneUnitWithin:N",
-      "weight": 10,
-      "effect": "He kills the lone worker or minion and vanishes. The counter is positioning.",
-      "where": "Wherever the lone worker was standing. The player gets a ping after the fact, not a warning.",
-      "target": "Worker",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 5,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "lake_gollum_steals",
-      "name": "Gollum steals",
-      "ownerLocation": "UnderGroundLake",
-      "requiresState": "Revealed",
-      "trigger": "Timed",
-      "weight": 7,
-      "effect": "Takes a placed store item or a stack of resource. Corner him and you get it back.",
-      "where": "At the item he takes, then along his route back toward the water.",
-      "target": "Item:Generator",
-      "targetFallback": "Room",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 8,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "lake_something_in_water",
-      "name": "Something in the water",
-      "ownerLocation": "UnderGroundLake",
-      "requiresState": "BeingWorked",
-      "trigger": "Timed",
-      "weight": 7,
-      "effect": "Clearing stalls until a creature in the shallows is killed.",
-      "where": "At the lake, in the shallows where the workers are.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 8,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "lake_rises",
-      "name": "The lake rises",
-      "ownerLocation": "UnderGroundLake",
-      "requiresState": "BeingWorked",
-      "trigger": "Decay",
-      "weight": 6,
-      "effect": "Water comes back and undoes clearing progress.",
-      "where": "At the lake. Fires only if the clearing work has been abandoned.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 10,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "cath_ghosts_wake",
-      "name": "Ghosts wake",
-      "ownerLocation": "DarkCathedral",
-      "requiresState": "Revealed",
-      "trigger": "Timed",
-      "weight": 9,
-      "effect": "Monsters in the haunted room will not work or fight until it is cleansed.",
-      "where": "In a room next door to the cathedral, not the cathedral itself.",
-      "target": "Room",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 8,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "cath_choir",
-      "name": "The choir",
-      "ownerLocation": "DarkCathedral",
-      "requiresState": "Revealed",
-      "trigger": "Timed",
-      "weight": 6,
-      "effect": "For one raid, invaders in the dungeon are drawn to the cathedral instead of the core.",
-      "where": "At the cathedral, which is where the invaders will go.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 15,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "cath_consecrated",
-      "name": "Consecrated ground",
-      "ownerLocation": "DarkCathedral",
-      "requiresState": "Occupied",
-      "trigger": "Timed",
-      "weight": 6,
-      "effect": "Undead-family monsters within N tiles are weakened until the cathedral is claimed.",
-      "where": "Around the cathedral, out to N tiles.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 12,
-      "oncePerLocation": false,
-      "minTier": 2
-    },
-    {
-      "id": "vein_collapses",
-      "name": "The vein collapses",
-      "ownerLocation": "VeinOfOre",
-      "requiresState": "BeingWorked",
-      "trigger": "Timed",
-      "weight": 8,
-      "effect": "Work stops and the face must be re-dug.",
-      "where": "At the vein face, where the workers are standing.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 8,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "vein_deep_strike",
-      "name": "Deep strike",
-      "ownerLocation": "VeinOfOre",
-      "requiresState": "BeingWorked",
-      "trigger": "Timed",
-      "weight": 7,
-      "effect": "Worker cap +2 again and yield doubles.",
-      "where": "At the vein face.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 10,
-      "oncePerLocation": true,
-      "minTier": 2
-    },
-    {
-      "id": "vein_prospectors",
-      "name": "Prospectors",
-      "ownerLocation": "VeinOfOre",
-      "requiresState": "Revealed",
-      "trigger": "Timed",
-      "weight": 6,
-      "effect": "Dwarves follow the same seam and cut their own tunnel toward it. They arrive dug-in, not at an entrance.",
-      "where": "At the far side of the vein, where their cut breaks through. Not an entrance.",
-      "target": "Owner",
-      "delivery": "FusedWarning",
-      "camera": "AutoPan",
-      "cooldownMinutes": 15,
-      "oncePerLocation": true,
-      "minTier": 2
-    },
-    {
-      "id": "fall_flash_flood",
-      "name": "Flash flood",
-      "ownerLocation": "WaterfallEntrance",
-      "requiresState": "Revealed",
-      "trigger": "Timed",
-      "weight": 8,
-      "effect": "Water pushes a short way into the nearest tunnels and briefly cuts those tiles off.",
-      "where": "At the waterfall mouth and the tunnel immediately inside it.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 8,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "fall_smugglers",
-      "name": "Smugglers",
-      "ownerLocation": "WaterfallEntrance",
-      "requiresState": "Revealed",
-      "trigger": "Timed",
-      "weight": 6,
-      "effect": "Free loot in the cave — and they come back for it.",
-      "where": "In the cave behind the falls, where the stash is dropped.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 12,
-      "oncePerLocation": false,
-      "minTier": 1
-    },
-    {
-      "id": "fall_frozen_over",
-      "name": "Frozen over",
-      "ownerLocation": "WaterfallEntrance",
-      "requiresState": "Revealed",
-      "trigger": "Timed",
-      "weight": 5,
-      "effect": "Nothing can path through this entrance for a while.",
-      "where": "At the waterfall mouth.",
-      "target": "Owner",
-      "delivery": "Instant",
-      "camera": "PingOnly",
-      "cooldownMinutes": 12,
-      "oncePerLocation": false,
-      "minTier": 1
-    }
-  ],
-  "dungeonTier": {
-    "note": "Availability gate. NOT wall-clock time: a careful player would be punished and a rusher rewarded. Derived from what the dungeon IS. A dungeon qualifies for a tier on EITHER the room count or the core level, whichever is reached first, so a tall-but-narrow dungeon still advances.",
-    "tiers": [
-      {
-        "tier": 0,
-        "name": "Seed",
-        "roomsBuilt": 0,
-        "coreLevel": 1,
-        "meaning": "Tutorial unfinished or under 2 rooms. No events at all."
-      },
-      {
-        "tier": 1,
-        "name": "Burrow",
-        "roomsBuilt": 2,
-        "coreLevel": 1,
-        "meaning": "First events. Small boons, soft banes only."
-      },
-      {
-        "tier": 2,
-        "name": "Warren",
-        "roomsBuilt": 6,
-        "coreLevel": 2,
-        "meaning": "Real threats unlock. Placed items exist to break."
-      },
-      {
-        "tier": 3,
-        "name": "Hold",
-        "roomsBuilt": 15,
-        "coreLevel": 3,
-        "meaning": "Full pool. Early trinket boons retire."
-      },
-      {
-        "tier": 4,
-        "name": "Deep",
-        "roomsBuilt": 30,
-        "coreLevel": 4,
-        "meaning": "Late pool, full rate."
-      }
+  "themes": {
+    "source": "The run theme already chosen on WBP_NewGame and saved with the run (Design/Theme.md). This is not a new concept; the event system just needs read access to it.",
+    "values": [
+      "Gothic",
+      "GoblinTunnels",
+      "FungalWarren",
+      "SunkenRuins"
     ],
-    "rateByTier": {
-      "note": "Multiplies the Randomness roll chance. A new dungeon is quieter even on High.",
-      "0": 0.0,
-      "1": 0.5,
-      "2": 0.75,
-      "3": 1.0,
-      "4": 1.0
+    "empty": "No themeMask = eligible under every theme."
+  },
+  "families": {
+    "spawnable": [
+      "Orcs",
+      "EvilFairies",
+      "Fungal",
+      "Spiders",
+      "Undead",
+      "Mutants"
+    ],
+    "note": "Reference families by name only. Never by ECharacterFamilyId index — that enum has seven entries in a different order. Goblins has no spawn art and must not be referenced."
+  },
+  "dungeonTier": {
+    "status": "PROPOSAL — needs C++. Nothing in the event system can read roomsBuilt or coreLevel today.",
+    "shippableStopgap": "MinRunSeconds / MinDefenders per row approximate it: tier 1/2/3/4 = 0/300/900/1800 s and 0/2/5/10 defenders.",
+    "knownFlaw": "MinRunSeconds is clock time, which is the measure this design rejects. It is a stopgap until tier exists, not the intent.",
+    "maxTierSemantics": "INCLUSIVE — the last tier the row still appears in. maxTier 3 means T1-T3, gone at T4."
+  },
+  "rows": [
+    {
+      "rowName": "LeySurge",
+      "DisplayName": "Ley surge",
+      "bBane": false,
+      "Weight": 12,
+      "Target": "None",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "NoMove",
+        "durationSeconds": 180,
+        "magnitude": 1.5,
+        "magnitudeUnit": "ManaIncomeMultiplier"
+      }
     },
-    "baneShareByTier": {
-      "note": "Share of rolls allowed to pick a Bane. The rest go to Boon or Choice. This is what stops a young dungeon being slammed.",
-      "0": 0.0,
-      "1": 0.2,
-      "2": 0.35,
-      "3": 0.5,
-      "4": 0.5
+    {
+      "rowName": "LeyDrought",
+      "DisplayName": "Ley drought",
+      "bBane": true,
+      "Weight": 10,
+      "Target": "None",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "NoMove",
+        "durationSeconds": 180,
+        "magnitude": 0.6,
+        "magnitudeUnit": "ManaIncomeMultiplier"
+      }
     },
-    "baneCooldownMinutesByTier": {
-      "note": "Breathing room after a bad event. Long early, normal late.",
-      "1": 6,
-      "2": 4,
-      "3": 2,
-      "4": 2
+    {
+      "rowName": "LeyEddy",
+      "DisplayName": "Ley eddy",
+      "bBane": false,
+      "Weight": 8,
+      "Target": "None",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "NoMove",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "NextPurchaseDiscountFraction"
+      }
     },
-    "maxConsecutiveBanesByTier": {
-      "1": 1,
-      "2": 1,
-      "3": 2,
-      "4": 2
+    {
+      "rowName": "DampRot",
+      "DisplayName": "Damp rot",
+      "bBane": true,
+      "Weight": 8,
+      "Target": "None",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "NoMove",
+        "durationSeconds": 180,
+        "magnitude": 0.5,
+        "magnitudeUnit": "WorkerSpeedMultiplier"
+      }
     },
-    "fieldMeaning": "minTier = first tier this event can be rolled. maxTier = last tier it stays in the deck (omit for never retires). Separate from scaleBy, which sets how BIG the effect is once it fires."
-  }
+    {
+      "rowName": "RichSeam",
+      "DisplayName": "Rich seam",
+      "bBane": false,
+      "Weight": 7,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 60,
+        "magnitude": 1.0,
+        "magnitudeUnit": "DigCostRefundFraction",
+        "requires": [
+          "WorkerDigging"
+        ]
+      }
+    },
+    {
+      "rowName": "OreVein",
+      "DisplayName": "Ore vein",
+      "bBane": false,
+      "Weight": 10,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 0.15,
+        "magnitudeUnit": "ManaCapacityFraction",
+        "targetFallback": "Location:Resource",
+        "requires": [
+          "WorkerDigging|RevealedLocation:Resource"
+        ]
+      }
+    },
+    {
+      "rowName": "BatRoost",
+      "DisplayName": "Bat roost",
+      "bBane": false,
+      "Weight": 8,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 2.0,
+        "magnitudeUnit": "FogRevealRadiusBlocksAtEntrances",
+        "requires": [
+          "WorkerDigging"
+        ]
+      }
+    },
+    {
+      "rowName": "HollowWall",
+      "DisplayName": "Hollow wall",
+      "bBane": false,
+      "Weight": 9,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "maxTier": 3,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 4.0,
+        "magnitudeUnit": "FreeSquares",
+        "requires": [
+          "WorkerDigging"
+        ]
+      }
+    },
+    {
+      "rowName": "GreatBones",
+      "DisplayName": "Great bones",
+      "bBane": false,
+      "Weight": 5,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 2,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "PatternTierSteps",
+        "requires": [
+          "WorkerDigging"
+        ]
+      }
+    },
+    {
+      "rowName": "ManaStone",
+      "DisplayName": "Free mana stone",
+      "bBane": false,
+      "Weight": 10,
+      "Target": "FogEdge",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "maxTier": 3,
+        "delivery": "Instant",
+        "camera": "FogEdgeMarker",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "ManaGeneratorsGranted"
+      }
+    },
+    {
+      "rowName": "AbandonedCache",
+      "DisplayName": "Abandoned cache",
+      "bBane": false,
+      "Weight": 8,
+      "Target": "FogEdge",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "maxTier": 3,
+        "delivery": "Instant",
+        "camera": "FogEdgeMarker",
+        "durationSeconds": 0,
+        "magnitude": 0.1,
+        "magnitudeUnit": "ManaCapacityFraction"
+      }
+    },
+    {
+      "rowName": "UndergroundSpring",
+      "DisplayName": "Underground spring",
+      "bBane": false,
+      "Weight": 7,
+      "Target": "Room",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 0.05,
+        "magnitudeUnit": "BaseManaRegenFraction",
+        "requires": [
+          "Rooms>=1"
+        ]
+      }
+    },
+    {
+      "rowName": "WorkerTribe",
+      "DisplayName": "Wandering worker tribe",
+      "bBane": false,
+      "Weight": 8,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "maxTier": 3,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 3.0,
+        "magnitudeUnit": "WorkersGranted",
+        "requires": [
+          "OpenEntrance"
+        ]
+      }
+    },
+    {
+      "rowName": "StrayCreature",
+      "DisplayName": "Stray creature",
+      "bBane": false,
+      "Weight": 8,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "AbsorbableCreatures",
+        "requires": [
+          "OpenEntrance"
+        ]
+      }
+    },
+    {
+      "rowName": "VeteranReturns",
+      "DisplayName": "Veteran returns",
+      "bBane": false,
+      "Weight": 5,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "WorkersGrantedAtPlusOneLevel",
+        "requires": [
+          "OpenEntrance",
+          "WorkersLost>=1"
+        ]
+      }
+    },
+    {
+      "rowName": "TunnelCollapse",
+      "DisplayName": "Tunnel collapse",
+      "bBane": true,
+      "Weight": 10,
+      "Target": "Tunnel:Connecting",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 0,
+        "magnitude": 3.0,
+        "magnitudeUnit": "TilesCollapsed",
+        "requires": [
+          "Tunnels>=3"
+        ]
+      }
+    },
+    {
+      "rowName": "MonsterPack",
+      "DisplayName": "Wandering monster pack",
+      "bBane": true,
+      "Weight": 9,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 3.0,
+        "magnitudeUnit": "HostilesSpawned",
+        "fuseSeconds": 20,
+        "targetFallback": "FogEdge"
+      }
+    },
+    {
+      "rowName": "ScoutParty",
+      "DisplayName": "Scout party",
+      "bBane": true,
+      "Weight": 8,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "RaidsWithFullIntel",
+        "fuseSeconds": 15,
+        "requires": [
+          "OpenEntrance"
+        ]
+      }
+    },
+    {
+      "rowName": "UnstableVein",
+      "DisplayName": "Unstable vein",
+      "bBane": true,
+      "Weight": 7,
+      "Target": "Room",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 120,
+        "magnitude": 1.0,
+        "magnitudeUnit": "TilesHazardous",
+        "targetFallback": "Tunnel",
+        "requires": [
+          "Rooms>=1"
+        ]
+      }
+    },
+    {
+      "rowName": "FloodedSeam",
+      "DisplayName": "Flooded seam",
+      "bBane": true,
+      "Weight": 7,
+      "Target": "Deepest",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 180,
+        "magnitude": 4.0,
+        "magnitudeUnit": "TilesUnusable",
+        "requires": [
+          "DugDepth>=2"
+        ]
+      }
+    },
+    {
+      "rowName": "GasPocket",
+      "DisplayName": "Gas pocket",
+      "bBane": true,
+      "Weight": 8,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 1,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 90,
+        "magnitude": 1.0,
+        "magnitudeUnit": "RoomsLethal",
+        "fuseSeconds": 15,
+        "requires": [
+          "WorkerDigging"
+        ]
+      }
+    },
+    {
+      "rowName": "VerminNest",
+      "DisplayName": "Vermin nest",
+      "bBane": true,
+      "Weight": 7,
+      "Target": "Item:Generator",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 120,
+        "magnitude": 1.0,
+        "magnitudeUnit": "GeneratorsOffline",
+        "requires": [
+          "PlacedItem:Generator"
+        ]
+      }
+    },
+    {
+      "rowName": "TrapMisfire",
+      "DisplayName": "Trap misfire",
+      "bBane": true,
+      "Weight": 6,
+      "Target": "Item:Trap",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 90,
+        "magnitude": 1.0,
+        "magnitudeUnit": "TrapsTurnedHostile",
+        "requires": [
+          "PlacedItem:Trap"
+        ]
+      }
+    },
+    {
+      "rowName": "Prospector",
+      "DisplayName": "Prospector",
+      "bBane": true,
+      "Weight": 6,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 60,
+        "magnitude": 0.15,
+        "magnitudeUnit": "ManaCapacityFractionStolen",
+        "fuseSeconds": 15,
+        "targetFallback": "Location:Resource",
+        "requires": [
+          "OpenEntrance",
+          "RevealedLocation:Resource"
+        ]
+      }
+    },
+    {
+      "rowName": "DeepHorror",
+      "DisplayName": "Something answers",
+      "bBane": true,
+      "Weight": 5,
+      "Target": "Deepest",
+      "Cell": "",
+      "MinRunSeconds": 900,
+      "MinDefenders": 5,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 3,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 1.0,
+        "magnitudeUnit": "HostilesSpawned",
+        "fuseSeconds": 20,
+        "requires": [
+          "DugDepth>=2"
+        ]
+      }
+    },
+    {
+      "rowName": "StrangeRelic",
+      "DisplayName": "Strange relic",
+      "bBane": false,
+      "Weight": 6,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Choice",
+        "minTier": 2,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 0.3,
+        "magnitudeUnit": "ManaCapacityFraction",
+        "requires": [
+          "WorkerDigging"
+        ]
+      }
+    },
+    {
+      "rowName": "LostTraveler",
+      "DisplayName": "Lost traveler",
+      "bBane": false,
+      "Weight": 7,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Choice",
+        "minTier": 1,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 0.1,
+        "magnitudeUnit": "ManaCapacityFraction",
+        "requires": [
+          "OpenEntrance"
+        ]
+      }
+    },
+    {
+      "rowName": "RivalEcho",
+      "DisplayName": "Rival echo",
+      "bBane": false,
+      "Weight": 3,
+      "Target": "CoreRing:0",
+      "Cell": "",
+      "MinRunSeconds": 900,
+      "MinDefenders": 5,
+      "proposed": {
+        "category": "Choice",
+        "minTier": 3,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 0.5,
+        "magnitudeUnit": "ManaCapacityFraction",
+        "oncePerRun": true
+      }
+    },
+    {
+      "rowName": "Deserter",
+      "DisplayName": "Deserter",
+      "bBane": false,
+      "Weight": 6,
+      "Target": "Room",
+      "Cell": "",
+      "MinRunSeconds": 900,
+      "MinDefenders": 5,
+      "proposed": {
+        "category": "Choice",
+        "minTier": 3,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 0.1,
+        "magnitudeUnit": "ManaCapacityFraction",
+        "requires": [
+          "RaidsSurvived>=1",
+          "Rooms>=3"
+        ]
+      }
+    },
+    {
+      "rowName": "DwarvenSurveyor",
+      "DisplayName": "Dwarven surveyor",
+      "bBane": false,
+      "Weight": 4,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Choice",
+        "minTier": 2,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 0.4,
+        "magnitudeUnit": "ManaCapacityFractionCost",
+        "requires": [
+          "OpenEntrance",
+          "UnrevealedLocations>=1"
+        ],
+        "oncePerRun": true
+      }
+    },
+    {
+      "rowName": "StarvingBeast",
+      "DisplayName": "Starving beast",
+      "bBane": false,
+      "Weight": 6,
+      "Target": "Entrance",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Choice",
+        "minTier": 2,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 0.2,
+        "magnitudeUnit": "ManaCapacityFractionCost",
+        "requires": [
+          "OpenEntrance"
+        ]
+      }
+    },
+    {
+      "rowName": "SealedDoor",
+      "DisplayName": "Sealed door",
+      "bBane": false,
+      "Weight": 5,
+      "Target": "DigFront",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Choice",
+        "minTier": 2,
+        "delivery": "ChoiceSlate",
+        "camera": "FrameTarget",
+        "durationSeconds": 0,
+        "magnitude": 0.1,
+        "magnitudeUnit": "ManaCapacityFraction",
+        "requires": [
+          "WorkerDigging"
+        ]
+      }
+    },
+    {
+      "rowName": "RestlessDead",
+      "DisplayName": "Restless dead",
+      "bBane": true,
+      "Weight": 8,
+      "Target": "Room",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 0,
+        "magnitude": 2.0,
+        "magnitudeUnit": "HostilesSpawned",
+        "fuseSeconds": 15,
+        "requires": [
+          "Rooms>=1"
+        ],
+        "themeMask": [
+          "Gothic"
+        ]
+      }
+    },
+    {
+      "rowName": "OldMineShaft",
+      "DisplayName": "Old mine shaft",
+      "bBane": false,
+      "Weight": 8,
+      "Target": "FogEdge",
+      "Cell": "",
+      "MinRunSeconds": 0,
+      "MinDefenders": 0,
+      "proposed": {
+        "category": "Boon",
+        "minTier": 1,
+        "maxTier": 3,
+        "delivery": "Instant",
+        "camera": "FogEdgeMarker",
+        "durationSeconds": 0,
+        "magnitude": 0.1,
+        "magnitudeUnit": "ManaCapacityFraction",
+        "themeMask": [
+          "GoblinTunnels"
+        ]
+      }
+    },
+    {
+      "rowName": "SporeBloom",
+      "DisplayName": "Spore bloom",
+      "bBane": true,
+      "Weight": 8,
+      "Target": "Room",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "Instant",
+        "camera": "PingOnly",
+        "durationSeconds": 150,
+        "magnitude": 0.5,
+        "magnitudeUnit": "UnitSpeedMultiplierInAffectedRooms",
+        "requires": [
+          "Rooms>=1"
+        ],
+        "themeMask": [
+          "FungalWarren"
+        ]
+      }
+    },
+    {
+      "rowName": "FloodSurge",
+      "DisplayName": "Flood surge",
+      "bBane": true,
+      "Weight": 8,
+      "Target": "Deepest",
+      "Cell": "",
+      "MinRunSeconds": 300,
+      "MinDefenders": 2,
+      "proposed": {
+        "category": "Bane",
+        "minTier": 2,
+        "delivery": "FusedWarning",
+        "camera": "AutoPan",
+        "durationSeconds": 150,
+        "magnitude": 4.0,
+        "magnitudeUnit": "TilesUnusable",
+        "fuseSeconds": 15,
+        "requires": [
+          "DugDepth>=2"
+        ],
+        "themeMask": [
+          "SunkenRuins"
+        ]
+      }
+    }
+  ],
+  "locationEvents": "Moved to events-locations.json. Needs its own DataTable and row struct; it cannot share this row type or the single global weighted draw."
 }

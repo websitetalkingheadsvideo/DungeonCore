@@ -1,5 +1,7 @@
 # Invaders — parties, AI, and character sheets
 
+**Not invaders:** the characters the Random Events pool brings in — Gollum, bandits, hatchlings, ghosts, smugglers, a tamable beast — are **Denizens**, a separate `EntityKind` ([Denizens.md](./Denizens.md)). They do not want the core, do not arrive on raid waves and are not part of any party comp. Some reuse invader meshes; that is mesh reuse, not category.
+
 Surface **adventurer parties** that raid the dungeon. Visual roster and Fab picks: [Monsters.md](./Monsters.md#intruders-adventurers). Paragon MOBA reference (stats, wiki links, roster map): [Invaders-Paragons.md](./Invaders-Paragons.md). Store items that change invader behavior: [Store.md](./Store.md). This doc is the **single place** for raid AI, party state, and per-invader data the simulation needs.
 
 **Status:** Raid AI, spawn tables, and runtime character sheets are **not** implemented in UE yet. **Meshes:** Common-line **Firefly party** + Fab knights + partial **Paragon** packs live under `/Game/Invaders/` ([In UE](#in-ue-gameinvaders)). Role → path for spawn wiring remains in [Monsters.md — Intruders](./Monsters.md#intruders-adventurers).
@@ -15,7 +17,7 @@ Surface **adventurer parties** that raid the dungeon. Visual roster and Fab pick
 
 **Source of truth for paths:** `/Game/Invaders/...` as shown in UE. **Source of truth for “on disk in repo”:** only what lives under `DungeonCore/Content/`. Missing `Content/Invaders/ParagonBoris/` does **not** mean Boris is unused — launcher-mounted heroes can sit in the vault and still appear under `Invaders` in the browser. Full owned Paragon list: [Invaders-Paragons.md — Owned catalog](./Invaders-Paragons.md#owned-catalog-vs-in-project). Migrate/copy only when a hero needs a fixed shipped path ([asset-library-first](../.cursor/rules/asset-library-first.mdc) — subset migration, not duplicate entire vault).
 
-**Custom party (always on disk):** Dwarf, Elf-Archer, Elf-Mage, Thelma, Wizard, Paladin, GKnight, HeroicWarrior, Shared, … — mesh rows below mirror those folders.
+**Custom party (always on disk):** Dwarf, Elf-Archer, Elf-Mage, Thelma, Wizard, Paladin, GKnight, Knight2, Eva, HeroicWarrior, Shared, … — mesh rows below mirror those folders.
 
 **Review maps (Unreal — not git):** Use these levels to see what is **placed** in the project. Agents: prefer Unreal MCP; if down, scan the level `.umap` for `/Game/...` path strings (launcher Paragon may exist in the browser but not appear until placed on a map).
 
@@ -67,6 +69,8 @@ Shared kit: charcoal wool, ivory linen, dark leather, brushed steel, muted navy 
 | --- | --- | --- |
 | **Paladin** (RPG set) | `Paladin/Paladin` | CC humanoid; retarget idles from `GKnight` (`Retargeted_Anims/anim_Idle_SK_GothicKnight_VA_Paladin`). Tank / Cleric flavor for templates — assign in spawn table. |
 | **Gothic Knight** | `GKnight/Meshes/SK_GothicKnight_VA` … `VF` | Fab modular set (body/head/cape/parts under `Meshes/Parts/`). Default spawn: **VA** unless template picks variant. Bruiser / Tank alt per [Monsters.md](./Monsters.md#intruders-adventurers). |
+| **Knight 2** | `Knight2/Mesh/Full/SK_Knight2_skin_1` | Fab pack under `Invaders/Knight2/`. Skins `skin_1`–`skin_3` + modular `Mesh/Parts/`; demo ABP under `Animations/Demo/`. Sheet `Invader.Knight2.Common` — **Tank** (shield + mace). |
+| **Eva** (Thief) | `Eva/Mesh/SK_Eva` | Female thief; sheet `Invader.Thief.Common` (lockpick + climb). Knife prop `Eva/Mesh/SM_Knife`. Alt: `Medieval_Assassin_Girl`. |
 | **Hero** | `HeroicWarrior/SM_HeroicWarrior` | **Static mesh only** — no skeleton / ABP yet ([TODO.md](../TODO.md)). |
 
 ### Paragon packs (migrated subset)
@@ -84,15 +88,15 @@ Mounted under `Invaders/Paragon*` (hero mesh + Epic anim sets). Use for **Parago
 | Cleric | `ParagonZinx` | `Zinx` |
 | — (extra migrated) | `ParagonGideon` | `Gideon` — no DC role row yet; candidate Bruiser/Mage |
 
-**Not in project:** Fab **Wanderer**, **Thief** (Medieval Assassin Girl), **Assassin** Paragon seats — still mount TBD ([Monsters.md](./Monsters.md#intruders-adventurers)).
+**Not in project:** Fab **Wanderer**, **Assassin** Paragon seats — still mount TBD ([Monsters.md](./Monsters.md#intruders-adventurers)). **Thief** = **Eva** (`Invaders/Eva/`).
 
 ### Composition hooks (Firefly + Fab)
 
 | Template | Suggested Common meshes (when rigged) |
 | --- | --- |
 | `ScoutDuo` | `Dwarf_Fighter` + `Elf_Archer` |
-| `FrontBack` | Front: `Dwarf_Fighter`, `Invader_Thelma`, or `Paladin` + back: `Invader_Wizard_Unreal` or `Elf_Mage` |
-| `Classic` | Front: `Paladin` or `SK_GothicKnight_VA` or `Dwarf_Fighter` / `Invader_Thelma` · damage: `Elf_Archer` · caster: `Invader_Wizard_Unreal` or `Elf_Mage` · heal: `Zinx` |
+| `FrontBack` | Front: `Dwarf_Fighter`, `Invader_Thelma`, `Paladin`, or `SK_Knight2_skin_1` + back: `Invader_Wizard_Unreal` or `Elf_Mage` |
+| `Classic` | Front: `Paladin` or `SK_GothicKnight_VA` or `SK_Knight2_skin_1` or `Dwarf_Fighter` / `Invader_Thelma` · damage: `Elf_Archer` · caster: `Invader_Wizard_Unreal` or `Elf_Mage` · heal: `Zinx` |
 | `FireflyFour` | `Dwarf_Fighter` + `Elf_Archer` + `Invader_Wizard_Unreal` + `Invader_Thelma` (cleric slot: **Zinx** or future Firefly cleric) |
 
 ## Goals
@@ -257,7 +261,7 @@ Sheets list **starting tags** only. Runtime union = `Unit.StartingTags ∪ Party
 | Mage | 0.6 | −0.1 | 0.25 | 0.4 | 0.4 | 0.30 | — |
 | Wanderer (fodder) | 0.2 | 0 | 0.35 | 0.45 | 0.15 | 0.65 | none |
 
-**Firefly party archetypes** (meshes in UE — see [In UE](#in-ue-gameinvaders)): `Dwarf_Fighter` → Fighter (tank-leaning); `Elf_Archer` → Scout / Archer; `Invader_Thelma` → Fighter (armor / helm / axe); `Invader_Wizard_Unreal` or `Elf_Mage` → Mage. **Paladin** / **Gothic Knight** → Tank or Bruiser per spawn template. **Zinx** → Cleric when Paragon line or mixed party.
+**Firefly party archetypes** (meshes in UE — see [In UE](#in-ue-gameinvaders)): `Dwarf_Fighter` → Fighter (tank-leaning); `Elf_Archer` → Scout / Archer; `Invader_Thelma` → Fighter (armor / helm / axe); `Invader_Wizard_Unreal` or `Elf_Mage` → Mage. **Paladin** / **Knight 2** / **Gothic Knight** → Tank or Bruiser per spawn template. **Zinx** → Cleric when Paragon line or mixed party.
 
 ## Learning, witnessing, and events
 

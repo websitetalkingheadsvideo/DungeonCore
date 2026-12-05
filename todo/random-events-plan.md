@@ -97,6 +97,13 @@
 
 Phases **1 → 2 → 5 → 6 (two events)** before full location art. Proves settings, mountain edge, and event cadence without blocking on Fab imports.
 
+## Characters this needs
+
+The pool calls for fifteen **Denizens** — a third `EntityKind` beside Defender
+and Invader ([Design/Denizens.md](../Design/Denizens.md)). Tracked separately in
+[denizen-characters-plan.md](./denizen-characters-plan.md); this plan owns the
+scheduler, map and locations, not the characters.
+
 ## Non-goals
 
 - Events that stamp new permanent mountain locations

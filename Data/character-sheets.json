@@ -2361,10 +2361,10 @@
       "SheetId": "Invader.Thief.Common",
       "EntityKind": "Invader",
       "ArchetypeId": "Thief",
-      "DisplayName": "Thief",
+      "DisplayName": "Eva",
       "Tagline": "",
       "ShortDescription": "",
-      "MeshRef": "",
+      "MeshRef": "/Game/Invaders/Eva/Mesh/SK_Eva",
       "InvaderLine": "Common",
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
@@ -2433,9 +2433,7 @@
         "Knows_MimicRisk",
         "Knows_LeyTraps",
         "Knows_MirageVeil"
-      ],
-      "MeshPipeline": "Hi3D",
-      "MeshTargetPath": "/Game/Invaders/Thief/"
+      ]
     },
     {
       "SheetId": "Invader.HeroicWarrior.Common",
@@ -2994,6 +2992,79 @@
           "EffectTags": [
             "Melee",
             "Dash"
+          ]
+        }
+      ],
+      "ExpeditionGear": {
+        "HasRope": false,
+        "RopeLengthUU": 0,
+        "HasLockpick": false,
+        "CanClimbWalls": false,
+        "HasSustainedFlight": false
+      },
+      "InvaderBehavior": {
+        "Caution": 0.3,
+        "CohesionBias": 0.3,
+        "FollowerWeight": 0.55,
+        "HelperWeight": 0.7,
+        "ScoutRating": 0.2,
+        "LootGreed": 0.35
+      },
+      "StartingKnowledgeTags": []
+    },
+    {
+      "SheetId": "Invader.Knight2.Common",
+      "EntityKind": "Invader",
+      "ArchetypeId": "Tank",
+      "DisplayName": "Knight 2",
+      "Tagline": "",
+      "ShortDescription": "",
+      "MeshRef": "/Game/Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1",
+      "InvaderLine": "Common",
+      "StatSource": "HandTuned",
+      "ReferenceTier": "Fodder",
+      "Vitals": {
+        "MaxHealth": 28.8,
+        "HealthRegenPerSec": 0,
+        "MoveSpeed": 285,
+        "BasicDamage": 4.4,
+        "AttackPeriod": 0.95,
+        "CleavePct": 0.15,
+        "BasicAffinity": "Physical",
+        "BasicDefense": 18,
+        "AbilityDefense": 14
+      },
+      "Ratings": {
+        "BasicDamage": 5,
+        "AbilityDamage": 2,
+        "Durability": 5,
+        "Mobility": 4
+      },
+      "Abilities": [
+        {
+          "AbilityId": "Invader_Knight2_Common.Primary",
+          "Slot": "Primary",
+          "DisplayName": "Guard / damage soak taunt",
+          "DamageType": "Ability",
+          "BaseDamage": 7,
+          "CooldownSec": 8,
+          "RangeUU": 0,
+          "EffectTags": [
+            "Melee",
+            "AOE"
+          ]
+        },
+        {
+          "AbilityId": "Invader_Knight2_Common.Secondary",
+          "Slot": "Secondary",
+          "DisplayName": "Shield slam",
+          "DamageType": "Ability",
+          "BaseDamage": 6,
+          "CooldownSec": 12,
+          "RangeUU": 0,
+          "EffectTags": [
+            "Melee",
+            "AOE"
           ]
         }
       ],
