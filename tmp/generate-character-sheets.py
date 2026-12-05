@@ -1919,7 +1919,6 @@ def main() -> None:
     invaders = [
         _wanderer_common_sheet(),
         _thief_common_sheet(),
-        invader_sheet("Invader.HeroicWarrior.Common", "Hero", "Heroic Warrior", "/Game/Invaders/HeroicWarrior/SM_HeroicWarrior", line="Common"),
         invader_sheet("Invader.DwarfFighter.Common", "Fighter", "Dwarf Fighter", "/Game/Invaders/Dwarf/Dwarf_Fighter", line="Common"),
         invader_sheet("Invader.ElfArcher.Common", "Archer", "Elf Bowman", "/Game/Invaders/Elf-Archer/Elf_Archer", line="Common"),
         invader_sheet("Invader.Thelma.Common", "Fighter", "Thelma", "/Game/Invaders/Thelma/Invader_Thelma", line="Common"),

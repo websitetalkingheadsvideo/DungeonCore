@@ -127,7 +127,7 @@ Surface heroes — not dungeon families. **Full Epic Paragon hero catalog owned*
 | **Wanderer** | Wanderer | — |
 | **Thief** | **Eva** `Invaders/Eva/Mesh/SK_Eva` | Female thief; sheet `Invader.Thief.Common` (**lockpick** + **climb walls**). Alt still in project: `Invaders/Medieval_Assassin_Girl` |
 | **Assassin** | — | Paragon: **Countess**, **Kallari**, … ([Invaders-Paragons.md](./Invaders-Paragons.md)); burst combat, not the Thief expedition kit |
-| **Hero** | `Invaders/HeroicWarrior/SM_HeroicWarrior` | Static mesh only — skeletal TBD |
+| **Hero** | — | **Dropped** — former `HeroicWarrior` static mesh deleted (no skeleton). Use **Warrior Queen** / Firefly fighters / Paragon Champion for that seat. |
 | **Champion** | Paragon: **Terra** (`/Game/Invaders/ParagonTerra`) | Warrior Queen (rigged) — alternate |
 | **Tank** | Paragon: **Greystone** (`/Game/Invaders/ParagonGreystone`) | Paragon **Rampage** (Tank alt); `Invaders/Paladin/Paladin` (CC); **Knight 2** `Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1`; `Invaders/GKnight/` (**Gothic Knight** VA–VF) |
 | **Bruiser** | Paragon: **Kwang** (`/Game/Invaders/ParagonKwang`) | `Invaders/GKnight/Meshes/SK_GothicKnight_VA` (Fab modular **Gothic Knight**) |

@@ -8,7 +8,7 @@
 - [ ] **Quixel / Megascans — MCP assessment** — With account unblocked, assess Quixel Bridge workflow through Unreal MCP (open Bridge, export a free asset, confirm `/Game` import, select/preview via MCP, then migrate + wire into project as needed).
 - [ ] **Character powers** — Design abilities for every creature family (Worker / Minion / Elite / Boss tiers in `Design/Monsters.md`) and every invader role (Wanderer, Assassin, Hero, plus Paragon additions). Cover role, active and passive powers, and counters (which traps and monsters beat them).
 - [x] **Worker picks** — Done 2026-11 (Hi3D + UE). Evil Fairies worker is `EvilFairies/dark_fairy_worker_1` in [Monsters.md](Design/Monsters.md); all six families now have a Worker tier in the UE grid.
-- [ ] **Heroic Warrior (invader)** - Imported as a static mesh at `/Game/Invaders/HeroicWarrior/SM_HeroicWarrior` (55K tris, 2 m tall) from `F:\Epic\Heroic_Warrior-7d3733ab`. No skeleton: rig it in AccuRig, reimport as a skeletal mesh, and hook up its separate texture (`fbx\textures\heroic_fantasy_brythu_0926193638_refine.png`).
+- [x] **Heroic Warrior (invader)** — **Deleted** 2026-12-05 (static mesh only, no skeleton — worthless for gameplay). Do not reimport unless a skeletal version exists.
 - [ ] **Convert Fab creatures to the CC skeleton** (Character Creator / AccuRig, same shared skeleton as Orc minion — pipeline ref `orc_minion.fbx`; tier mesh `Orcs/MetaGoblin/MHC_MetaGoblin`) so every humanoid shares one animation set. Export FBX to `D:\DungeonCore\` and import. Still to convert:
   - Orc Elite — `Orcs/elite_orc`
   - Orc Boss — `Orcs/OrcBoss/Orc_Boss_unreal`

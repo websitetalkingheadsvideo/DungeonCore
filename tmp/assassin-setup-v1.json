@@ -1,0 +1,131 @@
+{
+  "mesh_xform": {
+    "location": {
+      "x": 1155,
+      "y": -675,
+      "z": 0
+    },
+    "rotation": {
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0
+    },
+    "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  },
+  "mesh_values": {
+    "SkeletalMeshAsset": {
+      "refPath": "/Game/Invaders/Medieval_Assassin_Girl/Meshes/base_mesh/SKM_base_mesh_ue.SKM_base_mesh_ue"
+    },
+    "AnimationMode": "AnimationSingleNode",
+    "AnimationData": {
+      "animToPlay": {
+        "refPath": "/Game/Invaders/Medieval_Assassin_Girl/animation/assassin/anim_assassin_idle_1.anim_assassin_idle_1"
+      },
+      "bSavedLooping": true,
+      "bSavedPlaying": true,
+      "savedPosition": 0,
+      "savedPlayRate": 1
+    },
+    "AnimClass": "None"
+  },
+  "label_xform": {
+    "location": {
+      "x": 1155,
+      "y": -557,
+      "z": 1
+    },
+    "rotation": {
+      "pitch": 0,
+      "yaw": 89.99999999999999,
+      "roll": 0
+    },
+    "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  },
+  "label_values": {
+    "Text": "Assassin Girl",
+    "HorizontalAlignment": "EHTA_Center",
+    "WorldSize": 20,
+    "TextRenderColor": {
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "a": 1
+    },
+    "XScale": 1,
+    "YScale": 1
+  },
+  "wanderer_xform": {
+    "location": {
+      "x": 1815,
+      "y": -675,
+      "z": 0
+    },
+    "rotation": {
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0
+    },
+    "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  },
+  "wanderer_values": {
+    "SkeletalMeshAsset": {
+      "refPath": "/Game/Invaders/Wanderer/Wanderer_Unreal.Wanderer_Unreal"
+    },
+    "AnimationMode": "AnimationSingleNode",
+    "AnimationData": {
+      "animToPlay": {
+        "refPath": "/Game/Invaders/Wanderer/Motion/Wanderer_Unreal_Anim.Wanderer_Unreal_Anim"
+      },
+      "bSavedLooping": true,
+      "bSavedPlaying": true,
+      "savedPosition": 0,
+      "savedPlayRate": 1
+    },
+    "AnimClass": "None"
+  },
+  "knight_xform": {
+    "location": {
+      "x": 1485,
+      "y": -675,
+      "z": 0
+    },
+    "rotation": {
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0
+    },
+    "scale": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+    }
+  },
+  "knight_values": {
+    "SkeletalMeshAsset": {
+      "refPath": "/Game/Invaders/Knight2/Mesh/Full/SK_Knight2_skin_3.SK_Knight2_skin_3"
+    },
+    "AnimationMode": "AnimationSingleNode",
+    "AnimationData": {
+      "animToPlay": {
+        "refPath": "/Game/Invaders/Knight2/Animations/Demo/ThirdPersonIdle.ThirdPersonIdle"
+      },
+      "bSavedLooping": true,
+      "bSavedPlaying": true,
+      "savedPosition": 0,
+      "savedPlayRate": 1
+    },
+    "AnimClass": "None"
+  }
+}

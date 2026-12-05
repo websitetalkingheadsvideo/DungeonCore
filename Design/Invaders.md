@@ -4,7 +4,7 @@
 
 Surface **adventurer parties** that raid the dungeon. Visual roster and Fab picks: [Monsters.md](./Monsters.md#intruders-adventurers). Paragon MOBA reference (stats, wiki links, roster map): [Invaders-Paragons.md](./Invaders-Paragons.md). Store items that change invader behavior: [Store.md](./Store.md). This doc is the **single place** for raid AI, party state, and per-invader data the simulation needs.
 
-**Status:** Raid AI, spawn tables, and runtime character sheets are **not** implemented in UE yet. **Meshes:** Common-line **Firefly party** + Fab knights + partial **Paragon** packs live under `/Game/Invaders/` ([In UE](#in-ue-gameinvaders)). Role → path for spawn wiring remains in [Monsters.md — Intruders](./Monsters.md#intruders-adventurers).
+**Status:** Raid AI, spawn tables, and runtime character sheets are **not** implemented in UE yet. **Meshes:** Common-line **Firefly party** + Fab / CC humanoids + **Paragon** packs live under `/Game/Invaders/` ([In UE](#in-ue-gameinvaders)). Role → path for spawn wiring remains in [Monsters.md — Intruders](./Monsters.md#intruders-adventurers).
 
 ## In UE (`/Game/Invaders/`)
 
@@ -13,40 +13,68 @@ Surface **adventurer parties** that raid the dungeon. Visual roster and Fab pick
 | Layer | Meaning | How agents should inventory |
 | --- | --- | --- |
 | **Unreal `/Game/`** | Everything PIE and spawn code can use: Firefly/CC imports, **plus** Paragon heroes **added from the Epic launcher** (vault mount — **no** full pack copy into the repo). | Unreal MCP / Asset Registry, or **Copy Reference** from Content Browser. |
-| **`DungeonCore/Content/` on disk** | Physical `.uasset` files under the game (folder is **gitignored**). Matches **custom** invaders and **migrated** Paragon subsets only. | Shell `dir` — reliable for Dwarf, Wizard, Thelma, etc.; **not** a complete Paragon roster. |
+| **`DungeonCore/Content/` on disk** | Physical `.uasset` files under the game (folder is **gitignored**). Matches **custom** invaders and **migrated** Paragon subsets only. | Shell `dir` — reliable for Dwarf, Wizard, Thelma, Wanderer, etc.; **not** a complete Paragon roster. |
 
 **Source of truth for paths:** `/Game/Invaders/...` as shown in UE. **Source of truth for “on disk in repo”:** only what lives under `DungeonCore/Content/`. Missing `Content/Invaders/ParagonBoris/` does **not** mean Boris is unused — launcher-mounted heroes can sit in the vault and still appear under `Invaders` in the browser. Full owned Paragon list: [Invaders-Paragons.md — Owned catalog](./Invaders-Paragons.md#owned-catalog-vs-in-project). Migrate/copy only when a hero needs a fixed shipped path ([asset-library-first](../.cursor/rules/asset-library-first.mdc) — subset migration, not duplicate entire vault).
 
-**Custom party (always on disk):** Dwarf, Elf-Archer, Elf-Mage, Thelma, Wizard, Paladin, GKnight, Knight2, Eva, HeroicWarrior, Shared, … — mesh rows below mirror those folders.
+**Custom / Fab on disk:** Dwarf, Elf-Archer, Elf-Mage, Thelma, Wizard, Wanderer, Warrior_Queen, Medieval_Assassin_Girl, Eva, Paladin, GKnight, Knight2, Shared, … — mesh rows below mirror those folders.
 
 **Review maps (Unreal — not git):** Use these levels to see what is **placed** in the project. Agents: prefer Unreal MCP; if down, scan the level `.umap` for `/Game/...` path strings (launcher Paragon may exist in the browser but not appear until placed on a map).
 
 | Map | Purpose |
 | --- | --- |
-| **`/Game/Maps/Dev/L_Store`** | **Invader / store lineup** — Firefly party + Fab knights + Paragon invader subset on display (see table below). |
+| **`/Game/Maps/Dev/L_InvaderGallery`** | **Invader lineup (canonical)** — Common + Paragon invaders on display (tables below). Inventory dated **2026-12-05**. |
+| **`/Game/Maps/Dev/L_Store`** | Older store / lineup map — **superseded** for invader roster; keep for store props if needed. |
 | **`/Game/Maps/Dev/L_MonsterTierGallery`** | **Dungeon family tier gallery** — 6×5 Worker→Hero grid; Paragon **defender** heroes on Hero column ([Monsters.md — Monster tier gallery](./Monsters.md#monster-tier-gallery-review-map)). |
 
-**Placed on `L_Store` (level asset refs, 2025-11):** foot labels → primary mesh idle/display path.
+**Placed on `L_InvaderGallery` (foot label text → primary skeletal mesh).** Rows are Common (front), Common extras, then Paragon bands.
 
-| Label | Mesh (representative) |
+#### Common — Firefly + Fab (front row)
+
+| Label | Mesh |
 | --- | --- |
-| `Label_Dwarf` | `/Game/Invaders/Dwarf/Dwarf_Fighter` |
-| `Label_ElfArcher` | `/Game/Invaders/Elf-Archer/Elf_Archer` |
-| `Label_ElfMage` | `/Game/Invaders/Elf-Mage/Elf_Mage` |
-| `Label_Thelma` | `/Game/Invaders/Thelma/Invader_Thelma` |
-| `Label_Wizard` | `/Game/Invaders/Wizard/Invader_Wizard_Unreal` |
-| `Label_Paladin` | `/Game/Invaders/Paladin/Paladin` |
-| `Label_GothicKnight` | `/Game/Invaders/GKnight/Meshes/SK_GothicKnight_VA` |
-| `Label_Terra` | `.../Invaders/ParagonTerra/.../Meshes/Terra` |
-| `Label_Greystone` | `.../ParagonGreystone/.../Meshes/Greystone` |
-| `Label_Kwang` | `.../ParagonKwang/.../Meshes/Kwang_GDC` |
-| `Label_Phase` | `.../ParagonPhase/.../Meshes/Phase_GDC` |
-| `Label_Aurora` | `.../ParagonAurora/.../Meshes/Aurora` |
-| `Label_Sparrow` | `.../ParagonSparrow/.../Meshes/Sparrow` |
-| `Label_Zinx` | `.../ParagonZinx/.../Meshes/Zinx` |
-| `Label_Gideon` | `.../ParagonGideon/.../Meshes/Gideon` |
+| Dwarf | `/Game/Invaders/Dwarf/Dwarf_Fighter` |
+| Elf Archer | `/Game/Invaders/Elf-Archer/Elf_Archer` |
+| Elf Mage | `/Game/Invaders/Elf-Mage/Elf_Mage` |
+| Paladin | `/Game/Invaders/Paladin/Paladin` |
+| Gothic Knight | `/Game/Invaders/GKnight/Meshes/SK_GothicKnight_VA` |
+| Thelma | `/Game/Invaders/Thelma/Invader_Thelma` |
+| Wizard | `/Game/Invaders/Wizard/Invader_Wizard_Unreal` |
 
-**Launcher-only Paragon** (e.g. **Boris**, **Crunch**, **Rampage** under `Invaders`, …) can show under `/Game/Invaders/` in Content Browser via Epic add **without** copying the pack into `DungeonCore/Content/`. They **won’t** appear in a `dir` of the repo; list them from UE or after you place them on a review map. Full owned roster: [Invaders-Paragons.md](./Invaders-Paragons.md#owned-catalog-vs-in-project).
+#### Common — extras (mid row)
+
+| Label | Mesh |
+| --- | --- |
+| Eva | `/Game/Invaders/Eva/Mesh/SK_Eva` |
+| Warrior Queen | `/Game/Invaders/Warrior_Queen/WarriorQueenUnreal` |
+| Assassin Girl | `/Game/Invaders/Medieval_Assassin_Girl/Meshes/base_mesh/SKM_base_mesh_ue` |
+| Knight 2 | `/Game/Invaders/Knight2/Mesh/Full/SK_Knight2_skin_3` |
+| Wanderer | `/Game/Invaders/Wanderer/Wanderer_Unreal` |
+
+#### Paragon — assigned / migrated band
+
+| Label | Mesh |
+| --- | --- |
+| Aurora | `/Game/Invaders/ParagonAurora/.../Meshes/Aurora` |
+| Gideon | `/Game/Invaders/ParagonGideon/.../Meshes/Gideon` |
+| Greystone | `/Game/Invaders/ParagonGreystone/.../Meshes/Greystone` |
+| Kwang | `/Game/Invaders/ParagonKwang/.../Meshes/Kwang_GDC` |
+| Phase | `/Game/Invaders/ParagonPhase/.../Meshes/Phase_GDC` |
+| Sparrow | `/Game/Invaders/ParagonSparrow/.../Meshes/Sparrow` |
+| Terra | `/Game/Invaders/ParagonTerra/.../Skins/GryphonKnight/Meshes/Terra_GryphonKnight` |
+| Zinx | **Label only** — no mesh placed; `ParagonZinx` pack not under `Content/Invaders/` on disk |
+
+#### Paragon — newly placed (back row)
+
+| Label | Mesh | Draft seat ([Invaders-Paragons.md](./Invaders-Paragons.md)) |
+| --- | --- | --- |
+| Yin | `/Game/Invaders/ParagonYin/.../Meshes/Yin` | Assassin |
+| Serath | `/Game/Invaders/ParagonSerath/.../Meshes/Serath` | Assassin |
+| Feng Mao | `/Game/Invaders/ParagonFengMao/.../Meshes/FengMao_GDC` | Bruiser |
+| Sun Wukong | `/Game/Invaders/ParagonSunWukong/.../Meshes/Wukong` | Bruiser |
+| Gideon | `/Game/Invaders/ParagonGideon/.../Meshes/Gideon` | Mage (duplicate display of mid-row Gideon) |
+
+**Launcher-only / unplaced Paragon** (e.g. **Boris**, **Crunch**, …) can show under `/Game/Invaders/` in Content Browser via Epic add **without** copying into `DungeonCore/Content/`. Full owned roster: [Invaders-Paragons.md](./Invaders-Paragons.md#owned-catalog-vs-in-project).
 
 Primary **skeletal mesh** (or static mesh) per custom / Fab adventurer. `—` = not imported. Paragon paths also summarized in [Invaders-Paragons.md](./Invaders-Paragons.md#invader-roster-paragon-meshes). Pipeline: Hi3D / Firefly → CC → AccuRIG → UE unless noted.
 
@@ -61,42 +89,48 @@ Shared kit: charcoal wool, ivory linen, dark leather, brushed steel, muted navy 
 | **Thelma** | Fighter (armored; helm + axe) | `Thelma/Invader_Thelma` | CC export — **character name**, not “wizard”; mesh gear = plate, helmet, axe |
 | **Wizard** | Mage (`GlassCannon` / `FrontBack`) | `Wizard/Invader_Wizard_Unreal` | Firefly staff-mage archetype; CC → UE |
 | **Elf Mage** | Mage (alt) | `Elf-Mage/Elf_Mage` | Separate mesh from bowman; CC in UE |
-| **Female Cleric** (optional party slot) | Cleric | — | Paragon **Zinx** or future Firefly cleric — see below |
+| **Female Cleric** (optional party slot) | Cleric | — | Paragon **Zinx** (pack / gallery mesh TBD) or future Firefly cleric — see below |
 
 ### Fab / CC humanoids (Common line)
 
 | Design role | UE asset | Notes |
 | --- | --- | --- |
+| **Wanderer** | `Wanderer/Wanderer_Unreal` | Fodder Common; idle `Wanderer/Motion/Wanderer_Unreal_Anim`. On `L_InvaderGallery`. |
+| **Warrior Queen** | `Warrior_Queen/WarriorQueenUnreal` | Champion **alt** (vs Terra); idle `Warrior_Queen/Motion/WarriorQueenUnreal_Anim`. On gallery. |
 | **Paladin** (RPG set) | `Paladin/Paladin` | CC humanoid; retarget idles from `GKnight` (`Retargeted_Anims/anim_Idle_SK_GothicKnight_VA_Paladin`). Tank / Cleric flavor for templates — assign in spawn table. |
 | **Gothic Knight** | `GKnight/Meshes/SK_GothicKnight_VA` … `VF` | Fab modular set (body/head/cape/parts under `Meshes/Parts/`). Default spawn: **VA** unless template picks variant. Bruiser / Tank alt per [Monsters.md](./Monsters.md#intruders-adventurers). |
-| **Knight 2** | `Knight2/Mesh/Full/SK_Knight2_skin_1` | Fab pack under `Invaders/Knight2/`. Skins `skin_1`–`skin_3` + modular `Mesh/Parts/`; demo ABP under `Animations/Demo/`. Sheet `Invader.Knight2.Common` — **Tank** (shield + mace). |
-| **Eva** (Thief) | `Eva/Mesh/SK_Eva` | Female thief; sheet `Invader.Thief.Common` (lockpick + climb). Knife prop `Eva/Mesh/SM_Knife`. Alt: `Medieval_Assassin_Girl`. |
-| **Hero** | `HeroicWarrior/SM_HeroicWarrior` | **Static mesh only** — no skeleton / ABP yet ([TODO.md](../TODO.md)). |
+| **Knight 2** | `Knight2/Mesh/Full/SK_Knight2_skin_3` | Gallery default **skin_3** (skins `skin_1`–`skin_3` + modular `Mesh/Parts/`). Sheet `Invader.Knight2.Common` — **Tank** (shield + mace). |
+| **Assassin Girl** | `Medieval_Assassin_Girl/Meshes/base_mesh/SKM_base_mesh_ue` | On gallery. **Thief** alt mesh vs **Eva**; combat-assassin look — do not conflate with Paragon Assassin seat. |
+| **Eva** (Thief) | `Eva/Mesh/SK_Eva` | Primary sheet `Invader.Thief.Common` (lockpick + climb). Knife prop `Eva/Mesh/SM_Knife`. Idle `Eva/Animations/Demo/ThirdPersonIdle`. On mid row of `L_InvaderGallery`. |
 
 ### Paragon packs (migrated subset)
 
 Mounted under `Invaders/Paragon*` (hero mesh + Epic anim sets). Use for **Paragon line** raids; same trap/party AI as Common.
 
-| Design role | Folder | Primary mesh |
+| Design role | Folder | Primary mesh (gallery) |
 | --- | --- | --- |
-| Champion | `ParagonTerra` | `Terra` |
+| Champion | `ParagonTerra` | `Terra_GryphonKnight` (GryphonKnight skin — not default `Terra`) |
 | Tank | `ParagonGreystone` | `Greystone` |
-| Bruiser | `ParagonKwang` | `Kwang` |
-| Mage | `ParagonPhase` | `Phase` |
+| Bruiser | `ParagonKwang` | `Kwang_GDC` |
+| Bruiser (alt) | `ParagonFengMao` | `FengMao_GDC` |
+| Bruiser (alt) | `ParagonSunWukong` | `Wukong` |
+| Mage | `ParagonPhase` | `Phase_GDC` |
 | Mage (alt) | `ParagonAurora` | `Aurora` |
+| Mage (alt) | `ParagonGideon` | `Gideon` |
 | Archer | `ParagonSparrow` | `Sparrow` |
-| Cleric | `ParagonZinx` | `Zinx` |
-| — (extra migrated) | `ParagonGideon` | `Gideon` — no DC role row yet; candidate Bruiser/Mage |
+| Assassin | `ParagonYin` | `Yin` |
+| Assassin (alt) | `ParagonSerath` | `Serath` |
+| Cleric | `ParagonZinx` | **Missing on gallery / disk under Invaders** — seat still design-primary; remount or place when pack is available |
 
-**Not in project:** Fab **Wanderer**, **Assassin** Paragon seats — still mount TBD ([Monsters.md](./Monsters.md#intruders-adventurers)). **Thief** = **Eva** (`Invaders/Eva/`).
+**Assassin seat (Paragon):** gallery now has **Yin** + **Serath**; other candidates (Countess, Kallari, …) still catalog-only ([Invaders-Paragons.md](./Invaders-Paragons.md)). **Thief** Common = **Eva** (primary) / **Assassin Girl** (gallery / alt).
 
 ### Composition hooks (Firefly + Fab)
 
 | Template | Suggested Common meshes (when rigged) |
 | --- | --- |
-| `ScoutDuo` | `Dwarf_Fighter` + `Elf_Archer` |
-| `FrontBack` | Front: `Dwarf_Fighter`, `Invader_Thelma`, `Paladin`, or `SK_Knight2_skin_1` + back: `Invader_Wizard_Unreal` or `Elf_Mage` |
-| `Classic` | Front: `Paladin` or `SK_GothicKnight_VA` or `SK_Knight2_skin_1` or `Dwarf_Fighter` / `Invader_Thelma` · damage: `Elf_Archer` · caster: `Invader_Wizard_Unreal` or `Elf_Mage` · heal: `Zinx` |
+| `ScoutDuo` | `Dwarf_Fighter` + `Elf_Archer` · or `SK_Eva` / `Wanderer_Unreal` + fighter |
+| `FrontBack` | Front: `Dwarf_Fighter`, `Invader_Thelma`, `Paladin`, `SK_Knight2_skin_3`, or `WarriorQueenUnreal` + back: `Invader_Wizard_Unreal` or `Elf_Mage` |
+| `Classic` | Front: `Paladin` or `SK_GothicKnight_VA` or `SK_Knight2_skin_3` or `Dwarf_Fighter` / `Invader_Thelma` / `WarriorQueenUnreal` · damage: `Elf_Archer` or `SK_Eva` / `SKM_base_mesh_ue` · caster: `Invader_Wizard_Unreal` or `Elf_Mage` · heal: `Zinx` (when mounted) |
 | `FireflyFour` | `Dwarf_Fighter` + `Elf_Archer` + `Invader_Wizard_Unreal` + `Invader_Thelma` (cleric slot: **Zinx** or future Firefly cleric) |
 
 ## Goals
@@ -116,7 +150,7 @@ Mounted under `Invaders/Paragon*` (hero mesh + Epic anim sets). Use for **Parago
 | **Trap literacy** | Set of knowledge tags relevant to traps and dungeon fixtures. |
 | **Witnessed** | Unit had line-of-sight (or was within N cells) when the event fired. |
 | **Raid wave** | One surface incursion: one `PartyId`, spawns near the dungeon mouth. Size and power depend on **invader line** ([below](#raid-scaling-core-level)). |
-| **Invader line** | `Common` (Fab / custom — Wanderer, Hero, **Thief**, Firefly party) vs `Paragon` (Epic MOBA heroes). Same party AI; very different combat sheets. |
+| **Invader line** | `Common` (Fab / custom — Wanderer, **Thief**/Eva, Firefly party, knights) vs `Paragon` (Epic MOBA heroes). Same party AI; very different combat sheets. |
 | **Paragon-caliber** | Paragon line only: **two actives** per archetype on the sheet ([Character-Sheets.md](./Character-Sheets.md)); **not** full wiki level-15 numbers until the `ReferenceTier` band allows it. |
 
 ## Raid scaling (core level)
@@ -130,7 +164,7 @@ Surface response scales with [Dungeon Core Levels.md](./Dungeon%20Core%20Levels.
 
 ### Common line (Fab / custom)
 
-- **From core level 1:** raids may be **parties of 2 or 3** using Common meshes (e.g. Wanderer + Hero, or full **Firefly party** when rigged). Solo **Wanderer** remains valid cheap fodder.
+- **From core level 1:** raids may be **parties of 2 or 3** using Common meshes (e.g. Wanderer + Eva, or full **Firefly party** when rigged). Solo **Wanderer** remains valid cheap fodder.
 - **Party AI always on** when size > 1: `PartyId`, cohesion, witness learning, glyph reunite — same as Paragon groups.
 - **Power:** always treat as **well below** a Paragon hero. Default `ReferenceTier` = `Fodder`; apply `CommonPowerScalar` **≈ 0.4** on vitals and damage vs a Paragon-derived sheet at the same tier (tune in combat). **One** simple active or none; passives optional — not full MOBA kits.
 - **Frequency:** Common waves are the **bread and butter** (often, forgiving). They teach traps and party behavior before Paragon champions show up.
@@ -261,7 +295,7 @@ Sheets list **starting tags** only. Runtime union = `Unit.StartingTags ∪ Party
 | Mage | 0.6 | −0.1 | 0.25 | 0.4 | 0.4 | 0.30 | — |
 | Wanderer (fodder) | 0.2 | 0 | 0.35 | 0.45 | 0.15 | 0.65 | none |
 
-**Firefly party archetypes** (meshes in UE — see [In UE](#in-ue-gameinvaders)): `Dwarf_Fighter` → Fighter (tank-leaning); `Elf_Archer` → Scout / Archer; `Invader_Thelma` → Fighter (armor / helm / axe); `Invader_Wizard_Unreal` or `Elf_Mage` → Mage. **Paladin** / **Knight 2** / **Gothic Knight** → Tank or Bruiser per spawn template. **Zinx** → Cleric when Paragon line or mixed party.
+**Common archetypes** (meshes in UE — see [In UE](#in-ue-gameinvaders)): `Dwarf_Fighter` → Fighter (tank-leaning); `Elf_Archer` → Scout / Archer; `Invader_Thelma` → Fighter (armor / helm / axe); `Invader_Wizard_Unreal` or `Elf_Mage` → Mage; `Wanderer_Unreal` → Wanderer; `WarriorQueenUnreal` → Champion/Fighter; `SK_Eva` (primary Thief) / `SKM_base_mesh_ue` (Assassin Girl alt) → Thief. **Paladin** / **Knight 2** (`skin_3`) / **Gothic Knight** → Tank or Bruiser per spawn template. **Yin** / **Serath** → Assassin (Paragon). **Zinx** → Cleric when pack is remounted.
 
 ## Learning, witnessing, and events
 

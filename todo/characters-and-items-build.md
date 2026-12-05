@@ -1,0 +1,75 @@
+- [ ] 1- Firefly Cleric
+- [x] 2- Zinx — skipped (has a gun; not using)
+- [ ] 3- Mutant Elite (dedicated mesh)
+- [ ] 4- Hollow Walker
+- [x] 5- Orc Elite (CC skeleton)
+- [x] 6- Orc Boss (CC skeleton)
+- [x] 7- Fungal Boss (CC skeleton)
+- [x] 8- Mutant Worker (CC skeleton)
+- [x] 9- Mutant Minion (CC skeleton)
+- [x] 10- Mutant Boss (CC skeleton)
+- [x] 11- Narbash (war drum decision / hide)
+- [ ] 12- Gollum
+- [ ] 13- Bandit fighter A
+- [ ] 14- Bandit fighter B
+- [ ] 15- Bandit scout
+- [ ] 16- Hatchling
+- [ ] 17- Ghost
+- [ ] 18- Starving beast
+- [ ] 19- Bat flock
+- [ ] 20- Rat swarm
+- [ ] 21- Lost traveler
+- [ ] 22- Deserter
+- [ ] 23- Dwarven prospectors
+- [ ] 24- Dwarven surveyor
+- [ ] 25- Smugglers
+- [ ] 26- Stray creature
+- [ ] 27- Deep horror
+- [ ] 28- Countess
+- [ ] 29- Kallari
+- [ ] 30- Revenant
+- [ ] 31- Shinbi
+- [ ] 32- Muriel
+- [ ] 33- Crunch
+- [ ] 34- Riktor
+- [ ] 35- Steel
+- [ ] 36- Khaimera
+- [ ] 37- Morigesh
+- [ ] 38- Boris
+- [ ] 39- Runaway Cart Trap
+- [ ] 40- Unshackled Golem
+- [ ] 41- Shard Sentinel
+- [ ] 42- Spore Generator
+- [ ] 43- Prism Beam Trap
+- [ ] 44- Resonance Plate Trap
+- [ ] 45- Gravity Well Trap
+- [ ] 46- Loot Bait
+- [ ] 47- Ley Conduit
+- [ ] 48- Mana Reservoir
+- [ ] 49- Siphon Font
+- [ ] 50- Mirror Pillar
+- [ ] 51- Drag Lattice
+- [ ] 52- Displacement Glyph
+- [ ] 53- Crystal Barricade
+- [ ] 54- Entrance
+- [ ] 55- Mirage Veil
+- [ ] 56- Mending Node
+- [ ] 57- Alarm Chime
+- [ ] 58- Scrying Lens
+- [ ] 59- Decoy Core
+- [ ] 60- Mimic
+- [ ] 61- Alien egg clutch — Environments/Alien_Cave_Biome (SM_egg)
+- [ ] 62- Biomass creep tile — Environments/Alien_Cave_Biome (SM_alien_organism_*, MI_Alien_biomass_*)
+- [ ] 63- Bandit camp dressing — Environments/Cave_Camp (tents, bed, tables, crates, P_Fire)
+- [ ] 64- Waterfall — Environments/Cave_Camp (NS_water_fall) · alt SoulCave waterfall meshes
+- [ ] 65- Cathedral interior — Environments/GothicCathedral · alt AncientCrypt modular walls
+- [ ] 66- Lake + island — Environments/Cave_Camp + Modular_Sewer_Kit + Underwater_Shipwreck (BP_water / SM_water_plane)
+- [ ] 67- Raw mana stone — Environments/Crystal_Cave (SM_CrystalCluster_*)
+- [ ] 68- Strange relic — Environments/GothicCathedral (SM_Altar_A) · alt AncientCrypt SM_RitualStoneTable / FantasyDungeon SM_Chest
+- [ ] 69- Great bones — Environments/AncientCrypt (SM_Bone_01/02, SM_Skull)
+- [ ] 70- Sealed door — Environments/GothicCathedral (SM_Entrance_Door) · alt AncientCrypt SM_Gate_01
+- [ ] 71- Rubble pile — Environments/SoulCave (SM_Cave_Brick_Pile02, SM_RockPile) · alt Scene_OldMine debris
+- [ ] 72- Bat roost dressing — no Environments match (Niagara / new prop)
+- [ ] 73- Rat nest — no Environments match (Niagara / new prop)
+- [ ] 74- Mine rails + cart — Environments/Scene_OldMine (Ind_Min_Rail_*, Ind_Min_Cart_*)
+- [ ] 75- Spring basin — Environments/Modular_Sewer_Kit (SM_water_stream_*) · alt Cave_Camp BP_water

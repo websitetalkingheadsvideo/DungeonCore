@@ -1,0 +1,45 @@
+count=41
+sample_cref=/Game/Maps/Dev/L_InvaderGallery.L_InvaderGallery:PersistentLevel.SkeletalMeshActor_2.SkeletalMeshComponent0
+props_snippet={"skeletalMeshAsset":{"type":"object","title":"/Script/Engine.SkeletalMesh","description":"Represents a reference to a UObject or UClass.","properties":{"refPath":{"type":"string","description":"The reference stored as a soft path string."}},"required":["refPath"]},"animBlueprintGeneratedClass":{"type":"object","title":"Class@/Script/CoreUObject.Object","description":"Represents a reference to a UObject or UClass.","properties":{"refPath":{"type":"string","description":"The reference stored as a soft path string."}},"required":["refPath"]},"animClass":{"type":"object","title":"Class@/Script/Engine.AnimInstance","description":"The AnimBlueprint class to use. Use 'SetAnimInstanceClass' to change at runtime.","properties":{"refPath":{"type":"string","description":"The reference stored as a so
+---ROWS---
+Yin                              x=       0 y=   -2025 text=None mesh=/Game/Invaders/ParagonYin/Characters/Heroes/Yin/Meshes/Yin.Yin
+Serath                           x=     330 y=   -2025 text=None mesh=/Game/Invaders/ParagonSerath/Characters/Heroes/Serath/Meshes/Serath.Serath
+Feng Mao                         x=     660 y=   -2025 text=None mesh=/Game/Invaders/ParagonFengMao/Characters/Heroes/FengMao/Meshes/FengMao_GDC.FengMao_GDC
+Sun Wukong                       x=     990 y=   -2025 text=None mesh=/Game/Invaders/ParagonSunWukong/Characters/Heroes/Wukong/Meshes/Wukong.Wukong
+Gideon                           x=    1320 y=   -2025 text=None mesh=/Game/Invaders/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon.Gideon
+Yin_Label                        x=       0 y=   -1907 text='Yin' mesh=
+Serath_Label                     x=     330 y=   -1907 text='Serath' mesh=
+Feng Mao_Label                   x=     660 y=   -1907 text='Feng Mao' mesh=
+Sun Wukong_Label                 x=     990 y=   -1907 text='Sun Wukong' mesh=
+Gideon_Label                     x=    1320 y=   -1907 text='Gideon' mesh=
+Aurora                           x=       0 y=   -1350 text=None mesh=/Game/Invaders/ParagonAurora/Characters/Heroes/Aurora/Meshes/Aurora.Aurora
+Gideon                           x=     330 y=   -1350 text=None mesh=/Game/Invaders/ParagonGideon/Characters/Heroes/Gideon/Meshes/Gideon.Gideon
+Greystone                        x=     660 y=   -1350 text=None mesh=/Game/Invaders/ParagonGreystone/Characters/Heroes/Greystone/Meshes/Greystone.Greystone
+Kwang                            x=     990 y=   -1350 text=None mesh=/Game/Invaders/ParagonKwang/Characters/Heroes/Kwang/Meshes/Kwang_GDC.Kwang_GDC
+Phase                            x=    1320 y=   -1350 text=None mesh=/Game/Invaders/ParagonPhase/Characters/Heroes/Phase/Meshes/Phase_GDC.Phase_GDC
+Sparrow                          x=    1650 y=   -1350 text=None mesh=/Game/Invaders/ParagonSparrow/Characters/Heroes/Sparrow/Meshes/Sparrow.Sparrow
+Terra                            x=    1980 y=   -1350 text=None mesh=/Game/Invaders/ParagonTerra/Characters/Heroes/Terra/Skins/GryphonKnight/Meshes/Terra_GryphonKnight.Terra_GryphonKnight
+Aurora_Label                     x=       0 y=   -1232 text='Aurora' mesh=
+Gideon_Label                     x=     330 y=   -1232 text='Gideon' mesh=
+Greystone_Label                  x=     660 y=   -1232 text='Greystone' mesh=
+Kwang_Label                      x=     990 y=   -1232 text='Kwang' mesh=
+Phase_Label                      x=    1320 y=   -1232 text='Phase' mesh=
+Sparrow_Label                    x=    1650 y=   -1232 text='Sparrow' mesh=
+Terra_Label                      x=    1980 y=   -1232 text='Terra' mesh=
+Zinx_Label                       x=    2310 y=   -1232 text='Zinx' mesh=
+Assassin Girl_Label              x=    1155 y=    -557 text='Assassin Girl' mesh=
+Knight 2_Label                   x=    1485 y=    -557 text='Knight 2' mesh=
+Dwarf                            x=     330 y=       0 text=None mesh=/Game/Invaders/Dwarf/Dwarf_Fighter.Dwarf_Fighter
+Elf Archer                       x=     660 y=       0 text=None mesh=/Game/Invaders/Elf-Archer/Elf_Archer.Elf_Archer
+Elf Mage                         x=     990 y=       0 text=None mesh=/Game/Invaders/Elf-Mage/Elf_Mage.Elf_Mage
+Paladin                          x=    1320 y=       0 text=None mesh=/Game/Invaders/Paladin/Paladin.Paladin
+Gothic Knight                    x=    1650 y=       0 text=None mesh=/Game/Invaders/GKnight/Meshes/SK_GothicKnight_VA.SK_GothicKnight_VA
+Thelma                           x=    1980 y=       0 text=None mesh=/Game/Invaders/Thelma/Invader_Thelma.Invader_Thelma
+Wizard                           x=    2310 y=       0 text=None mesh=/Game/Invaders/Wizard/Invader_Wizard_Unreal.Invader_Wizard_Unreal
+Dwarf_Label                      x=     330 y=     118 text='Dwarf' mesh=
+Elf Archer_Label                 x=     660 y=     118 text='Elf Archer' mesh=
+Elf Mage_Label                   x=     990 y=     118 text='Elf Mage' mesh=
+Paladin_Label                    x=    1320 y=     118 text='Paladin' mesh=
+Gothic Knight_Label              x=    1650 y=     118 text='Gothic Knight' mesh=
+Thelma_Label                     x=    1980 y=     118 text='Thelma' mesh=
+Wizard_Label                     x=    2310 y=     118 text='Wizard' mesh=

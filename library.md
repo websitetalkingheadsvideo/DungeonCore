@@ -242,7 +242,7 @@ Library total now **485**. Quixel Megascans pulled via Fab (Nanite recommended; 
 | Paragon: Greystone, Kwang, Steel | Warrior / tank |
 | Paragon: Sparrow, Feng Mao, Wukong, Kallari | Archer / duelist / assassin |
 | Paragon: Gideon, Aurora, Yin, Terra, Muriel | Mage / support |
-| Heroic Warrior, Wanderer, Free Medieval Assassin Girl | Base roles (already in Monsters.md) |
+| Wanderer, Free Medieval Assassin Girl, Eva | Base roles (already in Monsters.md); Heroic Warrior dropped (no skeleton) |
 | Gothic Knight, Paladin RPG Set, Crimson Knight Warrior (Free) | Knight / paladin variants |
 | Infinity Blade: Warriors | Elite or champion invaders |
 | Character Creator: Kevin | Reallusion base human |
