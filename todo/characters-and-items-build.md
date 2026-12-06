@@ -1,4 +1,4 @@
-- [ ] 1- Firefly Cleric
+- [x] 1- Firefly Cleric
 - [x] 2- Zinx — skipped (has a gun; not using)
 - [ ] 3- Mutant Elite (dedicated mesh)
 - [ ] 4- Hollow Walker
