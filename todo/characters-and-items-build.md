@@ -13,7 +13,7 @@
 - [x] 13- Bandit 1
 - [x] 14- Bandit 2
 - [x] 15- Bandit 3
-- [ ] 16- Hatchling
+- [x] 16- Hatchling
 - [ ] 17- Ghost
 - [ ] 18- Starving beast
 - [ ] 19- Bat flock
