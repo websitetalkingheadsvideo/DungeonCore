@@ -1,6 +1,6 @@
 # Random location — asset candidates (Fab batch, Dec 2026)
 
-Pass over the **58 new Fab library items** added Dec 2026 (all from **LAYA DESIGN** and **Macbry**). Judged against [locations.md](./locations.md) and the dungeon/mountain setting.
+Pass over the **58 new Fab library items** added Dec 2026 (all from **LAYA DESIGN** and **Macbry**). Judged against [locations.md](../Map/locations.md) and the dungeon/mountain setting.
 
 Everything below is **UE 5.1–5.8**, Epic-skeleton scale, LODs + collisions, ships with a showcase level + an asset showcase level.
 

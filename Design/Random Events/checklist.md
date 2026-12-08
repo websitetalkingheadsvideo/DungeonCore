@@ -32,28 +32,18 @@ Companion to [Random Events.md](../Random%20Events.md). Build order: [todo/rando
 - [ ] Replace MinRunSeconds stopgap with real tier once C++ lands
 - [ ] Playtest magnitudes — every number in events.json is a first guess
 - [ ] Playtest roll chances (10 / 20 / 40% per 2 min tick)
-- [ ] Playtest min distances (entrance ≥8, interior ≥5)
 - [ ] Choice slate: confirm soft-pause vs hard pause
-- [ ] Fog tell for unrevealed location footprints
 - [ ] Mark which catalog events are `bOncePerRun`
 
 ## New Game card
 
 - [x] Map Size documented on [New Game.md](../New%20Game.md) (Small / Medium / Large, default Medium)
-- [ ] Map Size row built on `WBP_NewGame`
-- [ ] Persist Map Size with run settings
 - [x] Will FAQ line listed: What does Map Size do?
 - [x] Will FAQ already lists Random Events — keep accurate
 
-## Map / locations
+## Map
 
-- [ ] Bounds gen for 25 / 35 / 49
-- [ ] Stamp location footprints at Start Game
-- [ ] Reveal on dig contact
-- [ ] Entrance-tagged perimeter placement + side spread
-- [ ] Expand [locations.md](./locations.md) into a real catalog (tags, footprint size, rewards)
-- [ ] Bandit Camp + Infested Cave added as locations — need footprint size and rewards
-- [ ] Import / wire Tier A packs from [location-asset-candidates.md](./location-asset-candidates.md) as needed
+Map design: [Map.md](../Map.md). Map build items (Map Size, bounds, stamping, reveal, entrances, location art): [todo/map-plan.md](../../todo/map-plan.md).
 
 ## Art
 
@@ -67,14 +57,11 @@ See [asset-needs.md](./asset-needs.md) (4 Dec 2026).
 - [ ] 14 new props (6 arrive inside the Tier A packs)
 - [ ] 14 VFX / materials — none exist yet
 - [ ] UI: Will ping, world marker, fog-edge marker, choice slate, camera snap-back
-- [ ] Download Cave Camp (camp + waterfall), Alien Cave Biome, Abandonned Temple
-- [ ] Wall-embedded ore vein variant from `Environments/Crystal_Cave`
 - [ ] Decide hatchling colour family; confirm Gollum needs no gallery tier slot
 
 ## Store
 
 - [x] **Entrance module** backlog row in [Store.md](../Store.md)
-- [ ] Build Entrance: frame + door + lights; seals edge breach
 - [x] Documented vs interior Door/archway ([Theme.md](../Theme.md))
 - [ ] Cost / unlock TBD
 

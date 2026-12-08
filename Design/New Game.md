@@ -43,7 +43,7 @@ Hard dig bounds = side of the mountain. Sets footprint and how many pre-placed *
 | Medium | 35×35 | 5 | 1–2 |
 | Large | 49×49 | 8 | 2–3 |
 
-Details: [Random Events.md](./Random%20Events.md#map-size-and-locations).
+Details: [Map.md](./Map.md).
 
 ## Randomness
 

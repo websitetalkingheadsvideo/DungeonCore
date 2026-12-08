@@ -26,8 +26,8 @@ Every new character here is a **Denizen**, not an Invader and not a Defender —
 
 | Needed | Used by | Status | Route |
 | --- | --- | --- | --- |
-| **Bandit — fighter** (×2 variants) | BanditsReturn, DrunkenNight | **new** | Hi3D → CC → AccuRIG. Human, so 3D Wrap for the head per [Monsters.md](../Monsters.md) |
-| **Bandit — scout** | BanditScout | **new** | Same, lighter kit. Must read as a sneak at a glance |
+| **Bandit — fighter** (×2 variants) | BanditsReturn, DrunkenNight | **in UE** | `/Game/Denizen/Bandits/Bandit1`, `Bandit2`. Hi3D → CC → AccuRIG + 3D Wrap head |
+| **Bandit — scout** | BanditScout | **in UE** | `/Game/Denizen/Bandits/Bandit_Scout`. Lighter kit; reads as sneak |
 | **Gollum** | GollumNotices, GollumHunts, GollumSteals | **new, unique** | One-off. Not a family tier — no Worker/Minion/Elite/Boss spread |
 | **Hatchling** (small, fast) | EggHatches, ClutchStirs, TakeAnEgg | **new** | Could read as a Mutants-family juvenile and share that colour family |
 | **Ghost** | CathedralGhostsWake | **new** | Mesh + translucent material; cheapest new character here |

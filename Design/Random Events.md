@@ -8,7 +8,7 @@ Unplanned moments during play—good and bad—that keep a run from feeling scri
 | --- | --- | --- |
 | **Randomness** | Low / Medium / High | **One chaos knob.** How often a random event is rolled for, *and* Hero-tier spawn **chance per spawned defender** ([Monsters.md](./Monsters.md)) |
 | **Map Size** | Small / Medium / Large | Mountain dig bounds + pre-placed **locations** |
-| **Locations** | Map gen at Start Game | World content the dig reveals ([locations.md](./Random%20Events/locations.md)) |
+| **Locations** | Map gen at Start Game | World content the dig reveals ([locations.md](./Map/locations.md)) |
 | **Location events** | Per revealed location | Ongoing events a revealed location fires ([location-events.md](./Random%20Events/location-events.md)) |
 
 Short design checklist: [checklist.md](./Random%20Events/checklist.md). Art this pool needs: [asset-needs.md](./Random%20Events/asset-needs.md). Build plan: [todo/random-events-plan.md](../todo/random-events-plan.md).
@@ -254,64 +254,9 @@ EventDef:
 
 ## Map Size and locations
 
-Locations are **world content**, not Random Events. Full placement rules live with the location catalog; summary here because Start Game wires both.
+Map Size, mountain bounds, strata, location placement, entrances and fog are the **Map**. They live in [Map.md](./Map.md).
 
-### Map Size (New Game)
-
-**Map Size: Small / Medium / Large** (default **Medium**). Saved with the game. **Not built** on the card yet.
-
-Hard dig **bounds** = **side of the mountain**. You cannot expand past the envelope. Odd sizes so the **3×3 core** sits dead-center. Vertical depth stays on **core strata** ([Dungeon Core Levels.md](./Dungeon%20Core%20Levels.md)), not this knob.
-
-| Size | Horizontal bounds (blocks) | World (UU) | Pre-placed locations | Entrance-tagged among them |
-| --- | --- | --- | ---: | ---: |
-| Small | **25×25** | 7500² | **3** | **1** |
-| Medium | **35×35** | 10500² | **5** | **1–2** |
-| Large | **49×49** | 14700² | **8** | **2–3** |
-
-1 block = 10 ft = **300 UU** ([General.md](./General.md)).
-
-### At Start Game
-
-1. Carve the mountain interior to Map Size bounds.
-2. Place the powered 3×3 core at center.
-3. Roll and **stamp** location footprints into undug stone (count from table).
-4. Player digs; when the dig front hits a reserved footprint, the location **reveals**.
-
-Layout examples only (not a style guide):
-
-- Start (fog + two pockets): [start-map-two-locations-example-v1.png](<./Reference Images/Random Events/start-map-two-locations-example-v1.png>)
-- Mid/late built-out: [built-dungeon-layout-example-v1.jpg](<./Reference Images/Random Events/built-dungeon-layout-example-v1.jpg>)
-
-Scratch location concepts: [locations.md](./Random%20Events/locations.md). Asset candidates: [location-asset-candidates.md](./Random%20Events/location-asset-candidates.md).
-
-### Placement constraints (v1)
-
-| Tag | Rule |
-| --- | --- |
-| `Entrance` | Footprint on **mountain perimeter**; surface path when revealed. ≥1 per run. |
-| `Interior` | Undug volume except exclusion zones. |
-
-- No overlap with core or other locations (padding ≥ 1 block).
-- Min distance from core (placeholders): entrances ≥ **8** blocks; interior ≥ **5**.
-- Multiple entrances: prefer different perimeter sides (N/E/S/W).
-- Optional biome filter from New Game theme.
-- Locations do not auto-connect; the dig graph is player-made.
-
-### Entrances (dig + store)
-
-Mountain edge is the hard bound, but digging **into** an edge cell **opens an entrance** (does not fail).
-
-| Kind | How | Default |
-| --- | --- | --- |
-| Pre-placed `Entrance` location | Reserved on perimeter at start | Reveals when dig reaches it |
-| Player-cut breach | Dig any mountain-edge cell from inside | **Raw cave mouth** — invaders can path in |
-
-**Store: Entrance module** (new backlog item for [Store.md](./Store.md)):
-
-- Place on a breach / edge opening: **frame + door + light sources** (theme shells later).
-- **Cave mouth alone** is valid at first; invaders can enter.
-- **Closed door** seals that entrance so the player can dig/build without raids through that hole.
-- Distinct from interior **Door / archway** room thresholds ([Theme.md](./Theme.md), [General.md](./General.md)).
+Random Events only **reads** the map. Targets resolve to revealed locations, entrances, or the deepest stratum (see [Where it happens](#where-it-happens--target-and-camera)). Location content and the events a revealed location fires: [locations.md](./Map/locations.md), [location-events.md](./Random%20Events/location-events.md).
 
 ---
 

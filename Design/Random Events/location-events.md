@@ -5,7 +5,7 @@ large. Added 3 Dec 2026.
 
 The two existing systems are: [Random Events](../Random%20Events.md) — timed
 boons/banes/choices from a global pool — and
-[locations](./locations.md) — world content stamped at Start Game and revealed
+[locations](../Map/locations.md) — world content stamped at Start Game and revealed
 by dig. Locations were one-shot: reveal it, work it, done.
 
 **Location events make a revealed location keep acting.** A bandit camp whose
@@ -81,7 +81,7 @@ LocationEventDef : EventDef
 
 ---
 
-## Bandit Camp *(new location — see [locations.md](./locations.md))*
+## Bandit Camp *(new location — see [locations.md](../Map/locations.md))*
 
 Rows for every event below are in **[events-locations.json](./events-locations.json)**
 — its own table, deliberately not part of `DT_RandomEvents`. **Blocked on there
@@ -99,7 +99,7 @@ Pack: **Medieval Fantasy Cave Camp**
 | **Drunken night** | `Timed`, state `Occupied` | The camp is asleep around the fire. A short window to take it with no fight. |
 | **Smoke signal** | `Timed`, state `Occupied` | The campfire smoke is seen outside; an invader patrol heads for the nearest entrance. |
 
-## Infested Cave *(new location — see [locations.md](./locations.md))*
+## Infested Cave *(new location — see [locations.md](../Map/locations.md))*
 
 Pack: **Alien Cave Biome** (Tier A). Natural home turf for the Flesh Mutant
 family ([Monsters.md](../Monsters.md)).

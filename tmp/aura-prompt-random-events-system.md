@@ -16,7 +16,7 @@ Planning and building **Dungeon Core**’s **Random Events** runtime **and** the
 | [Design/Random Events/checklist.md](../Design/Random%20Events/checklist.md) | Design lock + checklist |
 | [todo/random-events-plan.md](../todo/random-events-plan.md) | Phased build order (use as backbone; refine after repo inventory) |
 | [Design/New Game.md](../Design/New%20Game.md) | `WBP_NewGame`; Random Events row exists; **Map Size** documented, not built |
-| [Design/Random Events/locations.md](../Design/Random%20Events/locations.md) | Scratch location concepts |
+| [Design/Map/locations.md](../Design/Map/locations.md) | Scratch location concepts |
 | [Design/Random Events/location-asset-candidates.md](../Design/Random%20Events/location-asset-candidates.md) | Fab packs for locations (do not import whole packs blindly) |
 | [Design/Store.md](../Design/Store.md) | **Entrance** backlog item (seal mountain breaches) |
 | [Design/Invaders.md](../Design/Invaders.md) | Scout party intel hook; entrance pathing |

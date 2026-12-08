@@ -1,9 +1,9 @@
-# Random Events (locations)
+# Locations
 
 Scratch **location** concepts — world content stamped at Start Game, revealed by dig. **Not** timed Random Events.
 
-Main system outline: [Random Events.md](../Random%20Events.md) (Map Size, placement, entrances). Asset candidates: [location-asset-candidates.md](./location-asset-candidates.md).
-Events a revealed location fires: [location-events.md](./location-events.md).
+Map outline: [Map.md](../Map.md) (Map Size, placement, entrances). Asset candidates: [location-asset-candidates.md](../Random%20Events/location-asset-candidates.md).
+Events a revealed location fires: [location-events.md](../Random%20Events/location-events.md).
 
 ## Relationship
 
@@ -12,7 +12,7 @@ Events a revealed location fires: [location-events.md](./location-events.md).
 | How many / how far apart | **Map Size** at New Game |
 | When the player sees them | Dig reaches reserved footprint |
 | Timed boons/banes | Random Events scheduler (may later *target* a revealed location) |
-| What a revealed location keeps doing | **[location-events.md](./location-events.md)** |
+| What a revealed location keeps doing | **[location-events.md](../Random%20Events/location-events.md)** |
 | Dig to mountain edge | Creates a **breach** entrance (raw cave mouth); seal with Store **Entrance** module |
 
 ## Event concepts
@@ -53,7 +53,7 @@ Same as **Underground Lake**, plus:
 - **Effect:** Hidden / alternate entrance for the dungeon.
 - **Invaders:** May use this entrance at **¼** the speed of a regular entrance (tune).
 - **Tag lean:** `Entrance`
-- **Pack lean:** Medieval Fantasy Cave Camp ([location-asset-candidates.md](./location-asset-candidates.md))
+- **Pack lean:** Medieval Fantasy Cave Camp ([location-asset-candidates.md](../Random%20Events/location-asset-candidates.md))
 
 ### Bandit Camp *(new, 3 Dec 2026)*
 
@@ -61,7 +61,7 @@ Same as **Underground Lake**, plus:
 - **State on reveal:** `Abandoned`. Lootable immediately.
 - **Catch:** the owners come back. Once `Occupied` they fortify and raid your
   tunnels for mana until cleared.
-- **Events:** [location-events.md](./location-events.md#bandit-camp)
+- **Events:** [location-events.md](../Random%20Events/location-events.md#bandit-camp)
 - **Tag lean:** `Interior`, `Hazard`
 - **Pack lean:** Medieval Fantasy Cave Camp (Tier A) — same pack as the
   Waterfall entrance, so one import covers both.
@@ -72,6 +72,6 @@ Same as **Underground Lake**, plus:
 - **State on reveal:** `Occupied` by the clutch.
 - **Work:** clear it for the room, or leave the eggs as a hazard invaders have
   to walk through.
-- **Events:** [location-events.md](./location-events.md#infested-cave)
+- **Events:** [location-events.md](../Random%20Events/location-events.md#infested-cave)
 - **Tag lean:** `Interior`, `Hazard`
 - **Pack lean:** Alien Cave Biome (Tier A). Reads as Flesh Mutant home turf.

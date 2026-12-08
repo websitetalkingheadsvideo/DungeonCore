@@ -84,8 +84,8 @@ Two schema changes this needs:
 | Hatchling | Dweller | new |
 | Ghost | Dweller | new |
 | Deep horror | Dweller | optional; `Mutant_Boss` could stand in |
-| Bandit fighter ×2 | Squatter | new |
-| Bandit scout | Squatter | new |
+| Bandit fighter ×2 | Squatter | **in UE** — `Bandit1`, `Bandit2` under `/Game/Denizen/Bandits/` |
+| Bandit scout | Squatter | **in UE** — `Bandit_Scout` under `/Game/Denizen/Bandits/` |
 | Starving beast | Beast, `bTamable` | new |
 | Bat flock | Beast | Niagara, not a skeletal character |
 | Rat swarm | Beast | Niagara, not a skeletal character |

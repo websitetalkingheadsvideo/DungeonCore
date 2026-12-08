@@ -1,5 +1,5 @@
 - [x] 1- Firefly Cleric
-- [x] 2- Zinx — skipped (has a gun; not using)
+- [x] 2- Zinx
 - [ ] 3- Mutant Elite (dedicated mesh)
 - [ ] 4- Hollow Walker
 - [x] 5- Orc Elite (CC skeleton)
@@ -9,10 +9,10 @@
 - [x] 9- Mutant Minion (CC skeleton)
 - [x] 10- Mutant Boss (CC skeleton)
 - [x] 11- Narbash (war drum decision / hide)
-- [ ] 12- Gollum
-- [ ] 13- Bandit fighter A
-- [ ] 14- Bandit fighter B
-- [ ] 15- Bandit scout
+- [x] 12- Gollum
+- [x] 13- Bandit 1
+- [x] 14- Bandit 2
+- [x] 15- Bandit 3
 - [ ] 16- Hatchling
 - [ ] 17- Ghost
 - [ ] 18- Starving beast

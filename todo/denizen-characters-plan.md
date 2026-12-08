@@ -75,13 +75,15 @@ One character, five events, the highest value per unit of work.
 
 Three characters, the biggest single job here.
 
-- [ ] Decide the shared look first — one camp, so they read as one group
-- [ ] **Bandit fighter A** — Squatter. Human, 3D Wrap head
-- [ ] **Bandit fighter B** — variant. Different kit, same colour family
-- [ ] **Bandit scout** — Squatter. Lighter kit; must read as a sneak at a glance
+- [x] Decide the shared look first — one camp, so they read as one group
+- [x] **Bandit fighter A** — Squatter. Human, 3D Wrap head — `/Game/Denizen/Bandits/Bandit1`
+- [x] **Bandit fighter B** — variant. Different kit, same colour family — `/Game/Denizen/Bandits/Bandit2`
+- [x] **Bandit scout** — Squatter. Lighter kit; must read as a sneak at a glance — `/Game/Denizen/Bandits/Bandit_Scout`
 - [ ] Anims: idle, sleep (for Drunken night), patrol, melee
 - [ ] Sheet rows: `OwnerLocation = BanditCamp`, `bHostileOnSight = true`
-- [ ] Confirm 3D Wrap is the route before starting three of them
+- [x] Confirm 3D Wrap is the route before starting three of them
+
+**Gallery:** `L_DenizenGallery` (or equivalent) **not started** — meshes are in UE; no denizen review map yet.
 
 ## Phase 5 — hatchling
 
@@ -121,6 +123,9 @@ for one character's worth of art.
 ## Non-goals
 
 - Giving denizens families, tiers or generator spawns
-- A gallery map for denizens (the monster tier gallery stays family × tier)
 - Promoting a tamed denizen into a Defender
-- Building any location art — that is tracked in [random-events-plan.md](./random-events-plan.md)
+- Building any location art — that is tracked in [map-plan.md](./map-plan.md)
+
+## Deferred — Denizen gallery
+
+- [ ] Separate review map (not `L_MonsterTierGallery`) when denizen roster needs a lineup — **not started** (bandits are in UE without a gallery placement)

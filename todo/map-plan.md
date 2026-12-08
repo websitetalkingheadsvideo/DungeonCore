@@ -1,0 +1,274 @@
+# Map — implementation plan
+
+> Design source of truth: [Design/Map.md](../Design/Map.md). Location concepts: [Design/Map/locations.md](../Design/Map/locations.md).
+> Verified current state, the `InitGrid` DSL trace, mirror drift and proposed doc deltas:
+> [tmp/map-system-plan-v1.md](../tmp/map-system-plan-v1.md) (review artifact, 6 Dec 2026).
+> **Phases below were rewritten 6 Dec 2026 against the live editor via Unreal MCP.** Several
+> items previously listed as "to verify" or "to build" are already shipped and are ticked here.
+
+**Goal:** Ship the Map Size setting, a mountain-bounded dig grid with the core centered, stratum 1
+location stamping and reveal, breaches and the Entrance module, then deeper strata on core level unlock.
+
+**Architecture:** Start Game stores a run seed, carves bounds, places the core and stamps stratum 1
+footprints. Dig reveals locations and can open edge breaches. Strata 2 and 3 generate from the seed
+when core level 4 and 7 unlock. The map does not read Randomness or the event scheduler.
+
+**Tech stack:** Unreal Engine 5, Dungeon Core C++ (authoritative), Blueprint UI (`WBP_NewGame`), save/load.
+
+**Global constraints:**
+
+- 1 gameplay block = 10 ft = **300 UU** per [Design/General.md](../Design/General.md). The build's
+  `BP_DungeonGrid.CellSize` default is **200**; **decided 6 Dec 2026: the build moves to 300**, docs stand
+- Map Size is independent of **Randomness** and Difficulty
+- No `.uasset` / `.umap` edits by agent tooling that bypasses project workflow
+- Prefer delegates over Tick for reveal and breach events
+- **MCP graph hazard:** `write_graph_dsl` appends a fresh copy of a function and re-points the entry,
+  orphaning the old body ([Design/Store.md](../Design/Store.md) — `TryPlace` once had nine stranded
+  copies). End every graph edit by deleting unreachable nodes and recompiling
+
+---
+
+## Verified state (6 Dec 2026)
+
+Already built and correct:
+
+- `EDungeonMapSize`, `DungeonRunSettings::GetBoundsSide` (25 / 35 / 49), `UDungeonRunSettingsSubsystem`
+  (`GetMapSize`, `GetGridSide`, `SetMapSize`, `SetMapSizeFromIndex`, `OnRunSettingsChanged`)
+- `FDungeonSnapshot` v4 carries `MapSize`, `GridSize`, `CellSize`, `Cells`, `Revealed`, `RoomId`,
+  `RevealRadius`, `MapTableCount`
+- `WBP_NewGame` Map Size row: `Btn_MapSize` + `Btn_MapSize_0..2`, `MapSizeIndex`, and `StartDungeon`
+  calls `SetMapSizeFromIndex` **before** spawning `BP_DungeonGrid`
+- `TryDig` enforces hard bounds (`1 .. GridSize-2`), so the outer ring is already the mountain shell
+- `TryDig` detects an edge-adjacent dig, adds the cell to `BP_DungeonGrid.BreachCells` and prints
+  `breach opened at X=.. Y=..`. **`BreachCells` means mountain-edge breach**, not worker pocket
+- `ApplySnapshot` restores Map Size correctly: `SetMapSize(snapshot.MapSize)` then
+  `SetGridSize(snapshot.GridSize)`
+
+- `InitGrid` sizes `Cells` / `Revealed` from the new side and stamps the 3x3 core at the matching
+  centre. A defect reported here on 6 Dec was **withdrawn the same day**: the DSL print-out looks
+  sequential, but the `bind` lines are pure nodes evaluated at their point of use, which is after
+  `SetGridSize`. Verified by node inspection; see the review artifact, section 1.3. Still to be
+  confirmed in PIE
+
+Not built: run seed, location catalog, stamping, footprint reveal, stratum model, breach seal state,
+Entrance store item.
+
+Not available to build against: raid AI and invader pathing are unimplemented
+([Design/Invaders.md](../Design/Invaders.md)), so breach and seal consumers are flag + log + stub.
+
+---
+
+## Phase 0 — Docs / settings surface
+
+- [ ] `Design/Map.md` **Build status** is stale (says the `MapSize` setting and dig bounds are unbuilt)
+- [ ] `Design/New Game.md` says the **Map Size**, **Randomness** and **Difficulty** rows are not built;
+      all three are on the card
+- [ ] `Design/Map.md` **Strata** table and **Generation** section go to **four** strata: stratum 4 at
+      core level 10, per [Dungeon Core Levels.md](../Design/Dungeon%20Core%20Levels.md). No doc change
+      needed for cell size — the build moves to 300 UU instead
+- [ ] `Design/Map.md` **Map Size** table: entrance-tagged counts are pinned to 1 / 1 / 2 for v1, so the
+      1-2 and 2-3 ranges read as the eventual target, not the shipped value
+- [ ] `Design/Store.md` **Entrance** row: note it needs its own placement predicate
+- [ ] `Design/Map.md` **Fog of war**: the docs describe reveal depth only. Add how fog is presented
+      (soft masked plane, Phase 2b) and record that the old per-cell random jitter was removed
+- [ ] Confirm Will FAQ lines for Map Size
+
+Proposed replacement text is in the review artifact, section 8. **Design docs need explicit written
+permission before editing** ([design-docs-write-permission](../.cursor/rules/design-docs-write-permission.mdc)).
+
+## Phase 1 — Run settings and seed
+
+- [x] `EDungeonMapSize`, `UDungeonRunSettingsSubsystem` (`GetGridSide`) and `FDungeonSnapshot.MapSize`
+      exist in C++ (3 Dec 2026)
+- [x] `WBP_NewGame` Map Size panel wired; `StartDungeon` writes it to the subsystem before the spawn
+- [x] Load restores Map Size (`ApplySnapshot` → `SetMapSize` → `SetGridSize`)
+- [x] `InitGrid` sizes the grid from `GetGridSide` and centres the core correctly (verified by node
+      inspection 6 Dec; PIE confirmation is the first test below)
+- [x] Add `RunSeed` to `UDungeonRunSettingsSubsystem` — `GetRunSeed` (logs an `Error` if unset),
+      `HasRunSeed`, `RollRunSeed` (GUID-derived, non-negative, returns the seed), `SetRunSeed`.
+      Written 6 Dec in `Public/Run/DungeonRunSettingsSubsystem.h` /
+      `Private/Run/DungeonRunSettingsSubsystem.cpp`. **Internal only** — nothing on the card
+- [x] Roll the seed in `WBP_NewGame:StartDungeon` (6 Dec): exec chain is now
+      `Cast → SetMapSizeFromIndex → RollRunSeed → SpawnActor`, with the subsystem on its self pin.
+      Done with `create_node` / `break_pins` / `connect_pins`, not `write_graph_dsl`, so no orphaned
+      function copy was left behind
+- [x] Add `RunSeed` to `FDungeonSnapshot` and bump `DungeonSnapshotVersion` 4 → 5 (6 Dec).
+      **Invalidates every existing save slot** — version-4 saves are rejected on load
+- [x] Full module rebuild done 6 Dec (`Build.bat DungeonCoreEditor Win64 Development`, 70s, exit 0),
+      editor closed and relaunched. The MCP session had to be re-initialized afterwards — the editor's
+      log showed `Unknown session id ... client should reinitialize` until the tool list was refreshed
+- [x] `BP_DungeonGrid:CaptureSnapshot` — `GetDungeonRunSettingsSubsystem → GetRunSeed` into the
+      MakeStruct's `RunSeed` pin (input 12). The `Version` pin picked up 5 from the struct default on
+      its own, so it needed no edit
+- [x] `BP_DungeonGrid:ApplySnapshot` — `SetRunSeed` inserted between `SetMapSize` and `SetGridSize`,
+      fed from the BreakStruct's `RunSeed` (output 12; note every field after it shifted by one, so
+      `MapTableCount` moved 32 → 33). Both Blueprints compiled and saved clean
+- [ ] **Cell size 200 → 300 UU.** Change the `BP_DungeonGrid.CellSize` default, then re-check
+      everything that reads it: `Rebuild` instance transforms and scales (`CellSize / 100`),
+      `CellCenter`, `CellAtScreen`, `PlaceLampAt` wall offsets, `BuildInteriorGeometry`,
+      `BuildFocusCeiling`, camera `CamDist` / zoom targets, and `TryPlace` model Z. Placed models were
+      imported to fit a 200 UU square ([Design/Store.md](../Design/Store.md)), so expect them to read
+      small until re-scaled — log each one rather than silently scaling
+- [ ] PIE: Small / Medium / Large give side 25 / 35 / 49, `Cells.Num()` 625 / 1225 / 2401,
+      `CoreCell` 312 / 612 / 1200, core dead-centre, no out-of-bounds in `Rebuild`
+- [ ] PIE: at 300 UU a 3x3 core chamber measures 900 x 900 UU, and Small / Medium / Large come to
+      7500 / 10500 / 14700 UU square, matching the World (UU) column in
+      [Design/Map.md](../Design/Map.md)
+- [ ] Smoke: changing Map Size does not change Randomness or the event cadence
+
+## Phase 2 — Mountain bounds and dig-to-edge
+
+- [x] Dig grid allocated from the Map Size table (25² / 35² / 49²), core 3x3 centred
+- [x] Perimeter ring is mountain exterior; `TryDig` refuses it with "That tile is outside the dig grid"
+- [x] Digging an edge-adjacent cell records a breach in `BreachCells` and does not expand bounds
+- [ ] Replace the breach `PrintString` with a `LogDungeonMap` line plus an `OnBreachOpened` delegate
+- [ ] Add seal state as a **parallel `BreachSealed` bool array** alongside `BreachCells`, same length,
+      plus `IsBreachOpen(Cell)`. `BreachCells` and `ERandomEventTarget::Breach` stay untouched
+- [ ] Stub consumer that logs each open breach, standing in for invader pathing
+- [ ] Confirm `ERandomEventTarget::Breach` still resolves after the change
+- [ ] PIE: Small map, dig to the edge, confirm one breach and one delegate fire
+
+## Phase 2b — Fog presentation (soft edge)
+
+Added 6 Dec after a PIE review: the fog reads as a wall of cubes, and the frontier is uneven in a
+way that moves. Two separate causes.
+
+**Rendering.** `Rebuild` adds one opaque cube instance to the `Fog` instanced-mesh component for
+every hidden cell, at `Z = CellSize * 0.725`, scaled `CellSize / 100` wide and 1.45 tall. Hard square
+edges by construction. It also clears and re-adds every instance on every dig — up to 2401 of them on
+a Large map, per dig.
+
+**Shape.** `RevealAround` does not test a clean radius. It rolls
+`RandomFloatInRange(0, 1.25 * RevealRadius)` **per cell, per call**, so at radius 2 the threshold
+lands anywhere in 4..6.5: distance² 4 always passes, distance² 5 passes ~60% of the time, distance² 8
+never does. `Revealed` is only ever set true and `RevealAround` runs again on every dig, so cells that
+failed a roll can pass later — the frontier creeps outward and ground dug near repeatedly ends up
+wider than a fresh tunnel. `UpdateMapTableReveal` re-rolls the entire frontier at once when the radius
+changes.
+
+Neither the jitter nor the cube presentation appears in [Design/Map.md](../Design/Map.md) or
+[Design/Store.md](../Design/Store.md), which describe only "clear for 2 squares, 4 with two tables".
+
+**Target:** `Revealed[]` stays the single gameplay truth — what is visible, and what intel and pathing
+read. The softness is presentation only and never decides anything.
+
+- [x] Remove the jitter from `RevealAround` (6 Dec): the test is now `dx² + dy² <= RevealRadius²`.
+      Ends the creeping edge and the per-dig re-roll. While in there, a **stranded orphan copy of the
+      whole function body** was found and deleted — 28 unreachable nodes with hardcoded radius-2
+      constants, left by an earlier `write_graph_dsl` edit. 33 nodes removed in total, 43 remain
+- [ ] Watch for this: the clean disc at radius 2 reveals 13 cells, where the jitter averaged ~21.
+      If the fog now sits too close, widen to `dx² + dy² <= RevealRadius² + RevealRadius` (21 cells at
+      radius 2) rather than reintroducing randomness
+- [x] Fog mask: a `GridSize x GridSize` **RTF_R8 render target** created in `SetupFog` (7 Dec),
+      stored in the new `FogRT` variable. Built in Blueprint via `CreateRenderTarget2D` rather than
+      C++, so no rebuild was needed — it is presentation, not gameplay state
+- [x] `UpdateFogMask()` Blueprint function (7 Dec): canvas-draws a 1x1 white tile per revealed cell
+      into the render target. Called from `InitGrid`, `TryDig`, `ApplySnapshot` and
+      `UpdateMapTableReveal` — never per frame
+- [x] Bilinear filtering on the render target does the cell-boundary gradient (default for RTs)
+- [x] `/Game/Materials/M_DungeonFog` (7 Dec): unlit, translucent, two-sided. UVs are offset by a
+      panning sample of `Good64x64TilingNoiseHighFreq` (`DistortAmount` 0.06) before sampling
+      `FogMask`, then `1-mask` through a `SmoothStep` (`EdgeLow` 0.35, `EdgeHigh` 0.80) drives opacity;
+      `FogColor` drives emissive. All five are parameters, tunable on an instance without a recompile
+- [x] The existing `Fog` instanced component is **repurposed** rather than replaced: `SetupFog` swaps
+      its mesh to `/Engine/BasicShapes/Plane`, creates a dynamic material instance from `M_DungeonFog`,
+      and adds **one** instance scaled to `GridSize * CellSize` at `Z = CellSize * 0.75`. `Rebuild` no
+      longer clears the fog component or adds per-cell fog cubes (11 nodes removed, 79 → 68)
+- [ ] Check it against the ceiling and roam systems (`RevealCeiling`, `BuildFocusCeiling`,
+      `EnterRoam`) — a translucent plane over the grid may fight them
+- [ ] **Likely first bug:** mask texel (x, y) may not line up with the plane's UVs, so the fog can read
+      mirrored or rotated 90°. Fix in the material by flipping or swizzling the TexCoord, not by
+      changing the draw loop
+- [ ] PIE: dig a corridor; the boundary is a gradient, and it does **not** move when you dig elsewhere.
+      Reveal depth is still 2 cells, and 4 with two Map Tables
+
+Unlocks two things already on this plan: the **Scrying Lens** becomes a local ring written into the
+same mask, and the **fog tell** for unrevealed footprints (decision 8) becomes a faint value in the
+mask rather than a system of its own.
+
+Open choices: blur in the material (tunable without a rebuild — leaning this way) or on the CPU when
+writing the mask; fog colour per theme or neutral. Risk: if one texel per cell reads too coarse,
+supersample 2x or 4x per cell.
+
+## Phase 3 — Location stamp, reveal and strata
+
+- [ ] `Public/Map/DungeonMapSettings.h` — one constexpr table: locations per run (3 / 5 / 8),
+      entrance count **pinned low for v1 (1 / 1 / 2)**, padding, min core distances,
+      `MaxStrata = 4`, `EntranceStratum = 1`. No default parameter values, no fallback case
+- [ ] `Public/Map/DungeonMapTypes.h` — `EDungeonLocationTag`, `EDungeonLocationState`,
+      `FDungeonLocationRow : FTableRowBase`, `FDungeonStampedLocation`, `FDungeonStratumLayout`
+- [ ] `Public/Map/DungeonMapLibrary.h` / `.cpp` — pure statics: `GenerateStratumLayout`,
+      `CanStampFootprint`, `IsEdgeAdjacentCell`, `PerimeterSideOfCell`, `NotifyCellDug`
+- [ ] `/Game/Data/DT_MapLocations` from [locations.md](../Design/Map/locations.md): Underground Lake,
+      Underground Lake (Gollum's island), Vein of Ore, Dark Cathedral, Waterfall entrance, Bandit Camp,
+      Infested Cave. Missing or unloadable table logs an `Error`, never a silent empty catalog
+- [ ] Expand the catalog with footprint size and rewards. **I propose placeholders** for the sizes
+      `locations.md` does not give (Vein of Ore, Dark Cathedral) and for every reward, log each as a
+      placeholder, and list them in this plan for you to overrule
+- [ ] Automation tests via `AutomationTestToolset`: layout is deterministic from
+      `(RunSeed, StratumIndex, MapSize)`; Small must fit 3 locations + 1 entrance; no overlap with core
+      or each other; entrances on the perimeter, spread across N/E/S/W
+- [ ] Stamp stratum 1 at Start Game: `Cells[footprint] = 3` (new code beside 0 wall / 1 dug / 2 core)
+- [ ] Dig contact → `OnLocationRevealed` → marker swap. Reveal touches only the footprint's own cells;
+      it must not write `RevealRadius` or re-implement `UpdateMapTableReveal`
+- [ ] Placeholder markers are fine; a failed asset find logs an `Error`, never a silent cube
+- [ ] Snapshot `StampedLocations` and `UnlockedStrata`. `Cells` stays a single
+      `GridSize * GridSize` layer this slice; per-stratum cells are a later version bump
+- [ ] **Fog tell:** a subtle hint beside an unrevealed footprint, so digging has a direction. Written
+      as a faint value into the Phase 2b fog mask; it must not reveal the footprint's own cells or
+      touch `RevealRadius`
+- [ ] Core level 4 unlocks stratum 2, level 7 stratum 3, **level 10 stratum 4**, `Interior` locations
+      only. Generator written and tested but **not wired** until core levels exist
+- [ ] PIE: Medium shows the expected count; digging into a footprint reveals it; fog hid it until contact
+
+## Phase 4 — Store Entrance module
+
+- [ ] Store row 15: **Entrance** (frame + door + lights), icon, placeholder cost — log the placeholder
+- [ ] Per-item placement predicate in `TryPlace` / `CanPlaceAt`: the Entrance requires a breach cell.
+      Today both allow only an empty square of a room of at least 2x2, so a breach at the end of a
+      tunnel is refused
+- [ ] Open door / no module = invaders can enter; closed door = that entrance sealed
+- [ ] Distinguish from the interior Door / archway theme shells
+- [ ] PIE: seal a breach, confirm the stub reports the path closed; reopen and confirm it returns
+
+## Phase 5 — Location content and art
+
+- [ ] Prioritize Tier A packs in
+      [location-asset-candidates.md](../Design/Random%20Events/location-asset-candidates.md):
+      Cave Camp (camp + waterfall), Alien Cave Biome, Abandoned Temple, Crystal Cave vein
+- [ ] Wall-embedded ore vein variant from `Environments/Crystal_Cave`
+- [ ] Migrate only needed meshes; verify Auto Exposure / HDRI notes from that doc
+- [ ] Scale-check against the settled cell size
+
+## Phase 6 — Playtest tune
+
+- [ ] Min distances on Small (must fit 3 locations + 1 entrance)
+- [ ] Tune the fog hint's look and strength, and the fog blur radius and noise scale; record the
+      final form in the design doc
+- [ ] Entrance mana cost
+- [ ] Lift the pinned entrance counts to the designed 1-2 / 2-3 ranges, rolled from the run seed
+
+---
+
+## Decisions (6 Dec 2026)
+
+| # | Question | Decision |
+| --- | --- | --- |
+| 1 | Cell size 200 vs 300 UU | **300 UU.** The build changes; `General.md`, `.cursorrules` and the Map.md World (UU) column stand |
+| 2 | Breach seal shape | **Parallel `BreachSealed` bool array.** `BreachCells` and the Random Events `Breach` target are untouched |
+| 3 | Snapshot scope this slice | **Run seed, unlocked strata and stamped locations only.** `Cells` stays one layer; per-stratum cells are a later bump |
+| 4 | Strata count | **4.** Stratum 4 at core level 10, per `Dungeon Core Levels.md`; `Map.md` gets the correction |
+| 5 | Footprint sizes and rewards | **Placeholders proposed here**, each logged as a placeholder and listed for review |
+| 6 | Entrance counts | **Pinned low for v1:** Small 1, Medium 1, Large 2. Ranges return in Phase 6 |
+| 7 | Run seed visibility | **Internal only.** Rolled at Start Game, saved, never shown |
+| 8 | Fog tell for an unrevealed footprint | **A subtle hint** in the rock face, placeholder art until Phase 5 |
+
+Taken as settled by [Design/Map.md](../Design/Map.md): location counts are **per run**, spread across
+strata; entrances and breaches are **stratum 1 only**.
+
+## Non-goals
+
+- Random Events scheduling, catalog or Will delivery ([random-events-plan.md](./random-events-plan.md))
+- Vertical geometry or dig UI for strata 2 and 3
+- Full location art or whole-pack Fab migrations
+- Editing Design docs during implementation without explicit permission
