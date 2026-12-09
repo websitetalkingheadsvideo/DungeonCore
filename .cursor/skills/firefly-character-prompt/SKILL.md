@@ -27,9 +27,10 @@ Pipeline, in order:
 
 ## Deliver
 
-- One fenced prompt, ready to paste.
+- One fenced prompt, ready to paste, **one sentence per line** (never a single wall-of-text line).
 - The character count on the next line. Count the exact string you deliver, including spaces.
 - If the count is 1024 or more, cut costume adjectives. Never cut the hand block.
+- **Separate prop prompts:** backpacks/packs/bedrolls, weapons, and tools must **never** be on the character — write a separate prop-only prompt for each instead.
 
 ```powershell
 python -c "p = open(r'prompt.txt', encoding='utf-8').read(); print(len(p))"
@@ -39,7 +40,7 @@ python -c "p = open(r'prompt.txt', encoding='utf-8').read(); print(len(p))"
 
 - One character. Full body, front view, centered, nothing cropped.
 - Strict T-pose: arms straight horizontal at shoulder height. Do not say A-pose.
-- Palms facing the camera, empty hands. A weapon in the fist becomes part of the Hi3D mesh. Sheathe it, or write a second prop-only prompt.
+- Palms facing the camera, empty hands. **No weapons, no tools, no backpacks/bags/bedrolls** on the character — anything held or strapped to the back fuses into the Hi3D mesh and must be a separate prop-only prompt.
 - Plain white background, soft studio light, faint floor shadow. Exception: a folder whose existing sheets are dark (Undead) stays dark.
 - Grounded stylized realism. End with `not cartoon, not chibi, no text, no watermark`.
 
