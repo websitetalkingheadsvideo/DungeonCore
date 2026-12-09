@@ -73,3 +73,7 @@ Keep three to six identity locks from the image. Do not restyle the body in a ha
 ## After the user accepts the image
 
 Append one short line to the matching `Design/Monsters.md` row (ref filename, the costume fact that defines the tier). Do not paste the prompt into that table.
+
+## Known Hi3D problems
+
+- **Arrows:** Hi3D handles arrow shapes badly. Do not describe arrows, arrowheads, or arrow-cross markers in any prompt that goes to Hi3D. Describe chevrons, wedges, or plain rings instead.

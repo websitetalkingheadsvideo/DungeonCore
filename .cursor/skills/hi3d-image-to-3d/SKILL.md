@@ -103,6 +103,10 @@ Sheet content still matches **`Design/Monsters.md`**. Creature examples: **`refe
 | Download **original** GLB | Preview meshes are lower quality |
 | Signed URLs expire | Re-call **`get_task_outputs`** before download |
 
+## Known issues
+
+- **Crystals:** output is roughly 50/50 between a usable crystal and a chalky, low-detail crystal shape. Expect to regenerate crystal items and check each GLB before wiring it. Use a reference image with a clear, high-contrast crystal silhouette.
+
 ## References
 
 - **`references/upload-limits.md`** — PNG size cliff, WebP default
