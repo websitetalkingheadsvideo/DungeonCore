@@ -452,7 +452,9 @@
         "BasicDamage": 5,
         "AbilityDamage": 4,
         "Durability": 8,
-        "Mobility": 5
+        "Mobility": 5,
+        "Intelligence": 4,
+        "Wisdom": 6
       },
       "Abilities": [
         {
@@ -707,7 +709,9 @@
         "IntruderResponse": "Fight",
         "HarassInvaders": false,
         "ChaseInjuredTargetsOnly": true,
-        "InjuredTargetHpPct": 0.35
+        "InjuredTargetHpPct": 0.35,
+        "SpotsHidden": true,
+        "SpotRadiusUU": 580
       },
       "StartingKnowledgeTags": []
     },
@@ -784,7 +788,9 @@
         "IntruderResponse": "Fight",
         "HarassInvaders": false,
         "ChaseInjuredTargetsOnly": true,
-        "InjuredTargetHpPct": 0.25
+        "InjuredTargetHpPct": 0.25,
+        "SpotsHidden": true,
+        "SpotRadiusUU": 600
       },
       "StartingKnowledgeTags": []
     },
@@ -815,7 +821,9 @@
         "BasicDamage": 5,
         "AbilityDamage": 4,
         "Durability": 8,
-        "Mobility": 5
+        "Mobility": 5,
+        "Intelligence": 9,
+        "Wisdom": 9
       },
       "Abilities": [
         {
@@ -851,7 +859,9 @@
         "AggroStyle": "Chase",
         "LeashRadiusUU": 1200,
         "PreferredRange": "Long",
-        "UsesParagonAnimSet": true
+        "UsesParagonAnimSet": true,
+        "SpotsHidden": true,
+        "SpotRadiusUU": 600
       },
       "StartingKnowledgeTags": [],
       "ParagonRef": "The Fey"
@@ -1207,7 +1217,9 @@
         "AggroStyle": "Stationary",
         "LeashRadiusUU": 300,
         "PreferredRange": "Long",
-        "UsesParagonAnimSet": false
+        "UsesParagonAnimSet": false,
+        "SpotsHidden": true,
+        "SpotRadiusUU": 600
       },
       "StartingKnowledgeTags": []
     },
@@ -1532,7 +1544,9 @@
         "BasicDamage": 6,
         "AbilityDamage": 5,
         "Durability": 7,
-        "Mobility": 6
+        "Mobility": 6,
+        "Intelligence": 3,
+        "Wisdom": 5
       },
       "Abilities": [
         {
@@ -1851,7 +1865,9 @@
         "PreferredRange": "Long",
         "UsesParagonAnimSet": false,
         "IntruderResponse": "Fight",
-        "HarassInvaders": false
+        "HarassInvaders": false,
+        "SpotsHidden": true,
+        "SpotRadiusUU": 520
       },
       "StartingKnowledgeTags": []
     },
@@ -1882,7 +1898,9 @@
         "BasicDamage": 5,
         "AbilityDamage": 4,
         "Durability": 8,
-        "Mobility": 5
+        "Mobility": 5,
+        "Intelligence": 6,
+        "Wisdom": 6
       },
       "Abilities": [
         {
@@ -2236,7 +2254,9 @@
         "BasicDamage": 5,
         "AbilityDamage": 4,
         "Durability": 8,
-        "Mobility": 5
+        "Mobility": 5,
+        "Intelligence": 2,
+        "Wisdom": 4
       },
       "Abilities": [
         {
@@ -2285,15 +2305,15 @@
       "DisplayName": "Wanderer",
       "Tagline": "",
       "ShortDescription": "",
-      "MeshRef": "",
+      "MeshRef": "/Game/Invaders/Wanderer/Wanderer_Unreal",
       "InvaderLine": "Common",
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 22,
+        "MaxHealth": 26.5,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 3.5,
+        "BasicDamage": 4.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.1,
         "BasicAffinity": "Physical",
@@ -2314,9 +2334,9 @@
           "Slot": "Primary",
           "DisplayName": "Opportunist strike",
           "DamageType": "Ability",
-          "BaseDamage": 5,
+          "BaseDamage": 6.0,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 350,
           "EffectTags": [
             "Melee",
             "Dash"
@@ -2327,9 +2347,9 @@
           "Slot": "Secondary",
           "DisplayName": "Short sprint",
           "DamageType": "Ability",
-          "BaseDamage": 4,
+          "BaseDamage": 5.1,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 350,
           "EffectTags": [
             "Dash"
           ]
@@ -2369,10 +2389,10 @@
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 18,
+        "MaxHealth": 21.9,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 310,
-        "BasicDamage": 3,
+        "BasicDamage": 3.7,
         "AttackPeriod": 0.95,
         "CleavePct": 0.08,
         "BasicAffinity": "Physical",
@@ -2447,7 +2467,7 @@
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 28.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
         "BasicDamage": 4.4,
@@ -2469,7 +2489,7 @@
           "Slot": "Primary",
           "DisplayName": "Combo strike",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 7.0,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -2481,7 +2501,7 @@
           "Slot": "Secondary",
           "DisplayName": "Brace",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 6.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -2518,10 +2538,10 @@
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 25.3,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 4.4,
+        "BasicDamage": 5.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -2540,9 +2560,9 @@
           "Slot": "Primary",
           "DisplayName": "Piercing shot",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 7.0,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 580,
           "EffectTags": [
             "Ranged",
             "Line"
@@ -2553,9 +2573,9 @@
           "Slot": "Secondary",
           "DisplayName": "Volley or marked target",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 6.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 600,
           "EffectTags": [
             "Ranged",
             "AOE"
@@ -2591,7 +2611,7 @@
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 28.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
         "BasicDamage": 4.4,
@@ -2613,7 +2633,7 @@
           "Slot": "Primary",
           "DisplayName": "Combo strike",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 7.0,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -2625,7 +2645,7 @@
           "Slot": "Secondary",
           "DisplayName": "Brace",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 6.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -2662,10 +2682,10 @@
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 20.7,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 4.4,
+        "BasicDamage": 2.6,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -2684,9 +2704,9 @@
           "Slot": "Primary",
           "DisplayName": "Ranged burst",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 10.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged",
             "Ability"
@@ -2697,7 +2717,7 @@
           "Slot": "Secondary",
           "DisplayName": "Blink or reposition",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 9.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -2732,12 +2752,12 @@
       "MeshRef": "/Game/Invaders/Elf-Mage/Elf_Mage",
       "InvaderLine": "Common",
       "StatSource": "HandTuned",
-      "ReferenceTier": "Fodder",
+      "ReferenceTier": "Standard",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 41.5,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 4.4,
+        "BasicDamage": 5.3,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -2756,9 +2776,9 @@
           "Slot": "Primary",
           "DisplayName": "Ranged burst",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 21.0,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged",
             "Ability"
@@ -2769,7 +2789,7 @@
           "Slot": "Secondary",
           "DisplayName": "Blink or reposition",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 18.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -2804,12 +2824,12 @@
       "MeshRef": "/Game/Invaders/Paladin/Paladin",
       "InvaderLine": "Common",
       "StatSource": "HandTuned",
-      "ReferenceTier": "Fodder",
+      "ReferenceTier": "Standard",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 80.6,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 4.4,
+        "BasicDamage": 6.6,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -2828,7 +2848,7 @@
           "Slot": "Primary",
           "DisplayName": "Guard / damage soak taunt",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 9.8,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -2841,7 +2861,7 @@
           "Slot": "Secondary",
           "DisplayName": "Shield slam",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 8.4,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -2879,10 +2899,10 @@
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 35.7,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 4.4,
+        "BasicDamage": 4.8,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -2901,7 +2921,7 @@
           "Slot": "Primary",
           "DisplayName": "Heavy cleave",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 6.6,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -2914,9 +2934,9 @@
           "Slot": "Secondary",
           "DisplayName": "Bull rush",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 5.7,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 350,
           "EffectTags": [
             "Melee",
             "Dash"
@@ -2952,10 +2972,10 @@
       "StatSource": "HandTuned",
       "ReferenceTier": "Fodder",
       "Vitals": {
-        "MaxHealth": 28.8,
+        "MaxHealth": 40.3,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 4.4,
+        "BasicDamage": 3.3,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -2974,7 +2994,7 @@
           "Slot": "Primary",
           "DisplayName": "Guard / damage soak taunt",
           "DamageType": "Ability",
-          "BaseDamage": 7,
+          "BaseDamage": 4.9,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -2987,7 +3007,7 @@
           "Slot": "Secondary",
           "DisplayName": "Shield slam",
           "DamageType": "Ability",
-          "BaseDamage": 6,
+          "BaseDamage": 4.2,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -3014,6 +3034,83 @@
       "StartingKnowledgeTags": []
     },
     {
+      "SheetId": "Invader.Assassin.Girl",
+      "EntityKind": "Invader",
+      "ArchetypeId": "Assassin",
+      "DisplayName": "Assassin Girl",
+      "Tagline": "",
+      "ShortDescription": "In-and-out striker. Closes, lands one heavy ambush, then vanishes out of combat until she can line up another. Thief-fragile between strikes.",
+      "MeshRef": "/Game/Invaders/Medieval_Assassin_Girl/Meshes/base_mesh/SKM_base_mesh_ue",
+      "InvaderLine": "Common",
+      "StatSource": "HandTuned",
+      "ReferenceTier": "Standard",
+      "Vitals": {
+        "MaxHealth": 43.8,
+        "HealthRegenPerSec": 0,
+        "MoveSpeed": 310,
+        "BasicDamage": 7.5,
+        "AttackPeriod": 0.95,
+        "CleavePct": 0.08,
+        "BasicAffinity": "Physical",
+        "BasicDefense": 13,
+        "AbilityDefense": 10
+      },
+      "Ratings": {
+        "BasicDamage": 3,
+        "AbilityDamage": 9,
+        "Durability": 3,
+        "Mobility": 8,
+        "Agility": 9,
+        "Intelligence": 4,
+        "Wisdom": 4
+      },
+      "Abilities": [
+        {
+          "AbilityId": "Invader_Assassin_Girl.Primary",
+          "Slot": "Primary",
+          "DisplayName": "Ambush strike",
+          "DamageType": "Ability",
+          "BaseDamage": 25.2,
+          "CooldownSec": 12,
+          "RangeUU": 0,
+          "EffectTags": [
+            "Melee",
+            "Execute"
+          ]
+        },
+        {
+          "AbilityId": "Invader_Assassin_Girl.Secondary",
+          "Slot": "Secondary",
+          "DisplayName": "Vanish step",
+          "DamageType": "None",
+          "BaseDamage": 0,
+          "CooldownSec": 6,
+          "RangeUU": 0,
+          "EffectTags": [
+            "Blink"
+          ]
+        }
+      ],
+      "ExpeditionGear": {
+        "HasRope": false,
+        "RopeLengthUU": 0,
+        "HasLockpick": false,
+        "CanClimbWalls": true,
+        "HasSustainedFlight": false
+      },
+      "InvaderBehavior": {
+        "Caution": 0.75,
+        "CohesionBias": -0.25,
+        "FollowerWeight": 0.1,
+        "HelperWeight": 0.3,
+        "ScoutRating": 0.7,
+        "LootGreed": 0.55
+      },
+      "StartingKnowledgeTags": [
+        "Knows_MimicRisk"
+      ]
+    },
+    {
       "SheetId": "Invader.Champion.Terra",
       "EntityKind": "Invader",
       "ArchetypeId": "Champion",
@@ -3025,10 +3122,10 @@
       "StatSource": "ParagonWiki",
       "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 89.9,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 13.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3047,7 +3144,7 @@
           "Slot": "Primary",
           "DisplayName": "Ruthless Assault",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 22.1,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3060,9 +3157,9 @@
           "Slot": "Secondary",
           "DisplayName": "Deafening Command",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 18.9,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Slow",
             "Ability"
@@ -3100,10 +3197,10 @@
       "StatSource": "ParagonWiki",
       "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 85,
+        "MaxHealth": 102.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 13.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3177,10 +3274,10 @@
       "StatSource": "ParagonWiki",
       "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 121.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 9.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3199,7 +3296,7 @@
           "Slot": "Primary",
           "DisplayName": "Boulder Throw",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 14.7,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3212,7 +3309,7 @@
           "Slot": "Secondary",
           "DisplayName": "Rumble",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 12.6,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -3250,12 +3347,12 @@
       "MeshRef": "/Game/Invaders/ParagonKwang",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 107.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 14.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3274,7 +3371,7 @@
           "Slot": "Primary",
           "DisplayName": "Judgement of the Heavens",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 19.9,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3287,7 +3384,7 @@
           "Slot": "Secondary",
           "DisplayName": "Light of the Heavens",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 17.1,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -3325,12 +3422,12 @@
       "MeshRef": "/Game/Invaders/ParagonPhase",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3349,9 +3446,9 @@
           "Slot": "Primary",
           "DisplayName": "Psychic Flare",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -3362,9 +3459,9 @@
           "Slot": "Secondary",
           "DisplayName": "Energy Lance",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Root",
             "Ability"
@@ -3400,12 +3497,12 @@
       "MeshRef": "/Game/Invaders/ParagonAurora",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3424,7 +3521,7 @@
           "Slot": "Primary",
           "DisplayName": "Glacial Charge",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3437,9 +3534,9 @@
           "Slot": "Secondary",
           "DisplayName": "Hoarfrost",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Root",
             "Ability"
@@ -3475,12 +3572,12 @@
       "MeshRef": "/Game/Invaders/ParagonSparrow",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 76.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 16.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3499,7 +3596,7 @@
           "Slot": "Primary",
           "DisplayName": "Hail of Arrows",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 21.0,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3512,9 +3609,9 @@
           "Slot": "Secondary",
           "DisplayName": "Piercing Shot",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 18.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Line",
             "Ability"
@@ -3550,12 +3647,12 @@
       "MeshRef": "/Game/Invaders/ParagonZinx",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 96.8,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3574,9 +3671,9 @@
           "Slot": "Primary",
           "DisplayName": "Bad Medicine",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 14.7,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Slow"
           ],
@@ -3587,9 +3684,9 @@
           "Slot": "Secondary",
           "DisplayName": "Ricochet Stun",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 12.6,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Stun",
             "Ability"
@@ -3625,12 +3722,12 @@
       "MeshRef": "/Game/Invaders/WarriorQueen/Warrior_Queen",
       "InvaderLine": "Common",
       "StatSource": "HandTuned",
-      "ReferenceTier": "Fodder",
+      "ReferenceTier": "Standard",
       "Vitals": {
-        "MaxHealth": 62,
+        "MaxHealth": 59.9,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 288,
-        "BasicDamage": 9,
+        "BasicDamage": 9.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.12,
         "BasicAffinity": "Physical",
@@ -3652,7 +3749,7 @@
           "Slot": "Primary",
           "DisplayName": "Charged slam",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 14.7,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3665,9 +3762,9 @@
           "Slot": "Secondary",
           "DisplayName": "Zone control (slow/root)",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 12.6,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Slow",
             "Root"
@@ -3700,15 +3797,15 @@
       "DisplayName": "Firefly Cleric",
       "Tagline": "",
       "ShortDescription": "",
-      "MeshRef": "",
+      "MeshRef": "/Game/Invaders/Cleric/Cleric",
       "InvaderLine": "Common",
       "StatSource": "HandTuned",
-      "ReferenceTier": "Fodder",
+      "ReferenceTier": "Standard",
       "Vitals": {
-        "MaxHealth": 76,
+        "MaxHealth": 64.5,
         "HealthRegenPerSec": 0.5,
         "MoveSpeed": 275,
-        "BasicDamage": 3,
+        "BasicDamage": 5.3,
         "AttackPeriod": 0.95,
         "CleavePct": 0.05,
         "BasicAffinity": "Physical",
@@ -3732,7 +3829,7 @@
           "Slot": "Primary",
           "DisplayName": "Heal pulse",
           "DamageType": "Ability",
-          "BaseDamage": 20,
+          "BaseDamage": 9.8,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3744,7 +3841,7 @@
           "Slot": "Secondary",
           "DisplayName": "Ward or cleanse",
           "DamageType": "Ability",
-          "BaseDamage": 16,
+          "BaseDamage": 8.4,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -3788,12 +3885,12 @@
       "MeshRef": "/Game/Invaders/ParagonCountess",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 69.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 300,
-        "BasicDamage": 11.0,
+        "BasicDamage": 15.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3812,7 +3909,7 @@
           "Slot": "Primary",
           "DisplayName": "Dark Tide",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 29.4,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3825,7 +3922,7 @@
           "Slot": "Secondary",
           "DisplayName": "Shadow Slip",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 25.2,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -3865,12 +3962,12 @@
       "MeshRef": "/Game/Invaders/ParagonCrunch",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 107.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 14.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3889,7 +3986,7 @@
           "Slot": "Primary",
           "DisplayName": "Left Crunch",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 19.9,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -3902,7 +3999,7 @@
           "Slot": "Secondary",
           "DisplayName": "Right Crunch",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 17.1,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -3940,12 +4037,12 @@
       "MeshRef": "/Game/Invaders/ParagonDekker",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -3964,9 +4061,9 @@
           "Slot": "Primary",
           "DisplayName": "Stasis Bomb",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -3977,9 +4074,9 @@
           "Slot": "Secondary",
           "DisplayName": "Containment Fence",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Root",
             "Ability"
@@ -4015,12 +4112,12 @@
       "MeshRef": "/Game/Invaders/ParagonDrongo",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 76.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 16.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4039,9 +4136,9 @@
           "Slot": "Primary",
           "DisplayName": "Rad Rounds",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 21.0,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -4052,7 +4149,7 @@
           "Slot": "Secondary",
           "DisplayName": "Guttler",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 18.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4090,12 +4187,12 @@
       "MeshRef": "/Game/Invaders/ParagonFengMao",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 107.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 14.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4114,7 +4211,7 @@
           "Slot": "Primary",
           "DisplayName": "Hamstring",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 19.9,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -4127,7 +4224,7 @@
           "Slot": "Secondary",
           "DisplayName": "Precision Strike",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 17.1,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4165,12 +4262,12 @@
       "MeshRef": "/Game/Invaders/ParagonGadget",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4189,9 +4286,9 @@
           "Slot": "Primary",
           "DisplayName": "Sticky Mine",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -4202,9 +4299,9 @@
           "Slot": "Secondary",
           "DisplayName": "Seek & Destroy",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged",
             "Ability"
@@ -4240,12 +4337,12 @@
       "MeshRef": "/Game/Invaders/ParagonGideon",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4264,9 +4361,9 @@
           "Slot": "Primary",
           "DisplayName": "Cosmic Rift",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -4277,7 +4374,7 @@
           "Slot": "Secondary",
           "DisplayName": "Torn Space",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4315,12 +4412,12 @@
       "MeshRef": "/Game/Invaders/ParagonGRIMexe",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4339,7 +4436,7 @@
           "Slot": "Primary",
           "DisplayName": "Deflect",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -4352,7 +4449,7 @@
           "Slot": "Secondary",
           "DisplayName": "GTFO",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4390,12 +4487,12 @@
       "MeshRef": "/Game/Invaders/ParagonHowitzer",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4414,9 +4511,9 @@
           "Slot": "Primary",
           "DisplayName": "R2000 Missile",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -4427,9 +4524,9 @@
           "Slot": "Secondary",
           "DisplayName": "Slow Grenades",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Slow",
             "Ability"
@@ -4465,12 +4562,12 @@
       "MeshRef": "/Game/Invaders/ParagonIggyScorch",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4489,9 +4586,9 @@
           "Slot": "Primary",
           "DisplayName": "Oil Spill",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -4502,7 +4599,7 @@
           "Slot": "Secondary",
           "DisplayName": "Flame Turret",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4540,12 +4637,12 @@
       "MeshRef": "/Game/Invaders/ParagonKallari",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 69.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 300,
-        "BasicDamage": 11.0,
+        "BasicDamage": 15.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4564,7 +4661,7 @@
           "Slot": "Primary",
           "DisplayName": "Slash",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 29.4,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -4577,7 +4674,7 @@
           "Slot": "Secondary",
           "DisplayName": "Backdash Blade",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 25.2,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4617,12 +4714,12 @@
       "MeshRef": "/Game/Invaders/ParagonKhaimera",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 107.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 14.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4641,7 +4738,7 @@
           "Slot": "Primary",
           "DisplayName": "Ambush",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 19.9,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -4654,7 +4751,7 @@
           "Slot": "Secondary",
           "DisplayName": "Unleash",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 17.1,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4692,12 +4789,12 @@
       "MeshRef": "/Game/Invaders/ParagonLtBelica",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4716,9 +4813,9 @@
           "Slot": "Primary",
           "DisplayName": "Seismic Assault",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -4729,7 +4826,7 @@
           "Slot": "Secondary",
           "DisplayName": "Void Bomb",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4767,12 +4864,12 @@
       "MeshRef": "/Game/Invaders/ParagonMorigesh",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4791,9 +4888,9 @@
           "Slot": "Primary",
           "DisplayName": "Mark",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -4804,9 +4901,9 @@
           "Slot": "Secondary",
           "DisplayName": "Curse",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Slow",
             "Ability"
@@ -4842,12 +4939,12 @@
       "MeshRef": "/Game/Invaders/ParagonMurdock",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 76.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 16.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4866,7 +4963,7 @@
           "Slot": "Primary",
           "DisplayName": "Static Shield",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 21.0,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -4879,9 +4976,9 @@
           "Slot": "Secondary",
           "DisplayName": "Buckshot",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 18.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged",
             "Ability"
@@ -4917,12 +5014,12 @@
       "MeshRef": "/Game/Invaders/ParagonMuriel",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 96.8,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -4941,7 +5038,7 @@
           "Slot": "Primary",
           "DisplayName": "Alacrity",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 14.7,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -4954,7 +5051,7 @@
           "Slot": "Secondary",
           "DisplayName": "Serenity",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 12.6,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -4992,12 +5089,12 @@
       "MeshRef": "/Game/Invaders/ParagonRevenant",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 69.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 300,
-        "BasicDamage": 11.0,
+        "BasicDamage": 15.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5016,9 +5113,9 @@
           "Slot": "Primary",
           "DisplayName": "Scar",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 29.4,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -5029,7 +5126,7 @@
           "Slot": "Secondary",
           "DisplayName": "Hellfire Rounds",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 25.2,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -5069,12 +5166,12 @@
       "MeshRef": "/Game/Invaders/ParagonRiktor",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 121.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 9.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5093,7 +5190,7 @@
           "Slot": "Primary",
           "DisplayName": "Electrocute",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 14.7,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -5106,7 +5203,7 @@
           "Slot": "Secondary",
           "DisplayName": "Blade Rush",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 12.6,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -5144,12 +5241,12 @@
       "MeshRef": "/Game/Invaders/ParagonSerath",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 69.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 300,
-        "BasicDamage": 11.0,
+        "BasicDamage": 15.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5168,7 +5265,7 @@
           "Slot": "Primary",
           "DisplayName": "Blazing Seraph",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 29.4,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -5181,9 +5278,9 @@
           "Slot": "Secondary",
           "DisplayName": "Fatal Grace",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 25.2,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Execute",
             "Ability"
@@ -5221,12 +5318,12 @@
       "MeshRef": "/Game/Invaders/ParagonShinbi",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 69.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 300,
-        "BasicDamage": 11.0,
+        "BasicDamage": 15.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5245,7 +5342,7 @@
           "Slot": "Primary",
           "DisplayName": "All-Kill",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 29.4,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -5258,9 +5355,9 @@
           "Slot": "Secondary",
           "DisplayName": "Circle Net",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 25.2,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 450,
           "EffectTags": [
             "Root",
             "Ability"
@@ -5298,12 +5395,12 @@
       "MeshRef": "/Game/Invaders/ParagonSteel",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 121.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 9.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5322,7 +5419,7 @@
           "Slot": "Primary",
           "DisplayName": "Shield Bash",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 14.7,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -5335,7 +5432,7 @@
           "Slot": "Secondary",
           "DisplayName": "Bulwark",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 12.6,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -5373,12 +5470,12 @@
       "MeshRef": "/Game/Invaders/ParagonTwinBlast",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 76.0,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 16.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5397,9 +5494,9 @@
           "Slot": "Primary",
           "DisplayName": "Vaporize",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 21.0,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -5410,9 +5507,9 @@
           "Slot": "Secondary",
           "DisplayName": "Rocket Dash",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 18.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 350,
           "EffectTags": [
             "Dash"
           ],
@@ -5447,12 +5544,12 @@
       "MeshRef": "/Game/Invaders/ParagonWukong",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 107.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 14.5,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5471,7 +5568,7 @@
           "Slot": "Primary",
           "DisplayName": "Tongue Lash",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 19.9,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -5484,7 +5581,7 @@
           "Slot": "Secondary",
           "DisplayName": "Four-Fisted Fury",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 17.1,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [
@@ -5522,12 +5619,12 @@
       "MeshRef": "/Game/Invaders/ParagonWraith",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 62.2,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 285,
-        "BasicDamage": 11.0,
+        "BasicDamage": 7.9,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5546,9 +5643,9 @@
           "Slot": "Primary",
           "DisplayName": "Zap",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 31.5,
           "CooldownSec": 8,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged"
           ],
@@ -5559,9 +5656,9 @@
           "Slot": "Secondary",
           "DisplayName": "Kinetic Pulse",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 27.0,
           "CooldownSec": 12,
-          "RangeUU": 0,
+          "RangeUU": 550,
           "EffectTags": [
             "Ranged",
             "Ability"
@@ -5597,12 +5694,12 @@
       "MeshRef": "/Game/Invaders/ParagonYin",
       "InvaderLine": "Paragon",
       "StatSource": "ParagonWiki",
-      "ReferenceTier": "Standard",
+      "ReferenceTier": "Veteran",
       "Vitals": {
-        "MaxHealth": 72.0,
+        "MaxHealth": 69.1,
         "HealthRegenPerSec": 0,
         "MoveSpeed": 300,
-        "BasicDamage": 11.0,
+        "BasicDamage": 15.2,
         "AttackPeriod": 0.95,
         "CleavePct": 0.15,
         "BasicAffinity": "Physical",
@@ -5621,7 +5718,7 @@
           "Slot": "Primary",
           "DisplayName": "Lash Kick",
           "DamageType": "Ability",
-          "BaseDamage": 18,
+          "BaseDamage": 29.4,
           "CooldownSec": 8,
           "RangeUU": 0,
           "EffectTags": [
@@ -5634,7 +5731,7 @@
           "Slot": "Secondary",
           "DisplayName": "Backlash",
           "DamageType": "Ability",
-          "BaseDamage": 14,
+          "BaseDamage": 25.2,
           "CooldownSec": 12,
           "RangeUU": 0,
           "EffectTags": [

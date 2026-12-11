@@ -33,7 +33,7 @@ Shared open behavior: the leaves part and a thin sheet of shimmering translucent
 ## Core crystal
 
 - **One mesh** for all biomes; one master material with parameters `CoreColor`, `PulseIntensity`, `FractureGlow`, `StateOverride`.
-- **Body is always frosted white quartz** (low emission). `CoreColor` tints only fracture glow, pulse, and the core's point light, so the body stays a neutral canvas.
+- **Body is always polished white crystal** (low emission). Dark base colour with strong specular, so the cut facets read as distinct planes. `CoreColor` tints only fracture glow, pulse, and the core's point light, so the body stays a neutral canvas.
 - Each biome has a material instance with a default `CoreColor` that harmonizes with its fill light.
 - The player can override `CoreColor` from a curated palette (~6–8 per skin) on the New Game card; the choice is saved.
 - The core's point light follows `CoreColor`.

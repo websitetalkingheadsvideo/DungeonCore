@@ -10,7 +10,7 @@ On launch: dead silent, deep graphic shadows.
 - **No save:** chamber in plain dark basalt
 - **Save exists:** chamber shows the most recent save's biome kit and `CoreColor`—Continue feels like returning home
 - Slow continuous spin on vertical axis
-- Crystal body: **frosted / milky white quartz** inside rough dark outer rock; very low emission at idle so it reads as pale stone, not hot light—a neutral canvas every glow colour tints clearly
+- Crystal body: **polished white crystal** inside rough dark outer rock; dark base colour with strong specular so the cut facets read as distinct planes, and very low emission at idle so it is lit stone rather than hot light—a neutral canvas every glow colour tints clearly
 - Faint pulse in crystal fractures: **sapphire** with no save, otherwise the saved `CoreColor`; soft ambient light on the floor tiles
 - Bright blooming white is reserved for overload and the New Game flare only; the idle core never reaches it
 

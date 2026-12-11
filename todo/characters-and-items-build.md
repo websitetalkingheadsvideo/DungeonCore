@@ -14,7 +14,7 @@
 - [x] 14- Bandit 2
 - [x] 15- Bandit 3
 - [x] 16- Hatchling
-- [ ] 17- Ghost
+- [x] 17- Ghost
 - [ ] 18- Starving beast
 - [ ] 19- Bat flock
 - [ ] 20- Rat swarm
@@ -25,28 +25,28 @@
 - [ ] 25- Smugglers
 - [ ] 26- Stray creature
 - [ ] 27- Deep horror
-- [ ] 39- Runaway Cart Trap
-- [ ] 40- Unshackled Golem
-- [ ] 41- Shard Sentinel
-- [ ] 42- Spore Generator
-- [ ] 43- Prism Beam Trap
-- [ ] 44- Resonance Plate Trap
-- [ ] 45- Gravity Well Trap
-- [ ] 46- Loot Bait
-- [ ] 47- Ley Conduit
-- [ ] 48- Mana Reservoir
-- [ ] 49- Siphon Font
-- [ ] 50- Mirror Pillar
-- [ ] 51- Drag Lattice
-- [ ] 52- Displacement Glyph
-- [ ] 53- Crystal Barricade
-- [ ] 54- Entrance
-- [ ] 55- Mirage Veil
-- [ ] 56- Mending Node
-- [ ] 57- Alarm Chime
-- [ ] 58- Scrying Lens
-- [ ] 59- Decoy Core
-- [ ] 60- Mimic
+- [x] 39- Runaway Cart Trap
+- [x] 40- Unshackled Golem
+- [x] 41- Shard Sentinel
+- [x] 42- Spore Generator
+- [x] 43- Prism Beam Trap
+- [x] 44- Resonance Plate Trap
+- [x] 45- Gravity Well Trap
+- [x] 46- Loot Bait
+- [x] 47- Ley Conduit
+- [x] 48- Mana Reservoir
+- [x] 49- Siphon Font
+- [x] 50- Mirror Pillar
+- [x] 51- Drag Lattice
+- [x] 52- Displacement Glyph
+- [x] 53- Crystal Barricade
+- [x] 54- Entrance
+- [x] 55- Mirage Veil
+- [x] 56- Mending Node
+- [x] 57- Alarm Chime
+- [x] 58- Scrying Lens
+- [x] 59- Decoy Core
+- [x] 60- Mimic
 - [ ] 61- Alien egg clutch — Environments/Alien_Cave_Biome (SM_egg)
 - [ ] 62- Biomass creep tile — Environments/Alien_Cave_Biome (SM_alien_organism_*, MI_Alien_biomass_*)
 - [ ] 63- Bandit camp dressing — Environments/Cave_Camp (tents, bed, tables, crates, P_Fire)
@@ -62,3 +62,7 @@
 - [ ] 73- Rat nest — no Environments match (Niagara / new prop)
 - [ ] 74- Mine rails + cart — Environments/Scene_OldMine (Ind_Min_Rail_*, Ind_Min_Cart_*)
 - [ ] 75- Spring basin — Environments/Modular_Sewer_Kit (SM_water_stream_*) · alt Cave_Camp BP_water
+
+## Review
+
+- [ ] L_ItemsGallery — UE review map for the items above (user in progress)
