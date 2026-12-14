@@ -2888,6 +2888,79 @@
       "StartingKnowledgeTags": []
     },
     {
+      "SheetId": "Invader.ToadPaladin.Common",
+      "EntityKind": "Invader",
+      "ArchetypeId": "Tank",
+      "DisplayName": "Toad Paladin",
+      "Tagline": "Anointed. Amphibious. Absolutely unbothered by the jokes.",
+      "ShortDescription": "Common-line tank with the same Guard / slam kit as the human Paladin — just wetter. Holds the front, soaks hits, and will still edge toward shiny loot a beat sooner than doctrine recommends.",
+      "MeshRef": "/Game/Invaders/ToadPaladin/ToadPaladin",
+      "InvaderLine": "Common",
+      "StatSource": "HandTuned",
+      "ReferenceTier": "Standard",
+      "Vitals": {
+        "MaxHealth": 80.6,
+        "HealthRegenPerSec": 0,
+        "MoveSpeed": 285,
+        "BasicDamage": 6.6,
+        "AttackPeriod": 0.95,
+        "CleavePct": 0.15,
+        "BasicAffinity": "Physical",
+        "BasicDefense": 18,
+        "AbilityDefense": 14
+      },
+      "Ratings": {
+        "BasicDamage": 5,
+        "AbilityDamage": 2,
+        "Durability": 5,
+        "Mobility": 4
+      },
+      "Abilities": [
+        {
+          "AbilityId": "Invader_ToadPaladin_Common.Primary",
+          "Slot": "Primary",
+          "DisplayName": "Pond Ward",
+          "DamageType": "Ability",
+          "BaseDamage": 9.8,
+          "CooldownSec": 8,
+          "RangeUU": 0,
+          "EffectTags": [
+            "Melee",
+            "AOE"
+          ]
+        },
+        {
+          "AbilityId": "Invader_ToadPaladin_Common.Secondary",
+          "Slot": "Secondary",
+          "DisplayName": "Lily Slam",
+          "DamageType": "Ability",
+          "BaseDamage": 8.4,
+          "CooldownSec": 12,
+          "RangeUU": 0,
+          "EffectTags": [
+            "Melee",
+            "AOE"
+          ]
+        }
+      ],
+      "ExpeditionGear": {
+        "HasRope": false,
+        "RopeLengthUU": 0,
+        "HasLockpick": false,
+        "CanClimbWalls": false,
+        "HasSustainedFlight": false
+      },
+      "InvaderBehavior": {
+        "Caution": 0.25,
+        "CohesionBias": 0.3,
+        "FollowerWeight": 0.55,
+        "HelperWeight": 0.7,
+        "ScoutRating": 0.2,
+        "LootGreed": 0.45
+      },
+      "StartingKnowledgeTags": []
+    },
+    {
       "SheetId": "Invader.GothicKnight.Common",
       "EntityKind": "Invader",
       "ArchetypeId": "Bruiser",

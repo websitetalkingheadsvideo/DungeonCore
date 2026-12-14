@@ -17,7 +17,7 @@ Surface **adventurer parties** that raid the dungeon. Visual roster and Fab pick
 
 **Source of truth for paths:** `/Game/Invaders/...` as shown in UE. **Source of truth for “on disk in repo”:** only what lives under `DungeonCore/Content/`. Missing `Content/Invaders/ParagonBoris/` does **not** mean Boris is unused — launcher-mounted heroes can sit in the vault and still appear under `Invaders` in the browser. Full owned Paragon list: [Invaders-Paragons.md — Owned catalog](./Invaders-Paragons.md#owned-catalog-vs-in-project). Migrate/copy only when a hero needs a fixed shipped path ([asset-library-first](../.cursor/rules/asset-library-first.mdc) — subset migration, not duplicate entire vault).
 
-**Custom / Fab on disk:** Dwarf, Elf-Archer, Elf-Mage, Thelma, Wizard, Wanderer, Warrior_Queen, Medieval_Assassin_Girl, Eva, Paladin, GKnight, Knight2, Shared, … — mesh rows below mirror those folders.
+**Custom / Fab on disk:** Dwarf, Elf-Archer, Elf-Mage, Thelma, Wizard, Wanderer, Warrior_Queen, Medieval_Assassin_Girl, Eva, Paladin, ToadPaladin, GKnight, Knight2, Shared, … — mesh rows below mirror those folders.
 
 **Review maps (Unreal — not git):** Use these levels to see what is **placed** in the project. Agents: prefer Unreal MCP; if down, scan the level `.umap` for `/Game/...` path strings (launcher Paragon may exist in the browser but not appear until placed on a map).
 
@@ -49,6 +49,7 @@ Surface **adventurer parties** that raid the dungeon. Visual roster and Fab pick
 | Warrior Queen | `/Game/Invaders/Warrior_Queen/WarriorQueenUnreal` |
 | Assassin Girl | `/Game/Invaders/Medieval_Assassin_Girl/Meshes/base_mesh/SKM_base_mesh_ue` |
 | Knight 2 | `/Game/Invaders/Knight2/Mesh/Full/SK_Knight2_skin_3` |
+| Toad Paladin | `/Game/Invaders/ToadPaladin/ToadPaladin` — folder on disk; **mesh TBD** (sheet `Invader.ToadPaladin.Common`) |
 | Wanderer | `/Game/Invaders/Wanderer/Wanderer_Unreal` |
 
 #### Paragon — assigned / migrated band
@@ -98,6 +99,7 @@ Shared kit: charcoal wool, ivory linen, dark leather, brushed steel, muted navy 
 | **Wanderer** | `Wanderer/Wanderer_Unreal` | Fodder Common; idle `Wanderer/Motion/Wanderer_Unreal_Anim`. On `L_InvaderGallery`. |
 | **Warrior Queen** | `Warrior_Queen/WarriorQueenUnreal` | Champion **alt** (vs Terra); idle `Warrior_Queen/Motion/WarriorQueenUnreal_Anim`. On gallery. |
 | **Paladin** (RPG set) | `Paladin/Paladin` | CC humanoid; retarget idles from `GKnight` (`Retargeted_Anims/anim_Idle_SK_GothicKnight_VA_Paladin`). Tank / Cleric flavor for templates — assign in spawn table. |
+| **Toad Paladin** | `ToadPaladin/ToadPaladin` | Common **Tank** alt vs human Paladin. Sheet `Invader.ToadPaladin.Common` (Standard vitals; `Pond Ward` / `Lily Slam`). Folder exists; primary SK **not imported yet**. |
 | **Gothic Knight** | `GKnight/Meshes/SK_GothicKnight_VA` … `VF` | Fab modular set (body/head/cape/parts under `Meshes/Parts/`). Default spawn: **VA** unless template picks variant. Bruiser / Tank alt per [Monsters.md](./Monsters.md#intruders-adventurers). |
 | **Knight 2** | `Knight2/Mesh/Full/SK_Knight2_skin_3` | Gallery default **skin_3** (skins `skin_1`–`skin_3` + modular `Mesh/Parts/`). Sheet `Invader.Knight2.Common` — **Tank** (shield + mace). |
 | **Assassin Girl** | `Medieval_Assassin_Girl/Meshes/base_mesh/SKM_base_mesh_ue` | On gallery. **Thief** alt mesh vs **Eva**; combat-assassin look — do not conflate with Paragon Assassin seat. |
@@ -129,8 +131,8 @@ Mounted under `Invaders/Paragon*` (hero mesh + Epic anim sets). Use for **Parago
 | Template | Suggested Common meshes (when rigged) |
 | --- | --- |
 | `ScoutDuo` | `Dwarf_Fighter` + `Elf_Archer` · or `SK_Eva` / `Wanderer_Unreal` + fighter |
-| `FrontBack` | Front: `Dwarf_Fighter`, `Invader_Thelma`, `Paladin`, `SK_Knight2_skin_3`, or `WarriorQueenUnreal` + back: `Invader_Wizard_Unreal` or `Elf_Mage` |
-| `Classic` | Front: `Paladin` or `SK_GothicKnight_VA` or `SK_Knight2_skin_3` or `Dwarf_Fighter` / `Invader_Thelma` / `WarriorQueenUnreal` · damage: `Elf_Archer` or `SK_Eva` / `SKM_base_mesh_ue` · caster: `Invader_Wizard_Unreal` or `Elf_Mage` · heal: `Zinx` (when mounted) |
+| `FrontBack` | Front: `Dwarf_Fighter`, `Invader_Thelma`, `Paladin`, `ToadPaladin`, `SK_Knight2_skin_3`, or `WarriorQueenUnreal` + back: `Invader_Wizard_Unreal` or `Elf_Mage` |
+| `Classic` | Front: `Paladin` or `ToadPaladin` or `SK_GothicKnight_VA` or `SK_Knight2_skin_3` or `Dwarf_Fighter` / `Invader_Thelma` / `WarriorQueenUnreal` · damage: `Elf_Archer` or `SK_Eva` / `SKM_base_mesh_ue` · caster: `Invader_Wizard_Unreal` or `Elf_Mage` · heal: `Zinx` (when mounted) |
 | `FireflyFour` | `Dwarf_Fighter` + `Elf_Archer` + `Invader_Wizard_Unreal` + `Invader_Thelma` (cleric slot: **Zinx** or future Firefly cleric) |
 
 ## Goals
@@ -295,7 +297,7 @@ Sheets list **starting tags** only. Runtime union = `Unit.StartingTags ∪ Party
 | Mage | 0.6 | −0.1 | 0.25 | 0.4 | 0.4 | 0.30 | — |
 | Wanderer (fodder) | 0.2 | 0 | 0.35 | 0.45 | 0.15 | 0.65 | none |
 
-**Common archetypes** (meshes in UE — see [In UE](#in-ue-gameinvaders)): `Dwarf_Fighter` → Fighter (tank-leaning); `Elf_Archer` → Scout / Archer; `Invader_Thelma` → Fighter (armor / helm / axe); `Invader_Wizard_Unreal` or `Elf_Mage` → Mage; `Wanderer_Unreal` → Wanderer; `WarriorQueenUnreal` → Champion/Fighter; `SK_Eva` (primary Thief) / `SKM_base_mesh_ue` (Assassin Girl alt) → Thief. **Paladin** / **Knight 2** (`skin_3`) / **Gothic Knight** → Tank or Bruiser per spawn template. **Yin** / **Serath** → Assassin (Paragon). **Zinx** → Cleric when pack is remounted.
+**Common archetypes** (meshes in UE — see [In UE](#in-ue-gameinvaders)): `Dwarf_Fighter` → Fighter (tank-leaning); `Elf_Archer` → Scout / Archer; `Invader_Thelma` → Fighter (armor / helm / axe); `Invader_Wizard_Unreal` or `Elf_Mage` → Mage; `Wanderer_Unreal` → Wanderer; `WarriorQueenUnreal` → Champion/Fighter; `SK_Eva` (primary Thief) / `SKM_base_mesh_ue` (Assassin Girl alt) → Thief. **Paladin** / **Toad Paladin** / **Knight 2** (`skin_3`) / **Gothic Knight** → Tank or Bruiser per spawn template. **Yin** / **Serath** → Assassin (Paragon). **Zinx** → Cleric when pack is remounted.
 
 ## Learning, witnessing, and events
 

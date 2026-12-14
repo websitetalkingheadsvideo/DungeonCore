@@ -129,7 +129,7 @@ Surface heroes — not dungeon families. **Full Epic Paragon hero catalog owned*
 | **Assassin** | — | Paragon: **Countess**, **Kallari**, … ([Invaders-Paragons.md](./Invaders-Paragons.md)); burst combat, not the Thief expedition kit |
 | **Hero** | — | **Dropped** — former `HeroicWarrior` static mesh deleted (no skeleton). Use **Warrior Queen** / Firefly fighters / Paragon Champion for that seat. |
 | **Champion** | Paragon: **Terra** (`/Game/Invaders/ParagonTerra`) | Warrior Queen (rigged) — alternate |
-| **Tank** | Paragon: **Greystone** (`/Game/Invaders/ParagonGreystone`) | Paragon **Rampage** (Tank alt); `Invaders/Paladin/Paladin` (CC); **Knight 2** `Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1`; `Invaders/GKnight/` (**Gothic Knight** VA–VF) |
+| **Tank** | Paragon: **Greystone** (`/Game/Invaders/ParagonGreystone`) | Paragon **Rampage** (Tank alt); `Invaders/Paladin/Paladin` (CC); **Toad Paladin** `Invaders/ToadPaladin/` (sheet `Invader.ToadPaladin.Common`, mesh TBD); **Knight 2** `Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1`; `Invaders/GKnight/` (**Gothic Knight** VA–VF) |
 | **Bruiser** | Paragon: **Kwang** (`/Game/Invaders/ParagonKwang`) | `Invaders/GKnight/Meshes/SK_GothicKnight_VA` (Fab modular **Gothic Knight**) |
 | **Mage** | Paragon: **Phase** | Aurora (`/Game/Invaders/ParagonAurora`) - alternate |
 | **Archer** | Paragon: **Sparrow** (`/Game/Invaders/ParagonSparrow`) | — |
@@ -142,6 +142,6 @@ Surface heroes — not dungeon families. **Full Epic Paragon hero catalog owned*
 
 **Intruder party** (Common line): shared kit — charcoal wool, ivory linen, dark leather, brushed steel, muted navy trim. **In UE:** all under `/Game/Invaders/` — dwarf, elf archer, elf mage, **Thelma** (fighter), **Wizard** (staff mage); lineup on **`/Game/Maps/Dev/L_MonsterTierGallery`** ([Invaders.md](./Invaders.md#in-ue-gameinvaders)). Cleric slot: **Zinx** or future Firefly cleric.
 
-**Knight / paladin (Fab + CC):** `Invaders/GKnight/` (**Gothic Knight** variants VA–VF); `Invaders/Paladin/Paladin` — CC import with art-pillar retexture; **Knight 2** `Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1` (sheet `Invader.Knight2.Common`) — assign to Tank / Bruiser spawn templates.
+**Knight / paladin (Fab + CC):** `Invaders/GKnight/` (**Gothic Knight** variants VA–VF); `Invaders/Paladin/Paladin` — CC import with art-pillar retexture; **Toad Paladin** `Invaders/ToadPaladin/` (sheet `Invader.ToadPaladin.Common` — Common Tank alt; SK TBD); **Knight 2** `Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1` (sheet `Invader.Knight2.Common`) — assign to Tank / Bruiser spawn templates.
 
 See also [library.md](../library.md) (Fab invaders list), [Future.md](./Future.md) (Warrior Queen, Fantasy RPG Humanoid Pack).

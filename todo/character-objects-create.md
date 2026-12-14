@@ -23,6 +23,7 @@ Legend: `in_ue` mesh path exists in project · `missing` empty `MeshRef` · `rig
 | `Invader.Wizard.Common` | `/Game/Invaders/Wizard/Invader_Wizard_Unreal` | in_ue · party template `FireflyFour` |
 | `Invader.ElfMage.Common` | `/Game/Invaders/Elf-Mage/Elf_Mage` | in_ue · party template `FireflyFour` |
 | `Invader.Paladin.Common` | `/Game/Invaders/Paladin/Paladin` | in_ue · Tank |
+| `Invader.ToadPaladin.Common` | `/Game/Invaders/ToadPaladin/ToadPaladin` | missing · folder only · Tank alt |
 | `Invader.GothicKnight.Common` | `/Game/Invaders/GKnight/Meshes/SK_GothicKnight_VA` | in_ue · Bruiser |
 | `Invader.Knight2.Common` | `/Game/Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1` | in_ue · Tank |
 | `Invader.Thief.Common` | `/Game/Invaders/Eva/Mesh/SK_Eva` | in_ue · Thief (Eva) |
