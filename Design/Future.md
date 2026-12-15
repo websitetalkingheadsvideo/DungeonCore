@@ -71,7 +71,7 @@ Possible effects:
 **Status:** try these when there's time.
 
 - **Crystal family (Andy likes this one):** **Amethyst Geode Beast** as boss, **Amethyst_Guardian** as elite. Worker and minion still needed: much smaller crystal creatures (scaled-down versions or separate assets). Tint TBD, since violet is reserved for Will; candidates are smoky quartz or blue-grey.
-- **Fungi Infested Knight:** Andy's pick for the **Fungal** family elite (added to [Monsters.md](./Monsters.md)).
+- **Fungi Infested Knight:** ~~Andy's pick for the **Fungal** family elite (added to [Monsters.md](./Monsters.md)).~~ **Superseded 14 Dec 2026** — the Fab-derived knight didn't work out and was remade as `Fungal/Fungal_Knight_v2/fungal_Knight_v3` (iClone, 24 Nov), which is the asset in `L_MonsterTierGallery` and therefore the Fungal Elite. `SK_FungiInfestedKnight` is not a character.
 
 ### Other new library items worth a look
 - **Spiders:** imported under `/Game/Monsters/Spiders/` ([Monsters.md](./Monsters.md)). `attack_1` and `attack_2` missed the 60 fps frame grid.
