@@ -121,6 +121,10 @@
 		{
 			"Name": "MetaHumanLiveLink",
 			"Enabled": true
+		},
+		{
+			"Name": "KimodoExporter",
+			"Enabled": true
 		}
 	]
 }

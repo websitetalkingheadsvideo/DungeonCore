@@ -86,7 +86,7 @@ Two schema changes this needs:
 | Deep horror | Dweller | optional; `Mutant_Boss` could stand in |
 | Bandit fighter ×2 | Squatter | **in UE** — `Bandit1`, `Bandit2` under `/Game/Denizen/Bandits/` |
 | Bandit scout | Squatter | **in UE** — `Bandit_Scout` under `/Game/Denizen/Bandits/` |
-| Starving beast | Beast, `bTamable` | new |
+| Starving beast | Beast, `bTamable` | **in UE** — `Starving_Beast` under `/Game/Denizen/StarvingBeast/`, in `L_DenizensGallery` at X 2970. 100k tris, 64.7 cm shoulder / 125.5 cm nose-to-tail. Quadruped rig borrowed from a Sketchfab wolf (AccuRIG is biped-only); own skeleton, 58 deform bones, auto weights. Only clip is `Starving_Beast_Anim` (fast walk) — **no idle yet** |
 | Bat flock | Beast | Niagara, not a skeletal character |
 | Rat swarm | Beast | Niagara, not a skeletal character |
 | Thief / prospector | Drifter | already on the invader backlog as `Thief` |
