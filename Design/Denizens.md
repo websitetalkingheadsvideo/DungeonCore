@@ -86,9 +86,9 @@ Two schema changes this needs:
 | Deep horror | Dweller | optional; `Mutant_Boss` could stand in |
 | Bandit fighter ×2 | Squatter | **in UE** — `Bandit1`, `Bandit2` under `/Game/Denizen/Bandits/` |
 | Bandit scout | Squatter | **in UE** — `Bandit_Scout` under `/Game/Denizen/Bandits/` |
-| Starving beast | Beast, `bTamable` | **in UE** — `Starving_Beast` under `/Game/Denizen/StarvingBeast/`, in `L_DenizensGallery` at X 2970. 100k tris, 64.7 cm shoulder / 125.5 cm nose-to-tail. Quadruped rig borrowed from a Sketchfab wolf (AccuRIG is biped-only); own skeleton, 58 deform bones, auto weights. Only clip is `Starving_Beast_Anim` (fast walk) — **no idle yet** |
-| Bat flock | Beast | Niagara, not a skeletal character |
-| Rat swarm | Beast | Niagara, not a skeletal character |
+| Starving beast | Beast, `bTamable` | **in UE** — `Starving_Beast` under `/Game/Denizen/StarvingBeast/`, in `L_DenizensGallery` at X 3300, `GalleryIndex_6`. 100k tris, 64.7 cm shoulder / 125.5 cm nose-to-tail. Quadruped rig borrowed from a Sketchfab wolf (AccuRIG is biped-only); own skeleton, 58 deform bones, auto weights. Only clip is `Starving_Beast_Anim` (fast walk) — **no idle yet** |
+| Bat flock | Beast | **in UE** — three-bat unit, `BP_BatFlock` under `/Game/Denizen/BatFlock/`, in `L_DenizensGallery` at X 1980, `GalleryIndex_7`. 60 cm wingspan, 9,352 tris each (~28k the unit). Each bat plays a 0.4 s flap loop (`Motion/Bat_Flap`); the unit idle is a RotatingMovementComponent tumbling the 45 cm ring on all three axes. **Replaced the Niagara plan 16 Dec 2026** |
+| Rat swarm | Beast | **in UE** — **one rat so far**, `Rat` under `/Game/Denizen/RatSwarm/`, in `L_DenizensGallery` at X 660, `GalleryIndex_8`. 48 cm nose-to-tail, 2,162 verts, 1 section, own `Rat_Skeleton`. Plays a 0.250 s run loop (`Motion/Rat_Run`) — **no idle needed, rats are always running** (Andy, 16 Dec 2026). Sketchfab source; the other 13 clips it shipped survive only in `imports/hi3d/Denizens/Rat/rat.blend`. **Swarm packaging still open** — rats crawling over each other is contact, so the bat's three-separate-components shape does not transfer; likely one cluster on one rig, hand-animated. **Replaced the Niagara plan 16 Dec 2026** |
 | Thief / prospector | Drifter | already on the invader backlog as `Thief` |
 | Smugglers | Drifter | reuse the thief mesh |
 | Lost traveler | Drifter | reuse an existing invader mesh |
