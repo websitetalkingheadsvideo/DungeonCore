@@ -15,13 +15,13 @@
 - [x] 15- Bandit 3
 - [x] 16- Hatchling
 - [x] 17- Ghost
-- [ ] 18- Starving beast
+- [x] 18- Starving beast
 - [ ] 19- Bat flock
 - [ ] 20- Rat swarm
-- [ ] 21- Lost traveler
-- [ ] 22- Deserter
+- [x] 21- Lost traveler
+- [x] 22- Deserter
 - [ ] 23- Dwarven prospectors
-- [ ] 24- Dwarven surveyor
+- [x] 24- Dwarven surveyor
 - [ ] 25- Smugglers
 - [ ] 26- Stray creature
 - [ ] 27- Deep horror

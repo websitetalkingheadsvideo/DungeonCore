@@ -62,7 +62,7 @@ Skeletal mesh or primary rig per tier. `—` = tier not imported yet.
 | **Undead** | Sevarog — `Monsters/Undead/ParagonSevarog/.../Meshes/Sevarog` | Same |
 | **Mutants** | Rampage — `/Game/ParagonRampage/Characters/Heroes/Rampage/Meshes/Rampage` | **Default Epic mount** — vault/launcher; not under `Content/Monsters/Mutants/` |
 
-**Custom heroes on map (non-Paragon):** Fungal Queen, Spiders Peacock. **Invader** Firefly / launcher lineup is on **`/Game/Maps/Dev/L_Store`** ([Invaders.md](./Invaders.md#in-ue-gameinvaders)) — not this map unless you merge galleries in-editor.
+**Custom heroes on map (non-Paragon):** Fungal Queen, Spiders Peacock. **Invader** Firefly / launcher lineup is on **`/Game/Maps/Dev/L_Store`** — not this map unless you merge galleries in-editor.
 
 **Doc sync for agents:** Inventory this level from **Unreal** (MCP or `.umap` `/Game/` string scan), not only `DungeonCore/Content/` on disk.
 
@@ -118,9 +118,9 @@ Spider tier is by role, not mesh size. Minion source is `imports/blender/Blue Ta
 
 ## Intruders (adventurers)
 
-Surface heroes — not dungeon families. **Full Epic Paragon hero catalog owned** (not all migrated); Fab fills gaps; **Firefly party** + knights **in UE** ([Invaders.md — In UE](./Invaders.md#in-ue-gameinvaders)). `—` = not under `/Game/` yet. Owned-but-unassigned heroes: [Invaders-Paragons.md](./Invaders-Paragons.md#owned-catalog-vs-in-project).
+Surface heroes — not dungeon families. **Full Epic Paragon hero catalog owned** (not all migrated); Fab fills gaps; **Firefly party** + knights **in UE**. `—` = not under `/Game/` yet. Owned-but-unassigned heroes: [Invaders-Paragons.md](./Invaders-Paragons.md#owned-catalog-vs-in-project).
 
-**Combat character sheets** (all families + tiers + invaders): [Character-Sheets.md](./Character-Sheets.md). **Invader trap / party AI:** [Invaders.md](./Invaders.md). **Paragon wiki map:** [Invaders-Paragons.md](./Invaders-Paragons.md).
+**Combat character sheets** (all families + tiers + invaders): [Character-Sheets.md](./Character-Sheets.md). **Paragon wiki map:** [Invaders-Paragons.md](./Invaders-Paragons.md).
 
 | Role | Primary asset | Named / alternates |
 | --- | --- | --- |
@@ -134,13 +134,13 @@ Surface heroes — not dungeon families. **Full Epic Paragon hero catalog owned*
 | **Mage** | Paragon: **Phase** | Aurora (`/Game/Invaders/ParagonAurora`) - alternate |
 | **Archer** | Paragon: **Sparrow** (`/Game/Invaders/ParagonSparrow`) | — |
 | **Dwarf Fighter** | `Invaders/Dwarf/Dwarf_Fighter` | Firefly party · [Invader-Dward_v2.png](./Reference%20Images/Invaders/Invader-Dward_v2.png) |
-| **Elf Bowman** | `Invaders/Elf-Archer/Elf_Archer` | Firefly party · [Invader-Elf.png](./Reference%20Images/Invaders/Invader-Elf.png) |
+| **Elf Bowman** | `Invaders/Elf-Archer/Elf_Archer_v3` | Firefly party · [Invader-Elf.png](./Reference%20Images/Invaders/Invader-Elf.png) |
 | **Fighter (Thelma)** | `Invaders/Thelma/Invader_Thelma` | Armored fighter — helm, axe; CC (folder name = character, not role) |
 | **Wizard** | `Invaders/Wizard/Invader_Wizard_Unreal` | Old staff-mage; Firefly / CC in UE |
 | **Elf Mage** | `Invaders/Elf-Mage/Elf_Mage` | Firefly / CC in UE (separate from bowman) |
 | **Female Human Cleric** | Paragon: **Zinx** (`/Game/Invaders/ParagonZinx`) | Zinx non-sci-fi skin = default Cleric unless art review fails |
 
-**Intruder party** (Common line): shared kit — charcoal wool, ivory linen, dark leather, brushed steel, muted navy trim. **In UE:** all under `/Game/Invaders/` — dwarf, elf archer, elf mage, **Thelma** (fighter), **Wizard** (staff mage); lineup on **`/Game/Maps/Dev/L_MonsterTierGallery`** ([Invaders.md](./Invaders.md#in-ue-gameinvaders)). Cleric slot: **Zinx** or future Firefly cleric.
+**Intruder party** (Common line): shared kit — charcoal wool, ivory linen, dark leather, brushed steel, muted navy trim. **In UE:** all under `/Game/Invaders/` — dwarf, elf archer, elf mage, **Thelma** (fighter), **Wizard** (staff mage); lineup on **`/Game/Maps/Dev/L_MonsterTierGallery`**. Cleric slot: **Zinx** or future Firefly cleric.
 
 **Knight / paladin (Fab + CC):** `Invaders/GKnight/` (**Gothic Knight** variants VA–VF); `Invaders/Paladin/Paladin` — CC import with art-pillar retexture; **Toad Paladin** `Invaders/ToadPaladin/` (sheet `Invader.ToadPaladin.Common` — Common Tank alt; SK TBD); **Knight 2** `Invaders/Knight2/Mesh/Full/SK_Knight2_skin_1` (sheet `Invader.Knight2.Common`) — assign to Tank / Bruiser spawn templates.
 
