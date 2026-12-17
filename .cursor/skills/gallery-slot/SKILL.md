@@ -43,7 +43,7 @@ these characters has a physics asset. Don't go looking there.
 | Thing | Value |
 | --- | --- |
 | Row | along X at **330 cm** spacing, Y 0, yaw 0, scale 1 |
-| Taken | 660 Rat (8), 990 Bandit_Scout (2), 1320 Bandit2 (1), 1650 Bandit1 (0), 1980 Bat_Flock (7), 2310 Ghost (4), 2640 Golem (3), 2970 Traveler (5), 3300 Starving_Beast (6) |
+| Taken | 660 Rat_Swarm (8), 990 Bandit_Scout (2), 1320 Bandit2 (1), 1650 Bandit1 (0), 1980 Bat_Flock (7), 2310 Ghost (4), 2640 Golem (3), 2970 Traveler (5), 3300 Starving_Beast (6) |
 | **Row is FULL** | The cave's east wall spans X **3376–3776**, so nothing fits past 3300 — a slot at 3630 would sit inside the wall. The west wall ends at X 287, and 660 took the last gap there. **The next denizen needs a second row or a moved wall, not another slot.** |
 | Label | `TextRenderActor` at **(X, 118, 1)**, yaw 90, WorldSize 20, white, `EHTA_Center` / `EVRTA_TextBottom`, actor label `<Name>_Label` |
 | Light | one `SpotLight` per slot at **(X, 0, 320)**, pitch −75, **9000** Candelas, AttenuationRadius 900, cone 12 / 34, CastShadows **false** |
