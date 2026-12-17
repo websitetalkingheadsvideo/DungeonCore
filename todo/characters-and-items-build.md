@@ -16,7 +16,7 @@
 - [x] 16- Hatchling
 - [x] 17- Ghost
 - [x] 18- Starving beast
-- [ ] 19- Bat flock
+- [x] 19- Bat flock
 - [ ] 20- Rat swarm
 - [x] 21- Lost traveler
 - [x] 22- Deserter
@@ -24,7 +24,7 @@
 - [x] 24- Dwarven surveyor
 - [ ] 25- Smugglers
 - [ ] 26- Stray creature
-- [ ] 27- Deep horror
+- [x] 27- Deep horror
 - [x] 39- Runaway Cart Trap
 - [x] 40- Unshackled Golem
 - [x] 41- Shard Sentinel
