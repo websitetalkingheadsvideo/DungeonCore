@@ -2,14 +2,15 @@
 name: mesh-check
 description: >-
   Inspect a freshly imported Hi3D / img2model mesh in Blender before any
-  rigging or decimation: shell count, boundary edges, degenerate faces and
-  edges, winding, shading, UVs, material and texture state, shape keys, scale
-  and origin — then run the standard fix pass. Read-only until the user
-  approves the fix. Also covers fitting a donor skeleton to the cleaned mesh
-  and binding it, plus the Blender-over-MCP scripting traps that waste hours.
-  Use for "run the mesh skill", "check the mesh", "check this model", shells,
-  loose parts, non-manifold, new Hi3D import, new denizen/monster/prop
-  arriving in Blender, fitting a borrowed rig, automatic weights.
+  rigging: shell count, boundary edges, degenerate faces and edges, winding,
+  shading, UVs, material and texture state, shape keys, scale and origin —
+  then run the standard fix pass ending in collapse decimate to ~30k tris
+  (hard max under 100k). Read-only until the user approves the fix. Also
+  covers fitting a donor skeleton to the cleaned mesh and binding it, plus
+  the Blender-over-MCP scripting traps that waste hours. Use for "run the
+  mesh skill", "check the mesh", "check this model", shells, loose parts,
+  non-manifold, new Hi3D import, new denizen/monster/prop arriving in
+  Blender, fitting a borrowed rig, automatic weights.
 ---
 
 # Mesh check (Dungeon Core)
@@ -129,18 +130,28 @@ right geometry.
    handful of survivors out of ~168k verts is not worth chasing with a bigger
    threshold; note the count and move on, but do check whether AccuRIG
    complains before deciding it is harmless.
-8. **Decimate only once the tier and poly budget are known.** Budget follows
-   role, not a fixed number. A gallery monster targets ~30k triangles. A
-   Denizen that spawns in groups goes far lower — the bat ships at 9,352, so
-   a group of three costs about what one monster does. Separate wings and
-   props *before* decimating; collapse decimation welds thin membranes
-   together.
+8. **Decimate (last geometry step).** Collapse decimate so triangle count is
+   **under 100 000**, targeting **~30 000**.
 
-   The old figures here (body ~280k, wings ~60k, props ~20k) were the dark
-   fairy elite's targets from the Hi3D decimation era, when the input was
-   2.97 M polys. They are not a budget for a new character.
+   ```python
+   target = 30000
+   # tris = current triangle count from bmesh
+   mod = o.modifiers.new(name='Decimate', type='DECIMATE')
+   mod.decimate_type = 'COLLAPSE'
+   mod.ratio = target / tris
+   mod.use_collapse_triangulate = True
+   bpy.ops.object.modifier_apply(modifier='Decimate')
+   ```
+
+   Hard floor: if still ≥100 k, run a second pass to ~30 k. Separate wings and
+   props *before* decimating — collapse welds thin membranes together.
+
+   Role overrides (only when the user says so): a Denizen that spawns in groups
+   can go lower (bat ships at 9 352). Do not invent a higher budget without
+   asking.
+
 9. Re-run stage 1 and confirm: 1 shell, 0 degenerates, 0 flat faces, texture
-   has a filepath and is no longer packed.
+   has a filepath and is no longer packed, **tris under 100 k (≈30 k target)**.
 
 ### Always leave alone unless asked
 
