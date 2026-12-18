@@ -20,11 +20,12 @@
 - [ ] 20- Rat swarm
 - [x] 21- Lost traveler
 - [x] 22- Deserter
-- [ ] 23- Dwarven prospectors
+- [x] 23- Dwarven prospectors
 - [x] 24- Dwarven surveyor
-- [ ] 25- Smugglers
-- [ ] 26- Stray creature
+- [x] 25- Smugglers (×3) — lookout / hauler / fence; distinct CC variants, not Eva reuse
+- [x] 26- Stray creature
 - [x] 27- Deep horror
+- [x] 28- Yeti — Beast denizen; high strength, low magic resist; Entrance event
 - [x] 39- Runaway Cart Trap
 - [x] 40- Unshackled Golem
 - [x] 41- Shard Sentinel

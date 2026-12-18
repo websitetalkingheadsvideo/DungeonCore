@@ -46,7 +46,7 @@ Seven characters that need a sheet row and nothing else.
 - [ ] **Deserter** — Drifter. Existing invader mesh; `bAbsorbable`
 - [ ] **Dwarven prospectors** — Drifter. `Invaders/Dwarf/Dwarf_Fighter`
 - [ ] **Dwarven surveyor** — Drifter. Same mesh, non-hostile, `bHostileOnSight = false`
-- [ ] **Smugglers** — Drifter. Thief mesh when it lands; invader mesh until then
+- [ ] **Smugglers ×3** — Drifter. Distinct CC variants (lookout / hauler / fence); **not** Eva/thief mesh reuse. UE5 + TempMotion each; gallery like prospectors.
 - [ ] **Stray creature** — Beast. Any family minion mesh; `bAbsorbable`
 - [ ] **Deep horror** — Dweller. Stand in `Mutant_Boss`; revisit only if the silhouette disappoints
 - [ ] Smoke test: a Denizen sheet row with no `ArchetypeId` loads and spawns
