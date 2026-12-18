@@ -15,6 +15,10 @@ description: >-
 `gallery-is-canon.mdc` still applies: until the slot points at it, it is not
 a character. This is the whole slot, not just the actor.
 
+**Character Creator FBX** (dwarfs/denizens from `D:\DungeonCore`): import + idle
+via [cc-ue-character-import](../cc-ue-character-import/SKILL.md) first — do not
+Blender-author or Blender-fix CC animations. This skill is tags / layout / lights.
+
 ## The one that wastes an evening: the two tags
 
 `BP_GalleryPawn` finds candidates with
