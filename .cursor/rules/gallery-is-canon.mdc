@@ -46,7 +46,7 @@ The written roster is **downstream** of the gallery:
 | `L_DenizensGallery` | `Design/Denizens.md` |
 | `L_ItemsGallery` | `Design/Store.md` / `Design/store_items.md` |
 
-**When you repoint a gallery slot, update its row in the same pass.** Design docs need express written permission (`design-docs-write-permission.mdc`), so ask for it in the same message where you report the repoint — never defer it to "later."
+**When you repoint a gallery slot, update its row in the same pass.** Design docs need express written permission (`design-docs.mdc`), so ask for it in the same message where you report the repoint — never defer it to "later."
 
 When a doc row and the gallery disagree, **the gallery is right** and the doc is the thing to fix.
 

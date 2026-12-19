@@ -1,6 +1,6 @@
 ---
-description: /next must leave zero untracked files — delete or track, never skip
-alwaysApply: true
+description: /next must leave zero untracked files — delete or track, never skip. Load on /next only.
+alwaysApply: false
 ---
 
 # `/next` — no untracked leftovers

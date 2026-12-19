@@ -23,7 +23,7 @@ description: Finish the git pipeline — commit if needed, then push.
 2. `git status -sb` (or `git status --short --branch`).
 3. `git --no-pager diff --stat` (optional: last ~40 lines of diff if diagnosing).
 4. **If working tree is dirty** (unstaged and/or untracked and/or staged but uncommitted):
-   - Every untracked path must be **tracked or deleted** before you finish — never left as `??`. See [next-no-untracked.mdc](../rules/next-no-untracked.mdc).
+   - Every untracked path must be **tracked or deleted** before you finish — never left as `??`. **Read and follow** [next-no-untracked.mdc](../rules/next-no-untracked.mdc) (`.cursor/rules/next-no-untracked.mdc`).
    - Default: `git add -A` (do not selectively skip).
    - If something must not enter the repo: **delete it** or add a **`.gitignore`** entry in this same `/next`, then re-stage.
    - `git commit -m "<short message>"` — message should reflect what changed (e.g. `fix: gallery slot tags` or `chore: …`). If many unrelated areas, `chore: workspace sync` is acceptable for this command.

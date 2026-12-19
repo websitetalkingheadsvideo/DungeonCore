@@ -16,11 +16,14 @@ primitives, placeholder cubes, or asking the user for new art.
    **Dungeon Core — suggested picks** table in `library.md`.
 2. **Migrate** — use the `fab-asset-migration` skill (`Get-MigratePackCommand.ps1 -DryRun` first).
    Copy only the SM_/MI_/T_ packages actually used; never whole packs or `.umap` files.
-3. **Wire** — reference via `ConstructorHelpers::FObjectFinder` using `AssignLibraryMesh` /
-   `AssignLibraryMaterial` in `DungeonChunkActor.cpp`. A failed finder logs an `Error`; do not fall
-   back to a primitive silently.
-4. **Verify** — launch, grep `Saved/Logs/DungeonCore.log` for `Failed to find|library (mesh|material) missing`,
-   screenshot, and look at it.
+   Land packs under the Content allowlist (`Environments/`, `Props/`, `Invaders/`, `Monsters/`, `Denizen/`, `Materials/`).
+3. **Wire** — place the migrated asset on the live path: Blueprint, level actor, or Unreal MCP.
+   Store meshes go on `BP_DungeonGrid` (ISM + `TryPlace` / `RotateItemTo`; see `Design/Store.md`).
+   Gallery and map meshes are level-placed. Theme kits stay under `/Game/Environments/` and `/Game/Props/`.
+   Do **not** invent `ConstructorHelpers` finders or call dead `AssignLibraryMesh` / `AssignLibraryMaterial`
+   helpers. If a load fails, log it; do not fall back to a primitive silently.
+4. **Verify** — MCP or PIE screenshot, look at it, then grep `Saved/Logs/DungeonCore.log` for
+   `Failed to find|Failed to load|library (mesh|material) missing`.
 
 ## Rules
 

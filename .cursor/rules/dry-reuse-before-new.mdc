@@ -1,18 +1,27 @@
 ---
-description: Search existing C++/Blueprint functions before adding new ones; prefer extend/reuse; ask before duplicating
-alwaysApply: true
+description: Before adding C++ or Blueprint functions, events, or macros, inventory existing logic and reuse or extend. Skip gallery, texture, mesh, and material turns.
+globs: **/*.h,**/*.hpp,**/*.cpp
+alwaysApply: false
 ---
 
 # Reuse Before New Logic (DRY)
 
 Dungeon Core keeps authoritative logic in C++ and Blueprints. Do not add parallel implementations because a quick search was skipped.
 
+## Scope
+
+Apply this rule when **adding or changing logic**: a C++ method, Blueprint function, Custom Event, or macro.
+
+Do **not** apply it on gallery slot checks, texture / material / mesh / reference-image turns, Content moves, or other asset-only work. Those turns are not adding gameplay logic.
+
+Blueprint edits often have no `.h` / `.cpp` in context. When the turn adds a Blueprint function, event, or macro, **read this rule** even if the globs did not fire.
+
 ## Before any new function, event, or macro
 
 1. **Inventory first** — search and **list in chat** (bulleted) what already exists on the target:
    - **C++ class or Function Library:** `Grep` / read headers and `.cpp` for `UFUNCTION`, `static`, and related helpers in the same module.
    - **Blueprint:** use Unreal MCP (or an approved project workflow) to list function graphs, events, and macros on the target asset **before** proposing a new node.
-2. **Never** add a new function, Custom Event, or macro until that inventory is done and shown (or you explicitly report “no matches” and what you searched).
+2. **Never** add a new function, Custom Event, or macro until that inventory is done and shown (or you explicitly report "no matches" and what you searched).
 
 ## Before writing new logic
 
@@ -27,7 +36,7 @@ Dungeon Core keeps authoritative logic in C++ and Blueprints. Do not add paralle
 - **Modify/extend** the existing function (preferred when behavior is the same family)?
 - Create a **new** function anyway (only if they choose this after seeing the list)?
 
-Do not silently add a “NewFunction_2” or a second C++ wrapper that mirrors an existing one.
+Do not silently add a "NewFunction_2" or a second C++ wrapper that mirrors an existing one.
 
 ## Overlap with existing systems
 

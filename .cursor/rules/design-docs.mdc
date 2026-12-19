@@ -1,5 +1,5 @@
 ---
-description: Design/ holds the authoritative art, UX, and tone direction for Dungeon Core
+description: Design/ holds the authoritative art, UX, and tone direction for Dungeon Core; Design/ is read-only unless the user gives written permission
 alwaysApply: true
 ---
 
@@ -10,29 +10,92 @@ player-visible work (UI, menus, environment, creatures, traps, VFX, fonts, audio
 
 | Topic | Doc |
 | --- | --- |
-| Art pillar ("Crystalline Ley-Line Arcana"), floor/wall/door tiles, ley-line grid states, trap concepts, defender constructs | `Design/General.md` |
-| Biome × resident creature matrix (Gothic/Undead, Goblin Tunnels/Orcs, Fungal Warren/Spiders, Sunken Ruins/Evil Fairies), core loop (dig → breach → defend) | `Design/Creatures and style.md` |
+| Art pillar ("Crystalline Ley-Line Arcana"), grid scale (1 block = 300 UU), floor/wall/door tiles, ley-line zone states, trap concepts, defender constructs | `Design/General.md` |
+| Biome × creature family independence, per-biome lighting and layout, core loop (dig → breach → defend) | `Design/Creatures and style.md` |
+| Four biome kits (Gothic, Goblin Tunnels, Fungal Warren, Sunken Ruins): meshes, materials, lights, `/Game/` paths | `Design/Theme.md` |
 | Title menu: idle geode core, per-option hover FX, click transitions | `Design/Start Screen.md` |
-| Fonts: titles (Friz Quadrata / Cinzel / Percolator), telemetry (Orbitron / Rajdhani / Exo 2), body (Goudy Old Style / Palatino) | `Design/fonts.md` |
+| New Game card (`WBP_NewGame`): theme, family, Randomness, Map Size, Difficulty; Start Game chain | `Design/New Game.md` |
+| Fonts: titles (Friz Quadrata / Cinzel / Percolator), telemetry (Orbitron / Rajdhani / Exo 2), body (Goudy Old Style / Palatino); 16:9 layout | `Design/fonts.md` |
 | LitRPG genre conventions and game-design takeaways (essence loop, reputation, companion, core stakes) | `Design/Overall.md` |
-| Per-faction creature asset picks (base / medium / boss) and intruder heroes | `Design/Monsters.md` |
-| Invader party AI, trap literacy tags, character-sheet fields for raids | `Design/Invaders.md` |
+| Defender roster by family: Worker / Minion / Elite / Boss / Hero, `/Game/Monsters/` paths, Hero spawn chance | `Design/Monsters.md` |
+| Invader party AI, trap literacy tags, character-sheet fields for raids, `/Game/Invaders/` roster | `Design/Invaders.md` |
+| Denizens: third `EntityKind`, roles, absorb / tame / trade, `L_DenizensGallery` | `Design/Denizens.md` |
+| Store HUD, buy/place/edit, `BP_DungeonGrid` wiring, fifteen-row build | `Design/Store.md` |
+| Store item catalog (behavior, icons, done/shipped, planned rows) | `Design/store_items.md` |
+| Mountain bounds, Map Size, generation, fog, locations, entrances / breaches | `Design/Map.md` |
+| Location catalog stamped at Start Game | `Design/Map/locations.md` |
+| Timed boons/banes; Randomness as the one chaos knob | `Design/Random Events.md` |
+| Location events, event checklist, asset needs, location asset candidates | `Design/Random Events/` |
+| Combat vitals, ratings, invader archetype kits, compact abilities | `Design/Character-Sheets.md` |
+| Paragon wiki lookup, owned catalog vs in-project, Hero / invader Paragon maps | `Design/Invaders-Paragons.md` |
+| Defender perception (Wisdom) and tactics (Intelligence), routing | `Design/Defender-AI.md` |
+| Difficulty vs Randomness split, raid budget, Paragon ratio | `Design/Difficulty.md` |
+| Core level 1–10, XP curve, mana per round, strata milestones | `Design/Dungeon Core Levels.md` |
+| Will O'Wisp: mentor companion, voice, guidance color | `Design/Will.md` |
+| Tutorial / Awakening: real actions, violet guidance, skip rules | `Design/Tutorial.md` |
+| Repo + Unreal project layout | `Design/folder_structure.md` |
+| Parked ideas, not current scope | `Design/Future.md` |
+| Opening trailer concept (separate from gameplay) | `Design/Trailer.md` |
 
 ## Pillars to hold in mind
 
-- Clean, not grimy: polished obsidian/amethyst floors, dark basalt walls pocketed with glowing quartz,
-  sapphire, emerald geodes. No mud-and-torches dungeon dressing.
-- Grid is visible through hair-thin fractures that pulse when a room is powered; zone state = line
-  state (powered: bright/clean, dormant: dark/cracked, attacked: white-hot arcing).
-- Breaching a biome swaps tile style in place; the core room always stays the clean obsidian style.
-- Target layout is a 21:9 monitor; telemetry text prioritizes legibility over styling.
+- Clean, not grimy: readable grid, hair-thin fractures that pulse when a room is powered. Biome
+  dressing comes from the selected theme kit (`Design/Theme.md`), not mud-and-torches default.
+- Zone state = line state (powered: bright/clean, dormant: dark/cracked, attacked: white-hot arcing).
+- Breaching a biome swaps tile style in place. The core chamber wears the theme chosen on New Game;
+  it has no fixed obsidian skin (`Design/General.md`, `Design/Theme.md`).
+- Target layout is 16:9 (`Design/fonts.md`); telemetry text prioritizes legibility over styling.
+- Core crystal body stays polished white; `CoreColor` tints glow and the core light only.
 
 ## Rules
 
-- **`Design/Monsters.md`:** tier grid per family (Worker / Minion / Elite / Boss / **Hero**) — see `monsters-tier-grid.mdc`; alternates go in the note cells.
 - Implement what the doc says; if a doc is silent on the point you need, say so and state the assumption
   you are making rather than inventing direction silently.
-- **Do not edit `Design/*.md`** unless the user gives **express written permission** in chat — see
-  [design-docs-write-permission.mdc](e:\Dungeon Core\.cursor\rules\design-docs-write-permission.mdc). Propose doc changes in chat; wait for approval.
 - Translate described moods into `search_library.py` queries per `asset-library-first.mdc`
   (e.g. "basalt + geode" → `Crystal_Cave`, `Lost_Cave`; "ruined cathedral pillars" → `Gothic_Cathedral_5.4`).
+
+## Design/ is read-only
+
+**Hard rule:** Do **not** create, edit, rename, or delete any file under `Design/` (including `Design/*.md`)
+unless the user **explicitly gives written permission in that chat** (e.g. "update Store.md",
+"append this to the design doc", "you may edit Design docs for this task").
+
+- **Read** `Design/*.md` for direction before player-visible work.
+- If a conversation implies a design change, **propose the exact text** in chat and **wait for permission**
+  — do not apply it to disk.
+- If you believe a design doc is wrong or outdated, **say so in chat** with the path and quote;
+  do not "fix" the doc silently.
+- Before any permitted edit, **tell the user in the same message** which file(s) you will change and why,
+  then edit only what they allowed.
+
+This write-lock does **not** cover:
+
+- `tmp/` plans, manifests, or implementation notes (unless the user forbids those separately).
+- Code, blueprints, and content assets — governed by other rules.
+
+This rule overrides any older instruction to "append design decisions" to `Design/*.md` without permission.
+
+## Monsters.md tier grid
+
+In the **`## In UE`** table, each dungeon family has **five columns**, in order:
+**Worker → Minion → Elite → Boss → Hero**.
+
+- **Worker / Minion / Elite / Boss** — normal tier grid for spawns and chamber design.
+- **Hero** — one optional **special** per family (name + asset); not a normal tier roll.
+  Spawn rules: `Design/Monsters.md` (Hero tier section).
+- **Asset / note cells may list anything:** multiple Fab candidates, Hi3D + Fab options, backup bosses,
+  rejected picks, UE paths, pipeline detail — unrestricted.
+- **Intruders** stay in their own section; not part of the family tier grid.
+
+### Table style
+
+- **`## In UE`** — full grid (6 families × 5 columns); `/Game/Monsters/` paths only; `—` = missing import.
+- **`## Not in UE yet`** — pending Fab / Hi3D / CC picks **only for tiers not in the first table**
+  (and alternates). Do **not** duplicate rows that are already in UE.
+- Normal column widths; pipeline detail under **Art direction**.
+
+### Do not (when a Monsters.md edit is permitted)
+
+- Bloat rows with full CC/AccuRIG prose duplicated per creature unless the user asks.
+- Overwrite the file from git without merging local edits.
+- Overwrite reference image paths; version per `reference-images-versioning.mdc`.

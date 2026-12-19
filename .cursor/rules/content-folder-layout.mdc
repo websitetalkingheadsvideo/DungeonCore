@@ -5,17 +5,19 @@ alwaysApply: true
 
 # Content folder layout
 
-Only these **top-level** folders may exist under `DungeonCore/Content/` (Unreal `/Game/`):
+The Content root stays **minimal**. Only these **top-level** folders may exist under `DungeonCore/Content/` (Unreal `/Game/`):
 
 | Folder | Put here |
 | --- | --- |
 | `Animation` | Shared / retargeted anims not owned by a character folder |
-| `CharacterCreator` | CC import staging / pipeline |
+| `CharacterCreator` | CC import staging / pipeline, including `CC_Rigs` and `CC_Shaders` |
 | `Data` | Data assets, tables, configs used by the game |
+| `Denizen` | Dungeon denizens (`/Game/Denizen/<Name>/`; clips in `Motion/`) |
 | `Environments` | Environment packs, tiles, biomes (migrate Fab env here) |
 | `Fab` | Temporary Fab drop / staging — move out into the right bucket ASAP |
 | `Invaders` | Surface adventurers / raid meshes (Eva, Knight2, Firefly party, Paragon under Invaders, …) |
 | `Maps` | Levels / umaps |
+| `Materials` | Project materials. Megascans / Quixel presets (`MSPresets`) and editor-generated mats (`Generated_Materials`) live **inside** this folder, not at Content root |
 | `Monsters` | Dungeon defender families |
 | `Props` | Reusable props, weapons, dressing |
 | `Python` | Editor / project Python |
@@ -25,12 +27,16 @@ Only these **top-level** folders may exist under `DungeonCore/Content/` (Unreal 
 
 ## Hard rules
 
-- **No loose pack roots** at `Content/` (e.g. do not leave `Content/Eva`, `Content/Knight2`, or a Fab pack name as a sibling of `Invaders`). Move under the matching bucket (`Invaders/`, `Monsters/`, `Environments/`, `Props/`).
-- **Do not invent** new top-level folders (`Characters/`, `Characters2/`, `Marketplace/`, pack seller names, etc.) without explicit user approval.
-- `Collections`, `Developers`, and `Engine` in the Content Browser are **UE chrome**, not project Content folders — ignore them for this allowlist.
-- When migrating Fab / library packs, prefer `Environments/<PackName>` or `Props/` per [asset-library-first.mdc](asset-library-first.mdc); character packs go under `Invaders/` or `Monsters/` by role.
+- **No loose pack roots** at `Content/` (e.g. do not leave `Content/Eva`, `Content/Knight2`, `Content/Scene_OldMine`, `Content/Medieval_Assassin_Girl`, or a Fab pack name as a sibling of `Invaders`). Move under the matching bucket (`Invaders/`, `Monsters/`, `Denizen/`, `Environments/`, `Props/`).
+- **Do not invent** new top-level folders (`Characters/`, `Characters2/`, `Marketplace/`, `CC_Rigs/`, `Generated_Materials/`, `MSPresets/`, pack seller names, etc.) without explicit user approval.
+- `CC_Rigs` belongs under `CharacterCreator/`, not at Content root.
+- `Generated_Materials` and `MSPresets` belong under `Materials/`, not at Content root.
+- `Collections`, `Developers`, `Engine`, `__ExternalActors__`, and `__ExternalObjects__` in the Content Browser are **UE chrome**, not project Content folders — ignore them for this allowlist.
+- No loose files at Content root (FBX, PNG, etc.). Import into the matching bucket.
+- When migrating Fab / library packs, prefer `Environments/<PackName>` or `Props/` per [asset-library-first.mdc](asset-library-first.mdc); character packs go under `Invaders/`, `Monsters/`, or `Denizen/` by role.
 
 ## Agent behavior
 
-- If a new asset lands at Content root, **move or tell the user to move** it into the correct top-level folder before wiring `MeshRef` / docs.
-- Document `/Game/` paths using the final folder (e.g. `/Game/Invaders/Eva/...`), not a temporary root path.
+- If a new asset lands at Content root, **move or tell the user to move** it into the correct folder before wiring `MeshRef` / docs.
+- If a disallowed top-level folder already exists (`CC_Rigs`, `Generated_Materials`, `MSPresets`, leftover pack roots), flag it and do not add more assets there.
+- Document `/Game/` paths using the final folder (e.g. `/Game/Invaders/Eva/...`, `/Game/Denizen/Deserter/...`, `/Game/Materials/...`), not a temporary root path.
