@@ -67,3 +67,4 @@
 ## Review
 
 - [ ] L_ItemsGallery — UE review map for the items above (user in progress)
+- [ ] Golumn / Gollum material — body + loincloth still look wrong in Blender/UE; revisit later
