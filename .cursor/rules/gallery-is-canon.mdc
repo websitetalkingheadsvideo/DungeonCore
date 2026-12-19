@@ -1,113 +1,68 @@
 ---
-description: The monster gallery defines the roster — an asset not in L_MonsterTierGallery is not a character
+description: All four dev galleries are canon for their own roster — an asset not placed on the matching gallery is not a character or store item
 alwaysApply: true
 ---
 
-# The gallery is the roster
+# The galleries are the roster
 
-`/Game/Maps/Dev/L_MonsterTierGallery` is canon. **The character placed in a
-gallery slot IS that character.**
+Every dev gallery under `/Game/Maps/Dev/` is canon for **its own** lineup.
+**The asset placed in a gallery slot IS that character or item.**
+
+| Map | Canon for |
+| --- | --- |
+| `L_MonsterTierGallery` | Dungeon families, Worker → Hero |
+| `L_InvaderGallery` | Invader lineup |
+| `L_DenizensGallery` | Denizen lineup |
+| `L_ItemsGallery` | Store / dungeon items |
+
+Absence from a **different** gallery does not make an asset junk. A denizen belongs on `L_DenizensGallery`, an invader on `L_InvaderGallery`, a store item on `L_ItemsGallery`. Judge each asset against the gallery that owns its category.
 
 ## Rule
 
-- An asset **not placed in the gallery is not a character.** It is leftover
-  import junk, whatever it is named and however finished it looks.
-- **Never fix, texture, re-material, retarget or otherwise maintain a
-  non-gallery mesh.** Work on it is wasted by definition.
+- An asset **not placed on its matching gallery** is leftover import junk, whatever it is named and however finished it looks.
+- **Never fix, texture, re-material, retarget or otherwise maintain a non-gallery mesh.** Work on it is wasted by definition.
 - Non-gallery meshes are **deletion candidates**, not assets to improve.
-- Before any work on a character, **confirm which mesh the gallery slot
-  actually points at.** Two assets with near-identical names and near-identical
-  looks is the normal case in this project, not the exception.
+- Before any work on a character or item, **confirm which mesh the matching gallery slot actually points at.** Two assets with near-identical names and near-identical looks is the normal case in this project, not the exception.
 
 ## How to check
 
-The slot's mesh is the `SkeletalMeshAsset` on the `SkeletalMeshActor` labelled
-`<Family>_<Tier>` in `L_MonsterTierGallery`. The confirmed-in-use list lives in
-`pipeline/unused-asset-audit.md`. When two candidates look alike, render a
-thumbnail of each (`EditorAppToolset.CaptureAssetImage`) and compare against the
-gallery before touching anything.
+Re-read the matching gallery live. The slot's mesh is the mesh on the placed exhibit actor. When two candidates look alike, render a thumbnail of each (`EditorAppToolset.CaptureAssetImage`) and compare against that gallery before touching anything.
 
 ## Before deleting
 
-- **A junk mesh can own a skeleton real characters run on.** Verified 14 Dec
-  2026: `Fungal_Minion` and `Fungal_Worker_v2` — both gallery characters — run
-  on `SK_FungiInfestedKnight_Skeleton`, owned by a non-character. The mesh may
-  go; the skeleton must stay until those two are re-imported onto their own.
-- **The gallery is not the only referencer.** `L_NewGame`, `L_Store`, `Test`,
-  the Invaders and the store-item Blueprints also hold references and have never
-  been audited. Confirm before deleting, or a Blueprint goes null and it only
-  surfaces at runtime.
-- **Re-read the gallery live first.** A candidate list goes stale the moment a
-  slot is repointed. On 14 Dec 2026 `pipeline/unused-asset-audit.md` still had
-  `SK_FleshMutantMonster` under "nothing placed" — it is the Mutants Elite.
+- **A junk mesh can own a skeleton real characters run on.** Verified 14 Dec 2026: `Fungal_Minion` and `Fungal_Worker_v2` — both monster-gallery characters — run on `SK_FungiInfestedKnight_Skeleton`, owned by a non-character. The mesh may go; the skeleton must stay until those two are re-imported onto their own.
+- **A gallery is not the only referencer.** `L_NewGame`, `L_Store`, `Test`, Invader Blueprints and store-item Blueprints also hold references. Confirm before deleting, or a Blueprint goes null and it only surfaces at runtime.
+- **Re-read the matching gallery live first.** A candidate list goes stale the moment a slot is repointed.
 - Delete **in the editor**, never by removing `.uasset` files from disk.
 
 ## Repointing a slot isn't done until the doc matches
 
-`Design/Monsters.md` (`## In UE`) is the written roster, and it is **downstream**
-of the gallery. Repointing a slot and leaving that table alone produces exactly
-what this rule exists to prevent: a doc that names a non-character.
+The written roster is **downstream** of the gallery:
 
-**When you repoint a gallery slot, update its row in the same pass.** Design docs
-need express written permission (`design-docs-write-permission.mdc`), so ask for
-it in the same message where you report the repoint — never defer it to "later."
+| Gallery | Doc |
+| --- | --- |
+| `L_MonsterTierGallery` | `Design/Monsters.md` (`## In UE`) |
+| `L_InvaderGallery` | `Design/Invaders.md` |
+| `L_DenizensGallery` | `Design/Denizens.md` |
+| `L_ItemsGallery` | `Design/Store.md` / `Design/store_items.md` |
 
-When a doc row and the gallery disagree, **the gallery is right** and the doc is
-the thing to fix.
+**When you repoint a gallery slot, update its row in the same pass.** Design docs need express written permission (`design-docs-write-permission.mdc`), so ask for it in the same message where you report the repoint — never defer it to "later."
 
-Measured 14 Dec 2026: **12 of the 30 cells** in that table were stale, across
-five families. Not twelve mistakes — three batches of finished work (the pickaxe
-rebuilds, the Undead re-imports, the fairy `_v1` → folder assets) where the
-gallery was updated and the doc was not. One of those stale rows cost a morning
-of material work on the wrong knight.
+When a doc row and the gallery disagree, **the gallery is right** and the doc is the thing to fix.
 
 ## Check a character's textures came from its own export
 
-Added 14 Dec 2026, after the Fungal Boss was found wearing another asset's maps.
+Before touching a character's look, check provenance:
 
-`SK_FungalMyconidGolem` is a Character Creator export
-(`D:/DungeonCore/Fungal_Myconid_Golem_v2.Fbx`), but its material was pointed at
-`Zyklus9_Zeile6_*` — textures belonging to the Tripo-converted "Fungal Gollem",
-an entirely different mesh. Different mesh, different unwrap, so the texture
-could never follow the UVs. It read as muddy blotches and survived weeks of
-review because both assets are fungal and the colours looked plausible.
-
-**Before touching a character's look, check provenance — it costs two calls:**
-
-1. `AssetTools.get_asset_tags` on the mesh → `AssetImportData.RelativeFilename`
-   gives the source FBX.
+1. `AssetTools.get_asset_tags` on the mesh → `AssetImportData.RelativeFilename` gives the source FBX.
 2. Read the material's `Base Color Map`.
-3. If the texture's name or folder belongs to a different asset, stop. The
-   material is wrong, and no amount of normal or roughness work will fix it.
+3. If the texture's name or folder belongs to a different asset, stop. The material is wrong, and no amount of normal or roughness work will fix it.
 
 Two cheap tells:
 
-- The texture sits at a **family root** instead of under the character's own
-  folder — `/Game/Monsters/Fungal/Zyklus9_Zeile6_basecolor`. Listing each family
-  folder non-recursively for Texture2D surfaces these immediately.
-- The material instance lives in **another character's folder** — the trap that
-  blocked `SK_FungiInfestedKnight` the same morning.
-
-### Sweep result, 14 Dec 2026
-
-All 25 non-Paragon gallery characters checked. The golem was the only true
-mismatch. Two things left to look at, neither urgent:
-
-- `dark_fairy_boss_v12` wears `EvilFairies/Materials/dark_fairy_boss_v1/pbr_material_Inst`
-  — a material instance from a folder named for a different mesh version. Could
-  be a legacy folder name or a genuinely shared instance; `get_asset_tags` would
-  not resolve `dark_fairy_boss_v1`, so it was not confirmed.
-- `elite_orc` keeps its material and textures loose at the **Orcs family root**
-  under the generic name `pbr_material`. Not wrong, but generic names at a family
-  root are exactly how the Fungal root ended up holding foreign maps.
+- The texture sits at a **family root** instead of under the character's own folder.
+- The material instance lives in **another character's folder**.
 
 ## Worked example — 14 Dec 2026
 
-The Fungal Elite is `Fungal_Knight_v2/fungal_Knight_v3`. A morning went into
-splitting material instances, importing a base colour and wiring a normal onto
-`SK_FungiInfestedKnight` — a near-identical knight that is not in the gallery,
-and therefore not a character. All of it was wasted.
-
-`pipeline/unused-asset-audit.md` already recorded that it was not in the
-gallery. That line was read as "good, not touching a gallery asset" instead of
-"this is not a character." Read it the second way.
+The Fungal Elite is `Fungal_Knight_v2/fungal_Knight_v3` on `L_MonsterTierGallery`. A morning went into `SK_FungiInfestedKnight` — a near-identical knight that is not on that gallery, and therefore not that character. All of it was wasted. "Not on this gallery" means "not this gallery's character," not "skip it because it looks close."

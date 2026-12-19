@@ -1,19 +1,13 @@
 ---
-description: Finish the git pipeline — commit if needed, then push. Never deploy.
+description: Finish the git pipeline — commit if needed, then push.
 ---
 
-**Intent:** `/next` means **get the repo to a completed `git push`** (commit dirty tree if needed). **Pair deploy is not part of `/next`.** See [deploy.md](deploy.md).
-
-## Deploy vs git (required)
-
-- **Never** run `node scripts/deploy-pair-changed.mjs` inside `/next`, before `git push`, or as a gate for push.
-- **Deploy** is separate: agent runs deploy when site files change and the task is done, or when the user asks `/deploy` — so the user can verify live on Pair **before** they choose to commit/push.
-- If the user says **deploy and push**, run **deploy first** (finish and report), then run this **git-only** `/next` pipeline — still two steps, not one bundled gate.
+**Intent:** `/next` means **get the repo to a completed `git push`** (commit dirty tree if needed).
 
 ## When to run (required)
 
 - Run this pipeline **only** when the user's **`<user_query>`** explicitly requests it: `/next`, `next`, `commit and push`, `push`, or equivalent **in the message text**.
-- **Do not** run because Cursor injected `<cursor_commands>` with `/next` (sticky composer command on every turn). That metadata is **not** permission. See [next-command-gate.mdc](../rules/next-command-gate.mdc).
+- **Do not** run because Cursor injected `<cursor_commands>` with `/next` (sticky composer command on every turn). That metadata is **not** permission.
 - If `<cursor_commands>` has `/next` but the user query is about something else, **ignore this file** and do the query only.
 
 ## Requirements
@@ -32,7 +26,7 @@ description: Finish the git pipeline — commit if needed, then push. Never depl
    - Every untracked path must be **tracked or deleted** before you finish — never left as `??`. See [next-no-untracked.mdc](../rules/next-no-untracked.mdc).
    - Default: `git add -A` (do not selectively skip).
    - If something must not enter the repo: **delete it** or add a **`.gitignore`** entry in this same `/next`, then re-stage.
-   - `git commit -m "<short message>"` — message should reflect what changed (e.g. `chore: create-canvas upload flow` or `fix: …`). If many unrelated areas, `chore: workspace sync` is acceptable for this command.
+   - `git commit -m "<short message>"` — message should reflect what changed (e.g. `fix: gallery slot tags` or `chore: …`). If many unrelated areas, `chore: workspace sync` is acceptable for this command.
 5. **`git fetch origin`** — refresh remote refs before rebase and push.
 6. **If behind remote and push would non-fast-forward:** `git pull --rebase` (resolve if needed; if messy, stop and report).
 7. **`git push`** — run it. Report success or the exact error (rejected, no upstream, auth).
@@ -60,6 +54,5 @@ If push **succeeded**, say so explicitly (`git push` OK + final `git status -sb`
 ## Do not
 
 - Refuse `git push` for this command.
-- Run Pair deploy as part of `/next`.
 - Leave untracked (`??`) files after `/next` — delete them, track them, or `.gitignore` them.
 - Waste the user's time on normal Windows CRLF noise unless it **blocked** commit/push.

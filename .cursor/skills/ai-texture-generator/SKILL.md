@@ -147,7 +147,7 @@ Report honestly: **seamless**, **minor seam (fixable by clone/offset repair)**, 
 
 ## Step 5 — Present for approval
 
-In chat, per [markdown-local-links.mdc](../../rules/markdown-local-links.mdc) and [deliverable-links.mdc](../../rules/deliverable-links.mdc):
+In chat, per [markdown-local-links.mdc](../../rules/markdown-local-links.mdc):
 
 - [texture draft](<imports/textures/T_Name_D-v1.png>) — `imports/textures/T_Name_D-v1.png`
 - Tile-check verdict, one line

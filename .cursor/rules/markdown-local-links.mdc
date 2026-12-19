@@ -1,5 +1,5 @@
 ---
-description: In-repo file links in Agent chat must be repo-root-relative markdown + backtick path; no drive letters, UNC, or file:// hacks.
+description: In-repo file links in Agent chat must be repo-root-relative markdown + backtick path; created files the user should open get that pair near the top.
 alwaysApply: true
 ---
 
@@ -11,7 +11,7 @@ Cursor resolves file links from the **open workspace / repository root**, not fr
 
 1. **Markdown link** — repo-root-relative, **no leading slash**:
    - `[Store brief](Design/Store.md)`
-   - `[Rule](.cursor/rules/deliverable-links.mdc)`
+   - `[Rule](.cursor/rules/markdown-local-links.mdc)`
    - Paths with spaces: `[spore icon](<Design/Reference Images/icons/spore_generator.png>)` (angle brackets around target)
 
 2. **Same path in backticks** (Agent chat often hides link targets on hover):
@@ -20,11 +20,22 @@ Cursor resolves file links from the **open workspace / repository root**, not fr
 
 **Both are mandatory.** Link-only or backtick-only is insufficient.
 
-## When you create or reference a deliverable
+## New files the user should open, review, or run
+
+When you **create or save a new file** (or a **new versioned filename**) that the user should open, review, or run, put the **link + backtick path** near the top of the same response (first paragraph or a **Files** line).
+
+- **Label:** filename or a few words (e.g. `spore_generator-v1.png`, `wire-store-icons.py`).
+- **Multiple deliverables:** each file gets its own pair.
+- **Applies to:** reference images, plans under `tmp/`, scripts, exports, manifests, new `.mdc` rules, canvas artifacts saved to disk.
+- **Skip** files the user did not ask you to produce and you only touched in passing, and code cited **only** inside `` ```startLine:endLine:path `` `` blocks.
+
+**Files:** [spore_generator.png](<Design/Reference Images/icons/spore_generator.png>) — `Design/Reference Images/icons/spore_generator.png` · [icons-checkerboard-to-png.py](tmp/icons-checkerboard-to-png.py) — `tmp/icons-checkerboard-to-png.py`
+
+## When you create or reference a file
 
 - Verify the file exists before linking.
-- Prefer **zero spaces** in path segments for **new** files opened from chat (`tmp/spore_generator-v1.png` not only under `Reference Images/` if chat breaks on spaces).
-- If a spaced path won't open, put the artifact at a no-space path and link that — do not punt to the user. See [deliverable-links.mdc](.cursor/rules/deliverable-links.mdc).
+- Prefer **zero spaces** in path segments for **new** files opened from chat (`tmp/spore_generator-v1.png`).
+- If a spaced path won't open, put the artifact at a no-space path and link that.
 
 ## Forbidden
 
@@ -35,7 +46,7 @@ Cursor resolves file links from the **open workspace / repository root**, not fr
 - "Paste into Quick Open / Ctrl+P", "if the link fails copy the path", fenced path as the only deliverable
 - Marking work done with only a backtick path and no clickable markdown link
 
-## Examples (Dungeon Core)
+## Examples
 
 ✅ [spore icon](<Design/Reference Images/icons/spore_generator.png>) — `Design/Reference Images/icons/spore_generator.png`
 
@@ -61,9 +72,5 @@ Use Cursor's citation form for existing code: fenced block with `startLine:endLi
 ## Before you finish a response that adds links
 
 1. Repo-root-relative targets; prefer zero-space paths for new chat deliverables.
-2. Every file: **markdown link + backtick path** (see Required format).
+2. Every file: **markdown link + backtick path**.
 3. Do not replace existing working links without user request.
-
-## Cross-rule
-
-[deliverable-links.mdc](.cursor/rules/deliverable-links.mdc) — still link every created file the user should open; use **this** link shape, not workspace-absolute paths.

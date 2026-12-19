@@ -67,7 +67,7 @@ Run the whole sweep before touching one asset. Output is a report; the user pick
    - the `.fbm` beside the FBX — **two files in it means the CC export dropped the rest**, which is the usual cause; see §3 of `pipeline/character-import-recipe.md`
    - `imports/textures/` for anything already generated
    - a library pack that fits, via [asset-library-lookup](../asset-library-lookup/SKILL.md)
-6. **Classify and report.** Write `tmp/texture-audit-YYYY-MM-DD.md` and give a link plus backtick path per [deliverable-links.mdc](../../rules/deliverable-links.mdc).
+6. **Classify and report.** Write `tmp/texture-audit-YYYY-MM-DD.md` and give a link plus backtick path per [markdown-local-links.mdc](../../rules/markdown-local-links.mdc).
 
 | Class | Meaning | Next step |
 | --- | --- | --- |
