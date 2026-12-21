@@ -1,6 +1,6 @@
 # Dungeon Core — Developer Console Plan
 
-Plan written 2026-12-21. Covers an in-game console and the first ten commands.
+Plan written 2026-12-21. Covers an in-game console and the first eleven commands.
 Revised the same day after auditing which systems are actually live — see §2.
 
 ---
@@ -145,7 +145,7 @@ you flip one define rather than rewriting. Anything that changes gameplay gets
 
 ---
 
-## 4. The ten commands
+## 4. The eleven commands
 
 Every one of these calls something that exists today.
 
@@ -161,6 +161,36 @@ Every one of these calls something that exists today.
 | 8 | `dc.save <slot>` / `dc.load <slot>` | `SaveToSlot`, `LoadFromSlot`, `ApplySnapshot`, `RestoreMonsters` | Save and restore a dungeon state by slot. Promoted from "already covered by F5/F9" once the audit showed that controller is not in use. Named slots beat one quicksave for keeping a known-good layout to return to. |
 | 9 | `dc.timescale <mult>` | engine | World time dilation. Engine-level, so it works regardless of which track owns what; `0` is a hard pause for inspecting a frame. |
 | 10 | `dc.debug.grid [0\|1]` | `Cells`, `CoreCell`, `BreachCells`, `BfsVisit` | Overlay of cell state, the core cell, breach cells and the last BFS path. Everything above changes state you then have to verify, and the BFS result is invisible today — `FindSpawnCell` picking a cell you did not expect is exactly the bug this surfaces. |
+| 11 | `dc.fog.clear` (alias `fog_clear`) | `Revealed`, `UpdateFogMask` | Reveal the whole level so everything is visible. Counterpart `dc.fog.reset` re-hides it. |
+
+### Note on #11 — reveal the state, not just the material
+
+The fog is a render-target mask: a flat `Revealed` bool array indexed
+`y * GridSize + x`, painted into `FogRT` by `UpdateFogMask`, and sampled by
+`FogMID` through its `FogMask` texture parameter on the `Fog` component
+(`M_DungeonFog`). `RevealAround` / `RevealRadius` are what move it during play.
+
+There are two ways to clear it, and only one is right for a console command:
+
+- **Material swap** — point `FogMID`'s `FogMask` at a white texture, which is
+  what `tmp/cellsize_fog_white.py` does. The screen clears instantly, but
+  `Revealed` stays false, so the next `UpdateFogMask` repaints the fog and
+  anything keyed off `Revealed` (map table reveal, UI, any future AI vision)
+  still believes those cells are hidden. A console command that lies about
+  state is worse than no command.
+- **State first** — set every `Revealed` entry true, then call
+  `UpdateFogMask` to repaint. Fog clears, stays cleared, and the rest of the
+  game agrees with the screen. **Build this one.**
+
+`dc.fog.reset` cannot be a true undo, because clearing overwrites what was
+revealed. It re-hides everything and then calls
+`RevealAround(CoreCell, RevealRadius)` to restore the opening state — close
+enough for testing, and worth saying so in its help text rather than implying
+it restores the previous run.
+
+On the name: registering it as `dc.fog.clear` keeps it in the autocomplete
+group with the rest, and the Console Manager will happily register
+`fog_clear` as a second name on the same handler, so both work.
 
 **Deferred until the systems exist** — written down so they are not rediscovered
 later: `dc.wave.next`, `dc.wave.set`, `dc.core.health`, `dc.core.god`, and
@@ -199,7 +229,7 @@ of the C++ → interface → Blueprint bridge before anything depends on it.
 
 Check the `DungeonSaveSubsystem` reference flagged in §2 before wiring #8.
 
-### Phase 3 — the world commands (3, 4, 5, 6, 10)
+### Phase 3 — the world commands (3, 4, 5, 6, 10, 11)
 These take cell coordinates. Write one shared
 `ParseCell(args, index, outX, outY)` helper that defaults to the cell under the
 cursor via `CellAtScreen` when coordinates are omitted — typing coordinates is
