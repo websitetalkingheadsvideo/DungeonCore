@@ -1,0 +1,27 @@
+# Line endings: normalize text to LF in the repo, check out native on each machine.
+# Without this, a clone on Linux/Mac reports every CRLF file as modified.
+* text=auto
+
+# Unreal binary assets
+*.uasset binary
+*.umap binary
+
+# 3D and media
+*.fbx   binary
+*.glb   binary
+*.gltf  binary
+*.blend binary
+*.psd   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.tga   binary
+*.exr   binary
+*.wav   binary
+*.mp3   binary
+*.mp4   binary
+
+# Scripts that need a specific ending regardless of platform
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh  text eol=lf
