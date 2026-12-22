@@ -21,7 +21,8 @@ Packaged/
 *.cache
 *.db
 *.uatbuildrecord
-DungeonCore/
+DungeonCore/Content
+DungeonCore/Plugins
 __pycache__/
 .env
 

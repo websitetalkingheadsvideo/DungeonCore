@@ -51,18 +51,33 @@ Epic's input box goes away.
 Read out of the `.uasset` and `.umap` files, not assumed. This rewrote half the
 command list, so it goes before the architecture.
 
-**No Blueprint in this project references the C++ module. At all.** Searched
-`BP_DungeonGrid`, `BP_DungeonCore`, `BP_DungeonRoamer`, `BP_NewGameMode`,
-`WBP_DungeonHUD` and `WBP_NewGame` for every public C++ class and function
-name — zero hits. Their parent classes are stock `Engine.Actor`,
-`Engine.GameModeBase` and `UMG.UserWidget`, not `ADungeonPlayerController`,
-`UDungeonHudWidget` or `UDungeonRunSetupWidget`. `L_NewGame` sets
-`BP_NewGameMode`, overriding the `DungeonGameMode` in `DefaultEngine.ini`.
+**There are two Source trees, and only one is compiled.** The uproject is
+`DungeonCore/DungeonCore.uproject`, so UBT builds **`DungeonCore/Source/DungeonCore/`**
+and nothing else — confirmed by `tmp/build-dungeoncore.bat`. The root
+`E:\Dungeon Core\Source\` (53 files) is outside the project and is **never
+compiled**. An earlier revision of this plan was written against that stale
+tree; treat any claim about "the C++ track" from before 2026-12-21 as suspect.
 
-So the whole C++ track — `UDungeonSimSubsystem`, `UDungeonGridState`,
-`ADungeonPlayerController`, `ADungeonChunkActor`, `UDungeonContentSubsystem`,
-the widget classes — is unreferenced by the running game. **Mana living in
-Blueprint is not a one-off; it is the pattern.**
+**Stale tree — not built, not referenced:** `UDungeonSimSubsystem`,
+`UDungeonGridState`, `ADungeonPlayerController`, `ADungeonChunkActor`,
+`UDungeonContentSubsystem`, `UDungeonHudWidget`, `UDungeonRunSetupWidget`. No
+Blueprint mentions any of them; `BP_DungeonGrid`, `BP_DungeonCore`,
+`BP_DungeonRoamer`, `BP_NewGameMode`, `WBP_DungeonHUD` and `WBP_NewGame` have
+stock parents (`Engine.Actor`, `Engine.GameModeBase`, `UMG.UserWidget`), and
+`L_NewGame` overrides the `DungeonGameMode` in `DefaultEngine.ini` with
+`BP_NewGameMode`. So mana living in Blueprint is not a one-off — for *that*
+tree it is the whole story. Tracked in `TODO.md`.
+
+**Live module — built and wired:** `DungeonSaveSubsystem` (+ `DungeonSnapshot`),
+`DungeonTimeSubsystem`, `DungeonDifficultySubsystem`, `DungeonRunSettingsSubsystem`,
+`RandomEventSubsystem`, `DungeonSettingsSubsystem`, `CharacterSheetSubsystem` /
+`CharacterSheetLibrary`, the legacy store widgets, `SkeletalMeshRepairLibrary`.
+Two Blueprints already call into it: `BP_DungeonGrid` → `DungeonSaveSubsystem`,
+and `BP_GalleryPawn` → `CharacterSheetLibrary::ToggleGalleryInspectSheet`.
+
+**That is the important part for this plan.** C++ builds cleanly here and
+Blueprint already calls it, so the console's C++ registry is not new ground —
+it follows a path this project has walked twice.
 
 One correction to the first draft of this plan: it assumed F5/F9 save and load
 were already bound, from `ADungeonPlayerController::SetupInputComponent`. That
@@ -93,12 +108,10 @@ after all (see #8).
   almost certainly per-monster, not the core.
 - **Combat.** No attack, damage, death or kill names on either side.
 
-**To verify in the editor:** `BP_DungeonGrid` references a class named
-`DungeonSaveSubsystem` (the string `Default__DungeonSaveSubsystem` is in the
-asset), but there is no such C++ class in `Source/` and no such asset under
-`Content/`. Either it is somewhere this audit missed, or it is a dangling
-reference to a deleted class — which would show as a graph error. Worth opening
-the Blueprint and checking the save nodes before building #8 on top of them.
+**Resolved:** the `DungeonSaveSubsystem` reference flagged in an earlier
+revision is not dangling. The class is real, at
+`DungeonCore/Source/DungeonCore/Public/Save/DungeonSaveSubsystem.h`; the earlier
+audit only searched the stale root `Source/`.
 
 ---
 
@@ -158,10 +171,29 @@ Every one of these calls something that exists today.
 | 5 | `dc.monster <MonsterName> [x y]` | `SpawnMonster` / `BuyMonster` | Free monster placement by name from `MonsterNames`. |
 | 6 | `dc.clear [items\|monsters\|all] [x y] [radius]` | needs a new graph | Remove placed items and monsters in an area. The one command here without an existing function behind it — see the note in §6. |
 | 7 | `dc.theme <ThemeName>` | `ApplyTheme` | Switch theme live. Four themes to eyeball against every tinted prop, and this is the only way to do it without a new run. |
-| 8 | `dc.save <slot>` / `dc.load <slot>` | `SaveToSlot`, `LoadFromSlot`, `ApplySnapshot`, `RestoreMonsters` | Save and restore a dungeon state by slot. Promoted from "already covered by F5/F9" once the audit showed that controller is not in use. Named slots beat one quicksave for keeping a known-good layout to return to. |
-| 9 | `dc.timescale <mult>` | engine | World time dilation. Engine-level, so it works regardless of which track owns what; `0` is a hard pause for inspecting a frame. |
+| 8 | `dc.save <0-2>` / `dc.load <0-2>` / `dc.slots` | grid `CaptureSnapshot` / `ApplySnapshot`; `UDungeonSaveSubsystem` | Save and restore a dungeon by slot. Slots are **integers 0–2** (`MaxSlots = 3`), not names, and are overwrite-only. Call the grid's capture/apply — the subsystem takes a finished `FDungeonSnapshot` and does no gameplay work itself. `dc.slots` prints `GetSlotSummary` for all three, which is nearly free. |
+| 9 | `dc.ff [0\|1]` / `dc.pause [0\|1]` | `UDungeonTimeSubsystem` | Hold fast-forward, or pause. **Not** raw dilation — see the note below. |
 | 10 | `dc.debug.grid [0\|1]` | `Cells`, `CoreCell`, `BreachCells`, `BfsVisit` | Overlay of cell state, the core cell, breach cells and the last BFS path. Everything above changes state you then have to verify, and the BFS result is invisible today — `FindSpawnCell` picking a cell you did not expect is exactly the bug this surfaces. |
 | 11 | `dc.fog.clear` (alias `fog_clear`) | `Revealed`, `UpdateFogMask` | Reveal the whole level so everything is visible. Counterpart `dc.fog.reset` re-hides it. |
+
+### Note on #9 — go through the time subsystem, never dilation
+
+`UDungeonTimeSubsystem` says in its own header that it is *the only place that
+writes world dilation, so two features can never fight over it*. A console
+command calling `SetGlobalTimeDilation` would be the second writer, which is
+exactly what that design forbids. So `dc.ff` calls `SetFastForwarding` and
+`dc.pause` calls `SetPaused`, and `dc.time.reset` maps to `ResetTime`.
+
+Three constraints come with that, and they are deliberate, not obstacles:
+
+- Fast-forward is **single-rate** (`FastForwardScale = 4.0`), so `dc.timescale 2.5`
+  has nowhere to go. An arbitrary rate is a change to the subsystem, not
+  something the console should sneak past it.
+- Pause is `SetGamePaused`, **not** zero dilation — the header notes timers
+  would keep advancing and `GetTimeSeconds` would drift if it were. So the
+  earlier plan's "`dc.timescale 0` for a hard pause" was wrong.
+- `SetFastForwarding` is **refused** while paused and while a random event is in
+  flight. Print what it returned rather than assuming it applied.
 
 ### Note on #11 — reveal the state, not just the material
 
@@ -203,11 +235,13 @@ target code that nothing calls. Revisit when invader waves and combat ship;
 ## 5. Build order
 
 ### Phase 1 — registry and plumbing (no commands yet)
-1. New C++ class `UDungeonDebugSubsystem : public UGameInstanceSubsystem` under
-   `Source/DungeonCore/Public/Debug/` and `Private/Debug/`. In the editor use
-   **Tools → New C++ Class → Show All Classes → GameInstanceSubsystem**, name it
-   `DungeonDebugSubsystem`; then move the files into a `Debug` folder and fix the
-   two include paths, which Unreal does not do for you.
+1. New C++ class `UDungeonDebugSubsystem : public UGameInstanceSubsystem`, in the
+   **live** module only:
+   `DungeonCore/Source/DungeonCore/Public/Debug/DungeonDebugSubsystem.h` and
+   `.../Private/Debug/DungeonDebugSubsystem.cpp`. **Not** the root `Source/` —
+   files put there compile into nothing (§2). Place the files directly and build
+   with `tmp/build-dungeoncore.bat`; the New C++ Class wizard is more clicks and
+   lands them in the wrong folder.
 2. In `Initialize`, register one throwaway command (`dc.ping`, prints to log) and
    confirm it autocompletes in PIE. Nothing else until that works — it proves the
    registration point and the build wiring in one step.
@@ -272,14 +306,15 @@ max cell count. Draw it from `BP_DungeonGrid`, which already knows `Cells`,
 
 ## 6. Open questions
 
-- **What happens to the C++ track.** Two systems were already known to be
-  superseded by Blueprint; the audit says all of them are. `Source/DungeonCore`
-  is roughly 25 files that nothing runs. Decide whether it gets deleted, revived
-  as the real sim, or left parked — but it should not be decided *by* the console
-  work, and the console should not become its only caller. This belongs in
-  `TODO.md` as its own line.
-- **`DungeonSaveSubsystem`** — dangling reference or something this audit missed.
-  Blocks nothing except #8.
+- **The stale root `Source/` tree** — 53 files outside the build. Delete or
+  archive beside `tmp/archived-cpp-orphans/`; the waves, core-health and
+  grid-state designs exist only there, so keep them readable. Now a `TODO.md`
+  item of its own, and not something the console work should decide.
+- **Commands the live subsystems now make possible** — `RandomEventSubsystem`
+  and `DungeonDifficultySubsystem` were ruled out when this plan thought there
+  was no live C++. Forcing a random event and setting difficulty are both
+  strong candidates for a twelfth and thirteenth command; read those two headers
+  before adding them, the way #9 was corrected by reading the time subsystem.
 - **Command logging** — `UE_LOG` only, or also `AddOnScreenDebugMessage`?
   On-screen is better during PIE, where console output scrolls away behind the
   game.

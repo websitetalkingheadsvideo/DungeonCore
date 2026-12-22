@@ -39,7 +39,27 @@ then compile and save. All four now match Paladin.
 
 `Golumn_Blueprint_CC_ControlRig` had zero referencers and was deleted.
 
-## Still broken: CR_FaceExpRig
+## CR_FaceExpRig: FIXED 22 Dec 2026
+
+Repaired in place, so all 28 rig-logic blueprints kept their references. The
+main graph's 123 links now match the pristine plugin copy exactly, it compiles
+with warnings treated as errors, and Play starts without the error dialog.
+
+- The damage was worse than recorded below: besides the missing `Element` links,
+  10 pins had been plugged into stand-in variables (`VariableNode_4`,
+  `VariableNode_7`), which hid errors but gave the rig wrong inputs.
+- Link pairs are stored as plain text in the `.uasset`, so the pristine copy's
+  wiring can be read from disk without mounting the plugin.
+- MCP can't create dispatch nodes (For Each), but the editor's Python can:
+  `RigVMController.add_template_node`. Turn auto recompile off first
+  (`bp.set_auto_vm_recompile(False)`), or removing a node raises the old error.
+- Scripts: `tmp/fix-cr-faceexprig.py`, run with `tmp/ue-run-python.py` (needs
+  Project Settings > Plugins > Python > Enable Remote Execution).
+- Pre-repair copy: `rig_backups/CR_FaceExpRig_broken_2026-12-22.uasset`
+
+The original diagnosis follows, for reference.
+
+## Original diagnosis: CR_FaceExpRig
 `Content/CharacterCreator/CC_Shaders/Utilities/CR_FaceExpRig` is used by all 27
 rig-logic blueprints, so it must not be deleted. Its compiled class still works
 (every character compiles and plays) but the asset itself reports errors.
