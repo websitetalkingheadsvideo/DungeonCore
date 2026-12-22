@@ -3,6 +3,27 @@
 Plan written 2026-12-21. Covers an in-game console and the first eleven commands.
 Revised the same day after auditing which systems are actually live — see §2.
 
+
+## Status (2026-12-22)
+
+| Command | State |
+|---|---|
+| `dc.ping` | Done, tested in PIE |
+| `dc.mana [amount]` | Done, tested; clamps to 0..MaxMana |
+| `fog_clear` / `dc.fog.clear` | Done, tested; state and fog mask both change |
+| `fog_reset` / `dc.fog.reset` | Done, tested; restores exactly the fog the dug cells should leave (better than the section 4 note, which assumed it couldn't) |
+| Everything else | Not started |
+
+- The interface is C++ (`IDungeonDebugTarget`), not a `BPI_DungeonDebug` asset.
+- Adding a command: add the function to the interface and a handler to
+  `UDungeonDebugSubsystem`, close Unreal, run `tmp/build-dungeoncore.bat`,
+  reopen, fill in the graph on `BP_DungeonGrid`.
+- In graph DSL, call this Blueprint's own rebuild as `(CallFunction|Rebuild)`.
+  `(Calibration|Rebuild)` is what the reader prints, but writing it picks a
+  camera-calibration class instead.
+- Tests: `tmp/test-dc-mana.py`, `tmp/test-fog.py`, `tmp/test-grid-rebuild.py`,
+  run through `tmp/ue-run-python.py`.
+
 ---
 
 ## 1. How other games do it
