@@ -121,6 +121,11 @@ permission before editing** ([design-docs-write-permission](../.cursor/rules/des
 - [x] Dig grid allocated from the Map Size table (25² / 35² / 49²), core 3x3 centred
 - [x] Perimeter ring is mountain exterior; `TryDig` refuses it with "That tile is outside the dig grid"
 - [x] Digging an edge-adjacent cell records a breach in `BreachCells` and does not expand bounds
+- [x] Breach follows the rounded mountain (22 Dec 2026): a dug cell whose outward neighbour is
+      `Mountain` is a breach. `Rebuild` calls `RefreshBreaches`; the old outer-ring check in `TryDig`
+      could never fire once the mountain covered that ring
+- [x] Raw cave mouth: `BuildMountainEdge` builds the edge as one block per cell under two rocks, and
+      leaves the cells outside a breach open; `AddMouthRocks` lines both sides of the opening. Test: `tmp/test-cave-mouth.py`
 - [ ] Replace the breach `PrintString` with a `LogDungeonMap` line plus an `OnBreachOpened` delegate
 - [ ] Add seal state as a **parallel `BreachSealed` bool array** alongside `BreachCells`, same length,
       plus `IsBreachOpen(Cell)`. `BreachCells` and `ERandomEventTarget::Breach` stay untouched
@@ -129,6 +134,13 @@ permission before editing** ([design-docs-write-permission](../.cursor/rules/des
 - [ ] PIE: Small map, dig to the edge, confirm one breach and one delegate fire
 
 ## Phase 2b — Fog presentation (soft edge)
+
+**Mountain in the fog (22-23 Dec 2026).** The player must not be able to see where the mountain ends
+before digging near it. Mountain squares start hidden and show only within reveal range of something dug.
+`M_DungeonFog` works from world position, so `SetupRockFog` lays the same fog, fully opaque, over `RockISM`
+and `MountainISM` as an overlay material. The fog sheet is four times the map's width and never clears
+outside the mountain. In the mask, red drives the sheet and green the rocks; `MountainDeep` squares never
+get red. `RefogMountain` fixes older saves on load. Test: `tmp/test-rock-fog.py`.
 
 Added 6 Dec after a PIE review: the fog reads as a wall of cubes, and the frontier is uneven in a
 way that moves. Two separate causes.
@@ -223,10 +235,14 @@ supersample 2x or 4x per cell.
 
 ## Phase 4 — Store Entrance module
 
-- [ ] Store row 15: **Entrance** (frame + door + lights), icon, placeholder cost — log the placeholder
-- [ ] Per-item placement predicate in `TryPlace` / `CanPlaceAt`: the Entrance requires a breach cell.
-      Today both allow only an empty square of a room of at least 2x2, so a breach at the end of a
-      tunnel is refused
+- [x] **Entrance** store row (22 Dec 2026): item index 17, `StoreItem_17` in Support & Intel, model
+      `Props/StoreItems/Staging/Entrance`. **50 mana is a placeholder.** No icon yet
+- [x] Placement: `CanPlaceAt` allows it only on a `BreachCells` square, tunnels included, and refuses it
+      everywhere else. `PlaceEntrance` handles the buy
+- [x] Fit: `RebuildEntrances` draws it one cell wide and tall on the line between the dungeon floor and the
+      mountain, as two doors back to back because the model's back is bare. They are plain mesh components,
+      not instances (the model's glTF material can't be instanced), rebuilt from `Placed`, so saves need
+      nothing extra. Test: `tmp/test-entrance.py`
 - [ ] Open door / no module = invaders can enter; closed door = that entrance sealed
 - [ ] Distinguish from the interior Door / archway theme shells
 - [ ] PIE: seal a breach, confirm the stub reports the path closed; reopen and confirm it returns

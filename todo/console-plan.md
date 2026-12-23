@@ -31,6 +31,9 @@ Found while testing:
 - Fixed: loading never rebuilt `Mountain` or `CoreCell`, so a loaded map kept the
   shape of the map that was running. `ApplySnapshot` now calls `RestoreMapShape`
   before `SetupFog`. Test: `tmp/check-loads.py`.
+- Fixed: that first fix left the old map's mountain and rock meshes behind on every
+  load, because `EnsureMountainISM` / `EnsureRockISM` always added new ones. They now
+  reuse what is there. Test: `tmp/check-mountain.py`.
 - Slot 0 (saved 2026-12-04) has two dug squares inside its mountain, (1,12) and
   (2,12). `TryDig` refuses mountain now, so this is old save data, not a load bug.
 - Fixed: `CaptureSnapshot` and `ApplySnapshot` left out `Stairs` and

@@ -31,7 +31,7 @@ def meshes():
 
 
 cmd(f"dc.dig {core} {core + 5} 4")
-names = [str(x) for x in g("ItemNames")]
+names = [str(x) for x in g("ItemNames") if str(x) != "Entrance"]  # breaches only: tmp/test-entrance.py
 spots = [(core - 2 + i % 5, core + 3 + i // 5) for i in range(len(names) + 2)]
 for nm, (x, y) in zip(names + ["Stair", "Drag Lattice"], spots): cmd(f"dc.place {nm} {x} {y}")
 check("all item types placed", sum(1 for p in g("Placed") if p) == len(names) + 2, sum(1 for p in g("Placed") if p))
