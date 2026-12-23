@@ -48,4 +48,86 @@ public:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
 	int32 DebugSetFogCleared(bool bCleared);
 	virtual int32 DebugSetFogCleared_Implementation(bool bCleared);
+
+	/** Sets mana per second when bApply is true. Returns the current rate either way. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	float DebugSetManaRegen(bool bApply, float Rate);
+	virtual float DebugSetManaRegen_Implementation(bool bApply, float Rate);
+
+	/** Number of cells along one side of the square grid. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	int32 DebugGetGridSide();
+	virtual int32 DebugGetGridSide_Implementation();
+
+	/** Cell under the mouse as Y * side + X, or -1 when the mouse is not over the grid. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	int32 DebugGetCursorCell();
+	virtual int32 DebugGetCursorCell_Implementation();
+
+	/** Digs a free disc of cells, skipping mountain and open floor. Returns how many were dug. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	int32 DebugDig(int32 X, int32 Y, int32 Radius);
+	virtual int32 DebugDig_Implementation(int32 X, int32 Y, int32 Radius);
+
+	/** Places a store item through TryPlace without spending mana. False when the cell can't take it. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	bool DebugPlaceItem(int32 ItemIndex, int32 X, int32 Y);
+	virtual bool DebugPlaceItem_Implementation(int32 ItemIndex, int32 X, int32 Y);
+
+	/** Spawns by index into MonsterNames (family * 4 + tier). False when the cell isn't open floor. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	bool DebugSpawnMonster(int32 MonsterIndex, int32 X, int32 Y);
+	virtual bool DebugSpawnMonster_Implementation(int32 MonsterIndex, int32 X, int32 Y);
+
+	/** Applies a theme, or only reads it when Index is negative. Returns the current theme. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	int32 DebugSetTheme(int32 Index);
+	virtual int32 DebugSetTheme_Implementation(int32 Index);
+
+	/** Store item names, in the index order DebugPlaceItem expects. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	TArray<FString> DebugGetItemNames();
+	virtual TArray<FString> DebugGetItemNames_Implementation();
+
+	/** Monster names, in the index order DebugSpawnMonster expects. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	TArray<FString> DebugGetMonsterNames();
+	virtual TArray<FString> DebugGetMonsterNames_Implementation();
+
+	/** Saves the dungeon to a slot, overwriting it. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	bool DebugSaveSlot(int32 SlotIndex);
+	virtual bool DebugSaveSlot_Implementation(int32 SlotIndex);
+
+	/** Loads the dungeon from a slot. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	bool DebugLoadSlot(int32 SlotIndex);
+	virtual bool DebugLoadSlot_Implementation(int32 SlotIndex);
+
+	/**
+	 * Removes placed items and/or monsters in a disc of cells, undoing what placing them changed.
+	 * A negative Radius means the whole level. Digging is never undone. Returns how many were removed.
+	 */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	int32 DebugClear(int32 X, int32 Y, int32 Radius, bool bItems, bool bMonsters);
+	virtual int32 DebugClear_Implementation(int32 X, int32 Y, int32 Radius, bool bItems, bool bMonsters);
+
+	/** Raw grid state for the dc.debug.grid overlay. OutDistances is the last BFS flood, -1 where it did not reach. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	void DebugGetGridState(
+		TArray<int32>& OutCells,
+		TArray<bool>& OutMountain,
+		TArray<int32>& OutBreachCells,
+		TArray<int32>& OutDistances,
+		int32& OutCoreCell,
+		float& OutCellSize
+	);
+	virtual void DebugGetGridState_Implementation(
+		TArray<int32>& OutCells,
+		TArray<bool>& OutMountain,
+		TArray<int32>& OutBreachCells,
+		TArray<int32>& OutDistances,
+		int32& OutCoreCell,
+		float& OutCellSize
+	);
 };

@@ -12,7 +12,31 @@ Revised the same day after auditing which systems are actually live — see §2.
 | `dc.mana [amount]` | Done, tested; clamps to 0..MaxMana |
 | `fog_clear` / `dc.fog.clear` | Done, tested; state and fog mask both change |
 | `fog_reset` / `dc.fog.reset` | Done, tested; restores exactly the fog the dug cells should leave (better than the section 4 note, which assumed it couldn't) |
-| Everything else | Not started |
+| `dc.manaregen [rate]` | Done, tested |
+| `dc.dig [x y] [radius]` | Done, tested; free, never cuts mountain |
+| `dc.place <item> [x y]` | Done, tested; free, real placement rules still apply |
+| `dc.monster <family tier> [x y]` | Done, tested; free, open floor only |
+| `dc.theme [name or 0-3]` | Done, tested; lamps are rebuilt in the new theme, not stacked |
+| `dc.ff`, `dc.pause` | Done, tested |
+| `dc.slots`, `dc.load <0-2>` | Done, tested; load now says so when a save is refused |
+| `dc.save <0-2>` | Wired, NOT tested: all three slots held real saves |
+| `dc.clear [items\|monsters\|all] [level \| x y] [radius]` | Done, tested; built on the new `RemoveItemAt`, `RemoveMonsterAt` and `RefreshItemLabels` grid functions |
+| `dc.debug.grid [0\|1]` | Done, tested |
+| UMG console | Not started |
+
+Found while testing:
+- Fixed: `RemoveLampsAt` recalculated its index after shrinking `LampWall`, so it
+  removed the wrong `LampCX/CY/DX/DY` rows. Saves made before 2026-12-22 can hold
+  wrong lamp positions.
+- Fixed: loading never rebuilt `Mountain` or `CoreCell`, so a loaded map kept the
+  shape of the map that was running. `ApplySnapshot` now calls `RestoreMapShape`
+  before `SetupFog`. Test: `tmp/check-loads.py`.
+- Slot 0 (saved 2026-12-04) has two dug squares inside its mountain, (1,12) and
+  (2,12). `TryDig` refuses mountain now, so this is old save data, not a load bug.
+- Fixed: `CaptureSnapshot` and `ApplySnapshot` left out `Stairs` and
+  `DragLattices`, so their meshes were not saved. Both are now last in each list,
+  which keeps older saves lined up; those log a harmless "13 group(s) for 15
+  component(s)". A new item mesh must be added to the end of both lists.
 
 - The interface is C++ (`IDungeonDebugTarget`), not a `BPI_DungeonDebug` asset.
 - Adding a command: add the function to the interface and a handler to
@@ -22,6 +46,8 @@ Revised the same day after auditing which systems are actually live — see §2.
   `(Calibration|Rebuild)` is what the reader prints, but writing it picks a
   camera-calibration class instead.
 - Tests: `tmp/test-dc-mana.py`, `tmp/test-fog.py`, `tmp/test-grid-rebuild.py`,
+  `tmp/test-commands.py`, `tmp/test-remove.py`, `tmp/test-clear.py`,
+  `tmp/test-overlay.py`, `tmp/test-snapshot-items.py`, `tmp/check-loads.py`,
   run through `tmp/ue-run-python.py`.
 
 ---

@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "HAL/IConsoleManager.h"
+#include "Engine/TimerHandle.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "DungeonDebugSubsystem.generated.h"
 
@@ -35,12 +36,10 @@ public:
 	virtual void Deinitialize() override;
 
 private:
+	using FCommandHandler = void (UDungeonDebugSubsystem::*)(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
 	/** Registers one command and keeps its handle, replacing any leftover of the same name. */
-	void RegisterCommand(
-		const TCHAR* Name,
-		const TCHAR* Help,
-		const FConsoleCommandWithWorldArgsAndOutputDeviceDelegate& Command
-	);
+	void RegisterCommand(const TCHAR* Name, const TCHAR* Help, FCommandHandler Handler);
 
 	void UnregisterAllCommands();
 
@@ -63,6 +62,49 @@ private:
 
 	/** fog_reset / dc.fog.reset - puts the normal fog back. */
 	void HandleFogReset(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.manaregen [rate] - prints or sets mana per second. */
+	void HandleManaRegen(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.dig [x y] [radius] - free dig, at the tile under the mouse when x y is left out. */
+	void HandleDig(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.place <item> [x y] - free placement through the real TryPlace. */
+	void HandlePlace(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.monster <name> [x y] - free monster of any family. */
+	void HandleMonster(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.theme [name|0-3] - prints or switches the theme. */
+	void HandleTheme(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.ff [0|1] - toggles fast-forward through UDungeonTimeSubsystem. */
+	void HandleFastForward(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.pause [0|1] - toggles pause through UDungeonTimeSubsystem. */
+	void HandlePause(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.save <0-2> - overwrites a save slot. */
+	void HandleSave(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.load <0-2> - loads a save slot. */
+	void HandleLoad(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.slots - lists the save slots. */
+	void HandleSlots(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.clear [items|monsters|all] [level | x y] [radius] - removes placed items and monsters. */
+	void HandleClear(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** dc.debug.grid [0|1] - toggles the cell-state overlay. */
+	void HandleDebugGrid(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
+	/** Redraws the overlay; runs on a timer so it follows digging and monster movement. */
+	void DrawGridOverlay();
+
+	void StopGridOverlay();
+
+	FTimerHandle GridOverlayTimer;
 
 	/** Owned by this instance, never static, so a PIE restart cannot double-register a name. */
 	TArray<IConsoleObject*> RegisteredCommands;
