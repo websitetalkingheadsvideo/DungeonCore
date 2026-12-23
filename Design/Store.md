@@ -65,7 +65,7 @@ Prices are placeholders. "Needs to open" has two columns on purpose: what the bu
 | 9 | [ ] | **Spore Generator** | 30 | Nothing yet | `spore_generator/Spore_Generator_Spore_Generator`, no glow | **Trap (sleep):** in a **powered room**, emits spores; invaders there fall **asleep** while active. Accordion category: **Traps** ([store_items.md](./store_items.md)). **Neutral shell for now:** round fungal cap on a stalk rooted to the floor. **Per-theme shells** later ([Theme.md](./Theme.md)). | `spore_generator.png` |
 | 10 | [x] | **Map Table** | 25 | **+1 fog-of-war reveal** each, stacking (see below) | `map_table/map_table_v5_SM`, static mesh | **Base reveal 2**, **max 4**, **max two tables** per dungeon. **5 ft × 5 ft** table with rolled maps and compass tools; one room square placement. | `map_table.png` |
 | 11 | [ ] | **Ley Conduit** | 25 | Nothing yet | `ley_conduit/ley_conduit_v2_SM`, theme glow | Powers the room it stands in, so Mana Generators and powered traps (e.g. Spore Generator) can run away from the core ([Future.md](./Future.md)). No unlock step written | `ley_conduit.png` |
-| 12 | [ ] | **Mana Reservoir** | 35 | Nothing yet | `mana_reservoir/mana_reservoir_unreal_SM`, theme glow | Raises the mana cap by 25 each; invaders who break one spill its share. No unlock step written | `mana_reservoir.png` |
+| 12 | [ ] | **Mana Reservoir** | 35 | +25 mana limit each | `mana_reservoir/mana_reservoir_unreal_SM`, theme glow | Still to build: invaders who break one spill its share of the mana. No unlock step written | `mana_reservoir.png` |
 | 13 | [ ] | **Siphon Font** | 40 | Nothing yet | `siphon_font/siphon_font_unreal_SM`, theme glow | Invaders who fall in this room give extra essence ([Overall.md](./Overall.md)). No unlock step written | `siphon_font.png` |
 | 14 | [ ] | **Mirror Pillar** | 15 | Nothing yet | `mirror_pillar/Mirror_Pillar_v2`, theme glow | Turns a Prism Beam 90 degrees; facing set in edit mode. Needs the beam to exist first. No unlock step written | `mirror_pillar.png` |
 
@@ -78,11 +78,11 @@ Prices are placeholders. "Needs to open" has two columns on purpose: what the bu
 - [x] Map Table: model, icon, HUD row 10 and reveal logic are in (`MapTables`, `MapTableCount`, `UpdateMapTableReveal`).
 - [ ] A matching ghost while dragging, instead of the plain block.
 - [ ] Behavior for every item except the two generators and the Map Table reveal.
-- [x] Ley Conduit, Mana Reservoir, Siphon Font and Mirror Pillar wired as rows 11 to 14 (2026-11-17). Behavior for all four is still unbuilt.
+- [x] Ley Conduit, Mana Reservoir, Siphon Font and Mirror Pillar wired as rows 11 to 14 (2026-11-17). Only the Mana Reservoir does anything so far (+25 mana limit each).
 
 ## Shipped 2026-11-17: power and economy, plus Mirror Pillar
 
-Ley Conduit, Mana Reservoir, Siphon Font and Mirror Pillar are **store rows 11 to 14**. Each has a static mesh, an instanced mesh component on `BP_DungeonGrid`, entries in `ItemNames` / `ItemCosts` / `TryPlace` / `RotateItemTo`, an accordion HUD row with its icon, and theme tinting through `TintOne`. None of them does anything once placed yet; see the Items table above.
+Ley Conduit, Mana Reservoir, Siphon Font and Mirror Pillar are **store rows 11 to 14**. Each has a static mesh, an instanced mesh component on `BP_DungeonGrid`, entries in `ItemNames` / `ItemCosts` / `TryPlace` / `RotateItemTo`, an accordion HUD row with its icon, and theme tinting through `TintOne`. Only the Mana Reservoir does anything once placed so far (+25 mana limit each); see the Items table above.
 
 ### To wire each of them
 
@@ -102,7 +102,7 @@ Approved 2026-11-16 as the next items for the store. Nothing still listed below 
 
 ### Power and economy
 
-Done: Ley Conduit, Mana Reservoir and Siphon Font shipped as store rows 11 to 13 on 2026-11-17, and Mirror Pillar as row 14 — see [Shipped 2026-11-17](#shipped-2026-11-17-power-and-economy-plus-mirror-pillar). Behavior for all four is still unbuilt.
+Done: Ley Conduit, Mana Reservoir and Siphon Font shipped as store rows 11 to 13 on 2026-11-17, and Mirror Pillar as row 14 — see [Shipped 2026-11-17](#shipped-2026-11-17-power-and-economy-plus-mirror-pillar). Only the Mana Reservoir does anything so far (+25 mana limit each).
 
 ### Traps and control
 
@@ -113,7 +113,7 @@ Invader reactions (party split, trap knowledge, character sheet tags): [Invaders
 | [ ] | **Drag Lattice** | 20 | A floor lattice of slow light. Invaders crossing it move at half speed. Does no damage. | Every other trap hurts. A cheap slow makes the beam, the plate and the cart land more often, and gives new players an obvious first combo. |
 | [ ] | **Displacement Glyph** | 75 | Trap/control: bought as one linked **enter** + **exit** pair (two placements, **two distinct meshes or materials** so the player can read which is which in build mode). Invader steps **enter** → appears on **exit**. One-way; first placed = enter unless the player swaps in edit mode. | Lets the player send a party back to the entrance, split it, or drop it into the trap room. Strong, but every room still has normal exits. |
 | [ ] | **Crystal Barricade** | 10 | A waist-high wall of crystal that blocks one square until invaders break it. Defenders can pass. | The cheapest way to buy time or bend a path. Nothing in the store currently changes where invaders can walk. |
-| [ ] | **Entrance** | TBD | Place on a **mountain-edge breach** (dig to the bound or a pre-placed entrance location). Bundle: frame + **door** + light sources. Closed door seals that surface path; open / missing door = invaders can enter. Raw cave mouth is valid before purchase. **Not** the interior Door/archway threshold ([Theme.md](./Theme.md)). | Digging to the mountain edge opens a hole; without a seal the player cannot work in peace. See [Map.md](./Map.md#entrances-and-breaches). |
+| [ ] | **Entrance** | 100 | Place on a **mountain-edge breach** (dig to the bound or a pre-placed entrance location). Bundle: frame + **door** + light sources. Closed door seals that surface path; open / missing door = invaders can enter. Raw cave mouth is valid before purchase. **Not** the interior Door/archway threshold ([Theme.md](./Theme.md)). | Digging to the mountain edge opens a hole; without a seal the player cannot work in peace. See [Map.md](./Map.md#entrances-and-breaches). |
 | [ ] | **Mirage Veil** | 30 | Makes one room edge look like solid rock to invaders. A scout or a party that has seen through one before ignores it. | Hides the mana room or the short way to the core. Pairs with Loot Bait: one item pulls invaders in, this one steers them away. |
 
 ### Defender support and warning

@@ -14,7 +14,7 @@ Catalog synced with the build **2026-11-19** (Drag Lattice **#15** mesh + HUD ic
 
 ## Recently shipped (2026-11-17)
 
-Ley Conduit, Mana Reservoir, Siphon Font and Mirror Pillar became store rows **11–14**: static meshes, instanced mesh components on `BP_DungeonGrid`, `ItemNames` / `ItemCosts` / `TryPlace` / `RotateItemTo` entries, accordion HUD rows with icons, and theme tinting through `TintOne`. None of them does anything once placed yet.
+Ley Conduit, Mana Reservoir, Siphon Font and Mirror Pillar became store rows **11–14**: static meshes, instanced mesh components on `BP_DungeonGrid`, `ItemNames` / `ItemCosts` / `TryPlace` / `RotateItemTo` entries, accordion HUD rows with icons, and theme tinting through `TintOne`. Only the Mana Reservoir does anything once placed so far (+25 mana limit each).
 
 **Mirror Pillar (design):** free-standing mirror; turns a **Prism Beam** 90°; facing set in edit mode. Reference cuts: `mirror_pillar-v1.png`, `mirror_pillar-v2.png` (history); canonical HUD source `mirror_pillar.png`.
 
@@ -38,7 +38,7 @@ Mana, room power, cap, and essence rewards.
 | --- | --- | --- | --- | ---: | --- | --- | --- | --- |
 | 1 | [x] | [x] | **Mana Generator** | 30 | +1 mana per second each | `mana_generator/Mana_Generator_mana_generator`, theme glow | Works only inside a **powered** room ([Future.md](./Future.md)). No unlock step written | `mana_generator.png` |
 | 11 | [ ] | [x] | **Ley Conduit** | 25 | Buys and places; no behavior | `ley_conduit/ley_conduit_v2_SM`, theme glow | Powers the room it stands in so generators away from the core can run ([Future.md](./Future.md)) | `ley_conduit.png` |
-| 12 | [ ] | [x] | **Mana Reservoir** | 35 | Buys and places; no behavior | `mana_reservoir/mana_reservoir_unreal_SM`, theme glow | Raises mana cap by 25 each; spills stored mana when broken | `mana_reservoir.png` |
+| 12 | [ ] | [x] | **Mana Reservoir** | 35 | +25 mana limit each | `mana_reservoir/mana_reservoir_unreal_SM`, theme glow | Still to build: spills stored mana when broken | `mana_reservoir.png` |
 | 13 | [ ] | [x] | **Siphon Font** | 40 | Buys and places; no behavior | `siphon_font/siphon_font_unreal_SM`, theme glow | Extra essence from invaders who fall in this room ([Overall.md](./Overall.md)) | `siphon_font.png` |
 
 ---

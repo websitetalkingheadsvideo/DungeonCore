@@ -236,7 +236,7 @@ supersample 2x or 4x per cell.
 ## Phase 4 — Store Entrance module
 
 - [x] **Entrance** store row (22 Dec 2026): item index 17, `StoreItem_17` in Support & Intel, model
-      `Props/StoreItems/Staging/Entrance`. **50 mana is a placeholder.** No icon yet
+      `Props/StoreItems/Staging/Entrance`. 100 mana, own icon (23 Dec 2026)
 - [x] Placement: `CanPlaceAt` allows it only on a `BreachCells` square, tunnels included, and refuses it
       everywhere else. `PlaceEntrance` handles the buy
 - [x] Fit: `RebuildEntrances` draws it one cell wide and tall on the line between the dungeon floor and the
@@ -261,7 +261,7 @@ supersample 2x or 4x per cell.
 - [ ] Min distances on Small (must fit 3 locations + 1 entrance)
 - [ ] Tune the fog hint's look and strength, and the fog blur radius and noise scale; record the
       final form in the design doc
-- [ ] Entrance mana cost
+- [x] Entrance mana cost: 100 (23 Dec 2026)
 - [ ] Lift the pinned entrance counts to the designed 1-2 / 2-3 ranges, rolled from the run seed
 
 ---
