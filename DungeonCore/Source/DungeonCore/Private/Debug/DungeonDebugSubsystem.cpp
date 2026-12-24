@@ -8,6 +8,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Actor.h"
 #include "Kismet/GameplayStatics.h"
+#include "Map/DungeonMapLibrary.h"
 #include "Run/DungeonTimeSubsystem.h"
 #include "Save/DungeonSaveSubsystem.h"
 #include "TimerManager.h"
@@ -175,7 +176,8 @@ void UDungeonDebugSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	RegisterCommand(TEXT("dc.load"), TEXT("Dungeon Core: dc.load <0-2> loads the dungeon in that slot."), &UDungeonDebugSubsystem::HandleLoad);
 	RegisterCommand(TEXT("dc.slots"), TEXT("Dungeon Core: lists the save slots."), &UDungeonDebugSubsystem::HandleSlots);
 	RegisterCommand(TEXT("dc.clear"), TEXT("Dungeon Core: dc.clear [items|monsters|all] [level | x y] [radius] removes placed items and monsters, at the tile under the mouse by default."), &UDungeonDebugSubsystem::HandleClear);
-	RegisterCommand(TEXT("dc.debug.grid"), TEXT("Dungeon Core: dc.debug.grid [0|1] draws cell state, the core, breaches and the last pathfinding distances."), &UDungeonDebugSubsystem::HandleDebugGrid);
+	RegisterCommand(TEXT("dc.locations"), TEXT("Dungeon Core: lists the hidden places in the rock and where they are."), &UDungeonDebugSubsystem::HandleLocations);
+	RegisterCommand(TEXT("dc.debug.grid"), TEXT("Dungeon Core: dc.debug.grid [0|1] draws cell state, the core, breaches, hidden places and the last pathfinding distances."), &UDungeonDebugSubsystem::HandleDebugGrid);
 	RegisterCommand(TEXT("dc.fog.clear"), TEXT("Dungeon Core: clears the fog so the whole level is visible."), &UDungeonDebugSubsystem::HandleFogClear);
 	RegisterCommand(TEXT("fog_clear"), TEXT("Dungeon Core: clears the fog so the whole level is visible."), &UDungeonDebugSubsystem::HandleFogClear);
 	RegisterCommand(TEXT("dc.fog.reset"), TEXT("Dungeon Core: puts back the normal fog around what has been dug."), &UDungeonDebugSubsystem::HandleFogReset);
@@ -678,6 +680,38 @@ void UDungeonDebugSubsystem::HandleClear(const TArray<FString>& Args, UWorld* Wo
 	}
 }
 
+void UDungeonDebugSubsystem::HandleLocations(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar)
+{
+	UObject* Target = FindDungeonTarget(World, Ar);
+
+	if (Target == nullptr)
+	{
+		return;
+	}
+
+	const TArray<FDungeonLocation> Locations = IDungeonDebugTarget::Execute_DebugGetLocations(Target);
+
+	if (Locations.Num() == 0)
+	{
+		Ar.Logf(TEXT("This dungeon has no hidden places."));
+
+		return;
+	}
+
+	for (const FDungeonLocation& Location : Locations)
+	{
+		Ar.Logf(
+			TEXT("%s: %s, %dx%d squares from %d %d."),
+			*Location.Name,
+			Location.bRevealed ? TEXT("found") : TEXT("hidden"),
+			Location.SizeX,
+			Location.SizeY,
+			Location.X,
+			Location.Y
+		);
+	}
+}
+
 void UDungeonDebugSubsystem::HandleDebugGrid(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar)
 {
 	if (FindDungeonTarget(World, Ar) == nullptr)
@@ -710,7 +744,7 @@ void UDungeonDebugSubsystem::HandleDebugGrid(const TArray<FString>& Args, UWorld
 		0.0f
 	);
 
-	Ar.Logf(TEXT("Grid overlay on. Green: dug. Blue: core room. Cyan: core cell. Red: breach. Grey: mountain. Numbers: steps in the last path search."));
+	Ar.Logf(TEXT("Grid overlay on. Green: dug. Blue: core room. Cyan: core cell. Red: breach. Orange: hidden place. Grey: mountain. Numbers: steps in the last path search."));
 }
 
 void UDungeonDebugSubsystem::DrawGridOverlay()
@@ -742,6 +776,15 @@ void UDungeonDebugSubsystem::DrawGridOverlay()
 		return;
 	}
 
+	TSet<int32> HiddenCells;
+	for (const FDungeonLocation& Location : IDungeonDebugTarget::Execute_DebugGetLocations(Target))
+	{
+		if (!Location.bRevealed)
+		{
+			HiddenCells.Append(UDungeonMapLibrary::GetLocationCells(Location, Side));
+		}
+	}
+
 	const FVector Origin = Grid->GetActorLocation();
 	const float HalfSide = (Side - 1) * 0.5f;
 	const float Lifetime = DungeonDebug::GridOverlayLifetime;
@@ -754,7 +797,11 @@ void UDungeonDebugSubsystem::DrawGridOverlay()
 
 		if (Cells[Cell] == 0)
 		{
-			if (bMountain)
+			if (HiddenCells.Contains(Cell))
+			{
+				DrawDebugBox(World, Center, BoxExtent, FColor::Orange, false, Lifetime, SDPG_Foreground, 3.0f);
+			}
+			else if (bMountain)
 			{
 				DrawDebugPoint(World, Center, 4.0f, FColor(130, 130, 130), false, Lifetime, SDPG_Foreground);
 			}

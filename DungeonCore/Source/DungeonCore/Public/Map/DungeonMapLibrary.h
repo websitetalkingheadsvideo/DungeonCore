@@ -1,0 +1,42 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Kismet/BlueprintFunctionLibrary.h"
+#include "Map/DungeonMapTypes.h"
+#include "Run/DungeonRunSettings.h"
+#include "DungeonMapLibrary.generated.h"
+
+/**
+ * Decides where a run's hidden places are, and when a dig has found one.
+ *
+ * Pure rules with no state: BP_DungeonGrid owns the list, the cells and everything the player sees.
+ */
+UCLASS()
+class DUNGEONCORE_API UDungeonMapLibrary : public UBlueprintFunctionLibrary
+{
+	GENERATED_BODY()
+
+public:
+	/**
+	 * The places hidden in the top level of the mountain. The same seed, size and mountain always
+	 * give the same list. Mountain is BP_DungeonGrid.Mountain, one entry per square of a
+	 * GridSide x GridSide grid with the core in the middle square.
+	 *
+	 * Logs an Error and returns fewer when the mountain has no room for them all.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
+	static TArray<FDungeonLocation> GenerateLocations(int32 RunSeed, EDungeonMapSize MapSize, int32 GridSide, const TArray<bool>& Mountain);
+
+	/**
+	 * Opens every hidden place that open floor now touches: marks it found and turns its squares to
+	 * dug floor (1). Returns the places found by this call, which is usually none.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
+	static TArray<FDungeonLocation> OpenTouchedLocations(UPARAM(ref) TArray<FDungeonLocation>& Locations, UPARAM(ref) TArray<int32>& Cells, int32 GridSide);
+
+	/** Squares of a place's footprint, as Y * GridSide + X. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static TArray<int32> GetLocationCells(const FDungeonLocation& Location, int32 GridSide);
+};

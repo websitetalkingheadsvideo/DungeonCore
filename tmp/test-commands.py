@@ -5,6 +5,7 @@ import unreal
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
 grid = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor)
             if "BP_DungeonGrid" in a.get_class().get_name())
+old = grid.call_method("CaptureSnapshot"); old.set_editor_property("Locations", []); grid.call_method("ApplySnapshot", (old,))  # no hidden places to dig into
 g = lambda n: grid.get_editor_property(n)
 fails = []
 

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Map/DungeonMapTypes.h"
 #include "UObject/Interface.h"
 #include "DungeonDebugTarget.generated.h"
 
@@ -111,6 +112,11 @@ public:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
 	int32 DebugClear(int32 X, int32 Y, int32 Radius, bool bItems, bool bMonsters);
 	virtual int32 DebugClear_Implementation(int32 X, int32 Y, int32 Radius, bool bItems, bool bMonsters);
+
+	/** Every hidden place in the run, found or not. */
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")
+	TArray<FDungeonLocation> DebugGetLocations();
+	virtual TArray<FDungeonLocation> DebugGetLocations_Implementation();
 
 	/** Raw grid state for the dc.debug.grid overlay. OutDistances is the last BFS flood, -1 where it did not reach. */
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Dungeon|Debug")

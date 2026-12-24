@@ -127,8 +127,8 @@ permission before editing** ([design-docs-write-permission](../.cursor/rules/des
 - [x] Raw cave mouth: `BuildMountainEdge` builds the edge as one block per cell under two rocks, and
       leaves the cells outside a breach open; `AddMouthRocks` lines both sides of the opening. Test: `tmp/test-cave-mouth.py`
 - [ ] Replace the breach `PrintString` with a `LogDungeonMap` line plus an `OnBreachOpened` delegate
-- [ ] Add seal state as a **parallel `BreachSealed` bool array** alongside `BreachCells`, same length,
-      plus `IsBreachOpen(Cell)`. `BreachCells` and `ERandomEventTarget::Breach` stay untouched
+- [x] Seal state (23 Dec 2026): `IsBreachOpen(Cell)`. No `BreachSealed` array: an Entrance's `ItemYaw` is
+      0-3 closed and 4-7 open, so saves carry it with no new field. `BreachCells` is untouched
 - [ ] Stub consumer that logs each open breach, standing in for invader pathing
 - [ ] Confirm `ERandomEventTarget::Breach` still resolves after the change
 - [ ] PIE: Small map, dig to the edge, confirm one breach and one delegate fire
@@ -204,34 +204,28 @@ supersample 2x or 4x per cell.
 
 ## Phase 3 — Location stamp, reveal and strata
 
-- [ ] `Public/Map/DungeonMapSettings.h` — one constexpr table: locations per run (3 / 5 / 8),
-      entrance count **pinned low for v1 (1 / 1 / 2)**, padding, min core distances,
-      `MaxStrata = 4`, `EntranceStratum = 1`. No default parameter values, no fallback case
-- [ ] `Public/Map/DungeonMapTypes.h` — `EDungeonLocationTag`, `EDungeonLocationState`,
-      `FDungeonLocationRow : FTableRowBase`, `FDungeonStampedLocation`, `FDungeonStratumLayout`
-- [ ] `Public/Map/DungeonMapLibrary.h` / `.cpp` — pure statics: `GenerateStratumLayout`,
-      `CanStampFootprint`, `IsEdgeAdjacentCell`, `PerimeterSideOfCell`, `NotifyCellDug`
-- [ ] `/Game/Data/DT_MapLocations` from [locations.md](../Design/Map/locations.md): Underground Lake,
-      Underground Lake (Gollum's island), Vein of Ore, Dark Cathedral, Waterfall entrance, Bandit Camp,
-      Infested Cave. Missing or unloadable table logs an `Error`, never a silent empty catalog
-- [ ] Expand the catalog with footprint size and rewards. **I propose placeholders** for the sizes
-      `locations.md` does not give (Vein of Ore, Dark Cathedral) and for every reward, log each as a
-      placeholder, and list them in this plan for you to overrule
-- [ ] Automation tests via `AutomationTestToolset`: layout is deterministic from
-      `(RunSeed, StratumIndex, MapSize)`; Small must fit 3 locations + 1 entrance; no overlap with core
-      or each other; entrances on the perimeter, spread across N/E/S/W
-- [ ] Stamp stratum 1 at Start Game: `Cells[footprint] = 3` (new code beside 0 wall / 1 dug / 2 core)
-- [ ] Dig contact → `OnLocationRevealed` → marker swap. Reveal touches only the footprint's own cells;
-      it must not write `RevealRadius` or re-implement `UpdateMapTableReveal`
-- [ ] Placeholder markers are fine; a failed asset find logs an `Error`, never a silent cube
-- [ ] Snapshot `StampedLocations` and `UnlockedStrata`. `Cells` stays a single
-      `GridSize * GridSize` layer this slice; per-stratum cells are a later version bump
+Built 23 Dec 2026, stratum 1 only. Differs from the first draft of this phase in three ways: places live in
+their own `Locations` list instead of a `Cells` code of 3 (every reader of `Cells` takes non-zero as open floor);
+the catalog is a C++ table, not a DataTable, until rewards exist; the snapshot version did not change, so saves
+from before still load, with no places in them.
+
+- [x] `Public/Map/DungeonMapSettings.h` (catalog, counts, distances), `DungeonMapTypes.h`, `DungeonMapLibrary`
+      (`GenerateLocations`, `OpenTouchedLocations`, `GetLocationCells`)
+- [x] Counts 3 / 5 / 8 with 1 / 1 / 2 waterfalls. **Placeholder sizes:** Vein of Ore 2x2, Dark Cathedral 3x5
+- [x] `RollLocations` in `InitGrid`; `OpenLocations` at the top of `Rebuild` catches every way of digging, opens
+      the whole footprint and shows "FOUND: ..."
+- [x] `DressPlaces` and one `Dress...` function per place furnish them from the owned packs (approved art, matches `L_ItemsGallery` 61-66; Vein of Ore is still the first pass)
+- [x] Saved in `FDungeonSnapshot.Locations`. `dc.locations` lists them; `dc.debug.grid` draws hidden ones orange
+- [x] Tests: `tmp/test-location-layouts.py` (900 rolls), `tmp/test-locations.py`; `tmp/show-places.py` for a look
+- [x] Waterfall is a real fall: rocks and a recolored stream mesh (`WetFalls`), pool water in `WetPool`
+- [ ] What each place does: clearing the lake, working the vein, looting the camp ([locations.md](../Design/Map/locations.md))
+- [ ] Decide whether store items may be placed inside a found place
 - [ ] **Fog tell:** a subtle hint beside an unrevealed footprint, so digging has a direction. Written
       as a faint value into the Phase 2b fog mask; it must not reveal the footprint's own cells or
       touch `RevealRadius`
 - [ ] Core level 4 unlocks stratum 2, level 7 stratum 3, **level 10 stratum 4**, `Interior` locations
       only. Generator written and tested but **not wired** until core levels exist
-- [ ] PIE: Medium shows the expected count; digging into a footprint reveals it; fog hid it until contact
+- [x] PIE: Medium shows the expected count; digging into a footprint reveals it; fog hid it until contact
 
 ## Phase 4 — Store Entrance module
 
@@ -240,10 +234,17 @@ supersample 2x or 4x per cell.
 - [x] Placement: `CanPlaceAt` allows it only on a `BreachCells` square, tunnels included, and refuses it
       everywhere else. `PlaceEntrance` handles the buy
 - [x] Fit: `RebuildEntrances` draws it one cell wide and tall on the line between the dungeon floor and the
-      mountain, as two doors back to back because the model's back is bare. They are plain mesh components,
+      mountain, as two frames back to back because the model's back is bare. They are plain mesh components,
       not instances (the model's glTF material can't be instanced), rebuilt from `Placed`, so saves need
       nothing extra. Test: `tmp/test-entrance.py`
-- [ ] Open door / no module = invaders can enter; closed door = that entrance sealed
+- [x] Door (23 Dec 2026): click an Entrance to swing it open or closed (`ClickEntrance`, `ToggleEntranceAt`,
+      `HangEntranceDoors`, `SwingEntranceDoors`). New ones start closed. The model is now a frame (`Entrance`)
+      and a door (`Entrance_Door`), split in Blender by `tmp/build-entrance-door.py`. Tests:
+      `tmp/test-entrance-door.py`, `tmp/click-entrance.py`, `tmp/watch-door-swing.py`
+- [x] Lanterns (23 Dec 2026): the glass is its own slot on `Entrance` using the wall lamp's `M_LanternWall`, and
+      `HangEntranceDoors` puts a point light at each of the four lanterns.
+      `TintEntranceLamps` gives them a softer version of the theme's lamp color. Test: `tmp/test-entrance-themes.py`
+- [ ] Invaders use `IsBreachOpen`: open door / no module = they can enter; closed door = sealed
 - [ ] Distinguish from the interior Door / archway theme shells
 - [ ] PIE: seal a breach, confirm the stub reports the path closed; reopen and confirm it returns
 

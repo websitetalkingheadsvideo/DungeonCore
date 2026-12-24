@@ -112,6 +112,13 @@ int32 IDungeonDebugTarget::DebugClear_Implementation(int32 X, int32 Y, int32 Rad
 	return 0;
 }
 
+TArray<FDungeonLocation> IDungeonDebugTarget::DebugGetLocations_Implementation()
+{
+	UE_LOG(LogDungeonDebug, Warning, TEXT("DebugGetLocations is not implemented on the dungeon grid."));
+
+	return TArray<FDungeonLocation>();
+}
+
 void IDungeonDebugTarget::DebugGetGridState_Implementation(
 	TArray<int32>& OutCells,
 	TArray<bool>& OutMountain,

@@ -1,0 +1,340 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#include "Map/DungeonMapLibrary.h"
+
+#include "DungeonCore.h"
+#include "Map/DungeonMapSettings.h"
+#include "Math/RandomStream.h"
+#include "Templates/TypeHash.h"
+
+namespace DungeonMapPrivate
+{
+	/** Separates the hidden places from anything else later drawn from the run seed. */
+	constexpr uint32 LocationSalt = 0x10CA7105u;
+
+	/** The four ways out of the mountain, as the step from the inside square to the outside one. */
+	const FIntPoint Sides[] = { FIntPoint(0, -1), FIntPoint(1, 0), FIntPoint(0, 1), FIntPoint(-1, 0) };
+
+	FIntRect ToRect(const FDungeonLocation& Location)
+	{
+		return FIntRect(Location.X, Location.Y, Location.X + Location.SizeX, Location.Y + Location.SizeY);
+	}
+
+	struct FMapView
+	{
+		const int32 Side;
+		const TArray<bool>& Mountain;
+
+		bool IsRockToDig(const int32 X, const int32 Y) const
+		{
+			return X > 0 && Y > 0 && X < Side - 1 && Y < Side - 1 && !Mountain[Y * Side + X];
+		}
+
+		bool IsAllRockToDig(const FIntRect& Rect) const
+		{
+			for (int32 Y = Rect.Min.Y; Y < Rect.Max.Y; ++Y)
+			{
+				for (int32 X = Rect.Min.X; X < Rect.Max.X; ++X)
+				{
+					if (!IsRockToDig(X, Y))
+					{
+						return false;
+					}
+				}
+			}
+
+			return true;
+		}
+
+		/** Distance on the longer axis from the core square to the nearest square of Rect. */
+		int32 DistanceToCore(const FIntRect& Rect) const
+		{
+			const int32 Core = Side / 2;
+			const int32 DistanceX = FMath::Max3(Rect.Min.X - Core, Core - (Rect.Max.X - 1), 0);
+			const int32 DistanceY = FMath::Max3(Rect.Min.Y - Core, Core - (Rect.Max.Y - 1), 0);
+
+			return FMath::Max(DistanceX, DistanceY);
+		}
+	};
+
+	bool IsClearOfOthers(const FIntRect& Rect, const TArray<FDungeonLocation>& Placed)
+	{
+		FIntRect Padded = Rect;
+		Padded.InflateRect(DungeonMapSettings::Padding);
+
+		return !Placed.ContainsByPredicate([&Padded](const FDungeonLocation& Other)
+		{
+			return Padded.Intersect(ToRect(Other));
+		});
+	}
+
+	/** Interior places keep Padding squares of rock from the edge too, so finding one never opens the mountain. */
+	void FindInteriorSpots(const FMapView& Map, const FIntPoint Size, const TArray<FDungeonLocation>& Placed, TArray<FIntRect>& OutSpots)
+	{
+		for (int32 Y = 1; Y + Size.Y < Map.Side; ++Y)
+		{
+			for (int32 X = 1; X + Size.X < Map.Side; ++X)
+			{
+				const FIntRect Rect(X, Y, X + Size.X, Y + Size.Y);
+				FIntRect Padded = Rect;
+				Padded.InflateRect(DungeonMapSettings::Padding);
+
+				if (Map.DistanceToCore(Rect) >= DungeonMapSettings::MinInteriorDistance
+					&& Map.IsAllRockToDig(Padded)
+					&& IsClearOfOthers(Rect, Placed))
+				{
+					OutSpots.Add(Rect);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Spots on one side of the mountain where only the outermost square meets the edge, so finding
+	 * the place opens exactly one way in.
+	 */
+	void FindEntranceSpots(
+		const FMapView& Map,
+		const FIntPoint Outward,
+		const FDungeonLocationDefinition& Definition,
+		const TArray<FDungeonLocation>& Placed,
+		TArray<FIntRect>& OutSpots
+	)
+	{
+		const FIntPoint Along(FMath::Abs(Outward.Y), FMath::Abs(Outward.X));
+
+		for (int32 Cell = 0; Cell < Map.Mountain.Num(); ++Cell)
+		{
+			const FIntPoint Outer(Cell % Map.Side, Cell / Map.Side);
+			const FIntPoint Inner = Outer - Outward * (Definition.SizeInward - 1);
+			const FIntRect Rect(Outer.ComponentMin(Inner), Outer.ComponentMax(Inner) + FIntPoint(1, 1));
+
+			if (!Map.IsAllRockToDig(Rect) || Map.IsRockToDig(Outer.X + Outward.X, Outer.Y + Outward.Y))
+			{
+				continue;
+			}
+
+			// The edge must run straight past the outer square, or a corner would open a second way in.
+			const bool bFlatEdge = Map.IsRockToDig(Outer.X + Along.X, Outer.Y + Along.Y)
+				&& Map.IsRockToDig(Outer.X - Along.X, Outer.Y - Along.Y);
+
+			if (bFlatEdge
+				&& Map.DistanceToCore(FIntRect(Outer, Outer + FIntPoint(1, 1))) >= DungeonMapSettings::MinEntranceDistance
+				&& IsClearOfOthers(Rect, Placed))
+			{
+				OutSpots.Add(Rect);
+			}
+		}
+	}
+
+	template <typename ElementType>
+	void Shuffle(TArray<ElementType>& Items, FRandomStream& Stream)
+	{
+		for (int32 Index = Items.Num() - 1; Index > 0; --Index)
+		{
+			Items.Swap(Index, Stream.RandRange(0, Index));
+		}
+	}
+
+	void Place(const FDungeonLocationDefinition& Definition, const TArray<FIntRect>& Spots, FRandomStream& Stream, TArray<FDungeonLocation>& Placed)
+	{
+		const FIntRect& Rect = Spots[Stream.RandRange(0, Spots.Num() - 1)];
+
+		FDungeonLocation& Location = Placed.AddDefaulted_GetRef();
+		Location.Type = Definition.Type;
+		Location.Name = Definition.Name;
+		Location.X = Rect.Min.X;
+		Location.Y = Rect.Min.Y;
+		Location.SizeX = Rect.Width();
+		Location.SizeY = Rect.Height();
+	}
+
+	void PlaceEntrances(const FMapView& Map, const int32 Count, FRandomStream& Stream, TArray<FDungeonLocation>& Placed)
+	{
+		TArray<const FDungeonLocationDefinition*> Definitions;
+		for (const FDungeonLocationDefinition& Definition : DungeonMapSettings::Catalog)
+		{
+			if (Definition.bEntrance)
+			{
+				Definitions.Add(&Definition);
+			}
+		}
+
+		TArray<FIntPoint> Outwards(Sides, UE_ARRAY_COUNT(Sides));
+		Shuffle(Outwards, Stream);
+
+		// One per side, so two entrances never share one.
+		for (const FIntPoint& Outward : Outwards)
+		{
+			if (Placed.Num() == Count)
+			{
+				return;
+			}
+
+			const FDungeonLocationDefinition& Definition = *Definitions[Stream.RandRange(0, Definitions.Num() - 1)];
+			TArray<FIntRect> Spots;
+			FindEntranceSpots(Map, Outward, Definition, Placed, Spots);
+
+			if (Spots.Num() > 0)
+			{
+				Place(Definition, Spots, Stream, Placed);
+			}
+		}
+	}
+
+	void PlaceInteriors(const FMapView& Map, const int32 Count, FRandomStream& Stream, TArray<FDungeonLocation>& Placed)
+	{
+		TArray<const FDungeonLocationDefinition*> Shuffled;
+		for (const FDungeonLocationDefinition& Definition : DungeonMapSettings::Catalog)
+		{
+			if (!Definition.bEntrance)
+			{
+				Shuffled.Add(&Definition);
+			}
+		}
+
+		Shuffle(Shuffled, Stream);
+
+		// Places the player can't tell apart by name (the two lakes) only share a run when nothing else is left.
+		TArray<const FDungeonLocationDefinition*> Definitions;
+		TArray<const FDungeonLocationDefinition*> Repeats;
+		for (const FDungeonLocationDefinition* Definition : Shuffled)
+		{
+			const bool bRepeat = Definitions.ContainsByPredicate([Definition](const FDungeonLocationDefinition* Other)
+			{
+				return FCString::Strcmp(Other->Name, Definition->Name) == 0;
+			});
+
+			(bRepeat ? Repeats : Definitions).Add(Definition);
+		}
+
+		Definitions.Append(Repeats);
+
+		for (const FDungeonLocationDefinition* Definition : Definitions)
+		{
+			if (Placed.Num() == Count)
+			{
+				return;
+			}
+
+			FIntPoint Size(Definition->SizeAlong, Definition->SizeInward);
+			if (Stream.RandRange(0, 1) == 1)
+			{
+				Swap(Size.X, Size.Y);
+			}
+
+			TArray<FIntRect> Spots;
+			FindInteriorSpots(Map, Size, Placed, Spots);
+
+			if (Spots.Num() > 0)
+			{
+				Place(*Definition, Spots, Stream, Placed);
+			}
+		}
+	}
+}
+
+TArray<FDungeonLocation> UDungeonMapLibrary::GenerateLocations(
+	const int32 RunSeed,
+	const EDungeonMapSize MapSize,
+	const int32 GridSide,
+	const TArray<bool>& Mountain
+)
+{
+	TArray<FDungeonLocation> Placed;
+
+	if (GridSide <= 0 || Mountain.Num() != GridSide * GridSide)
+	{
+		UE_LOG(LogDungeonCore, Error, TEXT("Hidden places not generated: mountain has %d squares, expected a %dx%d grid"),
+			Mountain.Num(), GridSide, GridSide);
+
+		return Placed;
+	}
+
+	const DungeonMapPrivate::FMapView Map{ GridSide, Mountain };
+	FRandomStream Stream(static_cast<int32>(HashCombine(static_cast<uint32>(RunSeed), DungeonMapPrivate::LocationSalt)));
+
+	const int32 Wanted = DungeonMapSettings::GetLocationCount(MapSize);
+
+	DungeonMapPrivate::PlaceEntrances(Map, DungeonMapSettings::GetEntranceCount(MapSize), Stream, Placed);
+	DungeonMapPrivate::PlaceInteriors(Map, Wanted, Stream, Placed);
+
+	if (Placed.Num() < Wanted)
+	{
+		UE_LOG(LogDungeonCore, Error, TEXT("Only %d of %d hidden places fit (seed %d, side %d)"),
+			Placed.Num(), Wanted, RunSeed, GridSide);
+	}
+
+	return Placed;
+}
+
+TArray<FDungeonLocation> UDungeonMapLibrary::OpenTouchedLocations(
+	TArray<FDungeonLocation>& Locations,
+	TArray<int32>& Cells,
+	const int32 GridSide
+)
+{
+	TArray<FDungeonLocation> Found;
+
+	if (GridSide <= 0 || Cells.Num() != GridSide * GridSide)
+	{
+		return Found;
+	}
+
+	const auto IsOpen = [&Cells, GridSide](const int32 X, const int32 Y)
+	{
+		return X >= 0 && Y >= 0 && X < GridSide && Y < GridSide && Cells[Y * GridSide + X] != 0;
+	};
+
+	for (FDungeonLocation& Location : Locations)
+	{
+		if (Location.bRevealed)
+		{
+			continue;
+		}
+
+		const TArray<int32> Footprint = GetLocationCells(Location, GridSide);
+
+		// Diagonal contact does not count: nothing can walk through a corner.
+		const bool bTouched = Footprint.ContainsByPredicate([&IsOpen, GridSide](const int32 Cell)
+		{
+			const int32 X = Cell % GridSide;
+			const int32 Y = Cell / GridSide;
+
+			return IsOpen(X, Y) || IsOpen(X - 1, Y) || IsOpen(X + 1, Y) || IsOpen(X, Y - 1) || IsOpen(X, Y + 1);
+		});
+
+		if (!bTouched)
+		{
+			continue;
+		}
+
+		for (const int32 Cell : Footprint)
+		{
+			Cells[Cell] = 1;
+		}
+
+		Location.bRevealed = true;
+		Found.Add(Location);
+
+		UE_LOG(LogDungeonCore, Log, TEXT("Hidden place found: %s at %d %d (%dx%d)"),
+			*Location.Name, Location.X, Location.Y, Location.SizeX, Location.SizeY);
+	}
+
+	return Found;
+}
+
+TArray<int32> UDungeonMapLibrary::GetLocationCells(const FDungeonLocation& Location, const int32 GridSide)
+{
+	TArray<int32> Cells;
+
+	for (int32 Y = FMath::Max(Location.Y, 0); Y < FMath::Min(Location.Y + Location.SizeY, GridSide); ++Y)
+	{
+		for (int32 X = FMath::Max(Location.X, 0); X < FMath::Min(Location.X + Location.SizeX, GridSide); ++X)
+		{
+			Cells.Add(Y * GridSide + X);
+		}
+	}
+
+	return Cells;
+}

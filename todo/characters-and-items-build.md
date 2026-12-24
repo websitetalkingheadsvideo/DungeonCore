@@ -48,21 +48,21 @@
 - [x] 58- Scrying Lens
 - [x] 59- Decoy Core
 - [x] 60- Mimic
-- [ ] 61- Alien egg clutch — Environments/Alien_Cave_Biome (SM_egg)
-- [ ] 62- Biomass creep tile — Environments/Alien_Cave_Biome (SM_alien_organism_*, MI_Alien_biomass_*)
-- [ ] 63- Bandit camp dressing — Environments/Cave_Camp (tents, bed, tables, crates, P_Fire)
-- [ ] 64- Waterfall — Environments/Cave_Camp (NS_water_fall) · alt SoulCave waterfall meshes
-- [ ] 65- Cathedral interior — Environments/GothicCathedral · alt AncientCrypt modular walls
-- [ ] 66- Lake + island — Environments/Cave_Camp + Modular_Sewer_Kit + Underwater_Shipwreck (BP_water / SM_water_plane)
-- [ ] 67- Raw mana stone — Environments/Crystal_Cave (SM_CrystalCluster_*)
-- [ ] 68- Strange relic — Environments/GothicCathedral (SM_Altar_A) · alt AncientCrypt SM_RitualStoneTable / FantasyDungeon SM_Chest
-- [ ] 69- Great bones — Environments/AncientCrypt (SM_Bone_01/02, SM_Skull)
-- [ ] 70- Sealed door — Environments/GothicCathedral (SM_Entrance_Door) · alt AncientCrypt SM_Gate_01
-- [ ] 71- Rubble pile — Environments/SoulCave (SM_Cave_Brick_Pile02, SM_RockPile) · alt Scene_OldMine debris
+- [x] 61- Alien egg clutch — Environments/Alien_Cave_Biome (SM_egg)
+- [x] 62- Biomass creep tile — Environments/Alien_Cave_Biome (SM_alien_organism_*, MI_Alien_biomass_*)
+- [x] 63- Bandit camp dressing — Environments/Cave_Camp (tents, bed, tables, crates, P_Fire)
+- [x] 64- Waterfall — Environments/Cave_Camp (NS_water_fall) · alt SoulCave waterfall meshes
+- [x] 65- Cathedral interior — Environments/GothicCathedral · alt AncientCrypt modular walls
+- [x] 66- Lake + island — Environments/Cave_Camp + Modular_Sewer_Kit + Underwater_Shipwreck (BP_water / SM_water_plane)
+- [x] 67- Raw mana stone — Environments/Crystal_Cave (SM_CrystalCluster_*)
+- [x] 68- Strange relic — Environments/GothicCathedral (SM_Altar_A) · alt AncientCrypt SM_RitualStoneTable / FantasyDungeon SM_Chest · **built with SM_RitualStoneTable**
+- [x] 69- Great bones — Environments/AncientCrypt (SM_Bone_01/02, SM_Skull)
+- [x] 70- Sealed door — Environments/GothicCathedral (SM_Entrance_Door) · alt AncientCrypt SM_Gate_01 · **built with Mayan_Cave SM_Door_01**
+- [x] 71- Rubble pile — Environments/SoulCave (SM_Cave_Brick_Pile02, SM_RockPile) · alt Scene_OldMine debris
 - [ ] 72- Bat roost dressing — no Environments match (Niagara / new prop)
 - [ ] 73- Rat nest — no Environments match (Niagara / new prop)
 - [ ] 74- Mine rails + cart — Environments/Scene_OldMine (Ind_Min_Rail_*, Ind_Min_Cart_*)
-- [ ] 75- Spring basin — Environments/Modular_Sewer_Kit (SM_water_stream_*) · alt Cave_Camp BP_water
+- [x] 75- Spring basin — Environments/Modular_Sewer_Kit (SM_water_stream_*) · alt Cave_Camp BP_water · **built with Cave_Camp water**
 
 ## Review
 

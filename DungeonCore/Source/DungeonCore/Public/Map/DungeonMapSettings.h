@@ -1,0 +1,56 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Map/DungeonMapTypes.h"
+#include "Run/DungeonRunSettings.h"
+
+/** One catalog row. Sizes are in squares; an entrance runs inward from the edge by SizeInward. */
+struct FDungeonLocationDefinition
+{
+	EDungeonLocationType Type;
+
+	const TCHAR* Name;
+
+	int32 SizeAlong;
+
+	int32 SizeInward;
+
+	bool bEntrance;
+};
+
+/** Every tunable number behind the hidden places, in one spot. */
+namespace DungeonMapSettings
+{
+	/** Vein of Ore and Dark Cathedral sizes are placeholders: locations.md does not give them. */
+	constexpr FDungeonLocationDefinition Catalog[] = {
+		{ EDungeonLocationType::WaterfallEntrance, TEXT("Waterfall Entrance"), 1, 2, true },
+		{ EDungeonLocationType::UndergroundLake, TEXT("Underground Lake"), 3, 3, false },
+		{ EDungeonLocationType::UndergroundLakeIsland, TEXT("Underground Lake"), 3, 3, false },
+		{ EDungeonLocationType::VeinOfOre, TEXT("Vein of Ore"), 2, 2, false },
+		{ EDungeonLocationType::DarkCathedral, TEXT("Dark Cathedral"), 3, 5, false },
+		{ EDungeonLocationType::BanditCamp, TEXT("Bandit Camp"), 3, 3, false },
+		{ EDungeonLocationType::InfestedCave, TEXT("Infested Cave"), 3, 3, false }
+	};
+
+	/** Squares of plain rock kept around every place, so no two open into each other. */
+	constexpr int32 Padding = 1;
+
+	/** Nearest a place may come to the core square, in squares on the longer axis. */
+	constexpr int32 MinInteriorDistance = 5;
+
+	constexpr int32 MinEntranceDistance = 8;
+
+	/** Places per run, entrances included. */
+	constexpr int32 GetLocationCount(const EDungeonMapSize Size)
+	{
+		return Size == EDungeonMapSize::Small ? 3 : (Size == EDungeonMapSize::Large ? 8 : 5);
+	}
+
+	/** Pinned to the low end of the design's 1 / 1-2 / 2-3 for the first version. */
+	constexpr int32 GetEntranceCount(const EDungeonMapSize Size)
+	{
+		return Size == EDungeonMapSize::Large ? 2 : 1;
+	}
+}

@@ -1,0 +1,62 @@
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "DungeonMapTypes.generated.h"
+
+/** The places a run can hide in the rock. Concepts: Design/Map/locations.md. */
+UENUM(BlueprintType)
+enum class EDungeonLocationType : uint8
+{
+	UndergroundLake UMETA(DisplayName = "Underground Lake"),
+
+	/** The lake with an island in the middle, and something living on it. */
+	UndergroundLakeIsland UMETA(DisplayName = "Underground Lake (island)"),
+
+	VeinOfOre UMETA(DisplayName = "Vein of Ore"),
+
+	DarkCathedral UMETA(DisplayName = "Dark Cathedral"),
+
+	BanditCamp UMETA(DisplayName = "Bandit Camp"),
+
+	InfestedCave UMETA(DisplayName = "Infested Cave"),
+
+	/** The only one on the mountain's edge: a way in from outside once it is found. */
+	WaterfallEntrance UMETA(DisplayName = "Waterfall Entrance")
+};
+
+/**
+ * One place, hidden or found.
+ *
+ * Its squares stay ordinary rock in BP_DungeonGrid.Cells until it is found, because every reader of
+ * Cells treats any non-zero value as open floor. This list is the only record that they are special.
+ */
+USTRUCT(BlueprintType)
+struct FDungeonLocation
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadWrite)
+	EDungeonLocationType Type = EDungeonLocationType::UndergroundLake;
+
+	/** What the player is told when it is found. */
+	UPROPERTY(BlueprintReadWrite)
+	FString Name;
+
+	/** Lowest square of the footprint on each axis. */
+	UPROPERTY(BlueprintReadWrite)
+	int32 X = 0;
+
+	UPROPERTY(BlueprintReadWrite)
+	int32 Y = 0;
+
+	UPROPERTY(BlueprintReadWrite)
+	int32 SizeX = 0;
+
+	UPROPERTY(BlueprintReadWrite)
+	int32 SizeY = 0;
+
+	UPROPERTY(BlueprintReadWrite)
+	bool bRevealed = false;
+};

@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Map/DungeonMapTypes.h"
 #include "Run/DungeonRunDifficulty.h"
 #include "Run/DungeonRunSettings.h"
 #include "DungeonSnapshot.generated.h"
@@ -97,6 +98,13 @@ struct FDungeonSnapshot
      */
     UPROPERTY(BlueprintReadWrite)
     int32 RunSeed = 0;
+
+    /**
+     * Every hidden place in the run, found or not. Saves made before places existed load with none,
+     * which is right for them: their rock was dug without any. Added without a version bump for that reason.
+     */
+    UPROPERTY(BlueprintReadWrite)
+    TArray<FDungeonLocation> Locations;
 
     UPROPERTY(BlueprintReadWrite)
     int32 RevealRadius = 0;

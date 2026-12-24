@@ -96,6 +96,9 @@ private:
 	/** dc.clear [items|monsters|all] [level | x y] [radius] - removes placed items and monsters. */
 	void HandleClear(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
 
+	/** dc.locations - lists the hidden places and where they are. */
+	void HandleLocations(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
+
 	/** dc.debug.grid [0|1] - toggles the cell-state overlay. */
 	void HandleDebugGrid(const TArray<FString>& Args, UWorld* World, FOutputDevice& Ar);
 
