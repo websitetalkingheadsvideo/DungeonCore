@@ -338,3 +338,103 @@ TArray<int32> UDungeonMapLibrary::GetLocationCells(const FDungeonLocation& Locat
 
 	return Cells;
 }
+
+namespace DungeonMapPrivate
+{
+	int32 CountWorkers(const FDungeonLocation& Location, const TArray<int32>& WorkerCells, const int32 GridSide)
+	{
+		const TArray<int32> Footprint = UDungeonMapLibrary::GetLocationCells(Location, GridSide);
+		int32 Count = 0;
+
+		for (const int32 Cell : WorkerCells)
+		{
+			Count += Footprint.Contains(Cell) ? 1 : 0;
+		}
+
+		return FMath::Min(Count, DungeonMapSettings::MaxLakeWorkers);
+	}
+}
+
+bool UDungeonMapLibrary::NeedsClearing(const FDungeonLocation& Location)
+{
+	if (Location.bCleared)
+	{
+		return false;
+	}
+
+	switch (Location.Type)
+	{
+	case EDungeonLocationType::UndergroundLake:
+	case EDungeonLocationType::UndergroundLakeIsland:
+	case EDungeonLocationType::BanditCamp:
+	case EDungeonLocationType::InfestedCave:
+		return true;
+	default:
+		return false;
+	}
+}
+
+bool UDungeonMapLibrary::CanWorkersClear(const FDungeonLocation& Location)
+{
+	const bool bLake = Location.Type == EDungeonLocationType::UndergroundLake
+		|| Location.Type == EDungeonLocationType::UndergroundLakeIsland;
+
+	return bLake && Location.bRevealed && !Location.bCleared;
+}
+
+bool UDungeonMapLibrary::IsWorkCell(const TArray<FDungeonLocation>& Locations, const int32 Cell, const int32 GridSide)
+{
+	return Locations.ContainsByPredicate([Cell, GridSide](const FDungeonLocation& Location)
+	{
+		return CanWorkersClear(Location) && GetLocationCells(Location, GridSide).Contains(Cell);
+	});
+}
+
+FString UDungeonMapLibrary::GetClearingText(const FDungeonLocation& Location, const TArray<int32>& WorkerCells, const int32 GridSide)
+{
+	const int32 Workers = DungeonMapPrivate::CountWorkers(Location, WorkerCells, GridSide);
+	const int32 Percent = FMath::Clamp(FMath::FloorToInt32(100.0f * Location.WorkDone / DungeonMapSettings::LakeWorkSeconds), 0, 99);
+
+	if (Workers > 0)
+	{
+		return FString::Printf(TEXT("Clearing %d%%  (%d of %d workers)"), Percent, Workers, DungeonMapSettings::MaxLakeWorkers);
+	}
+
+	return Percent > 0
+		? FString::Printf(TEXT("%d%% cleared - needs workers"), Percent)
+		: FString::Printf(TEXT("Send up to %d workers to clear"), DungeonMapSettings::MaxLakeWorkers);
+}
+
+TArray<FDungeonLocation> UDungeonMapLibrary::AdvanceClearing(
+	TArray<FDungeonLocation>& Locations,
+	const TArray<int32>& WorkerCells,
+	const int32 GridSide,
+	const float Seconds
+)
+{
+	TArray<FDungeonLocation> Finished;
+
+	if (GridSide <= 0 || Seconds <= 0.0f || WorkerCells.IsEmpty())
+	{
+		return Finished;
+	}
+
+	for (FDungeonLocation& Location : Locations)
+	{
+		if (!CanWorkersClear(Location))
+		{
+			continue;
+		}
+
+		Location.WorkDone += Seconds * DungeonMapPrivate::CountWorkers(Location, WorkerCells, GridSide);
+
+		if (Location.WorkDone >= DungeonMapSettings::LakeWorkSeconds)
+		{
+			Location.bCleared = true;
+			Finished.Add(Location);
+			UE_LOG(LogDungeonCore, Log, TEXT("%s at %d,%d cleared"), *Location.Name, Location.X, Location.Y);
+		}
+	}
+
+	return Finished;
+}

@@ -39,4 +39,27 @@ public:
 	/** Squares of a place's footprint, as Y * GridSide + X. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static TArray<int32> GetLocationCells(const FDungeonLocation& Location, int32 GridSide);
+
+	/** True while a place must still be cleared before anything can be built in it. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static bool NeedsClearing(const FDungeonLocation& Location);
+
+	/** True when workers can clear this place by working in it. Only the lakes, so far. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static bool CanWorkersClear(const FDungeonLocation& Location);
+
+	/** True when Cell is inside a found place that workers are able to clear, so a worker there has a job. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static bool IsWorkCell(const TArray<FDungeonLocation>& Locations, int32 Cell, int32 GridSide);
+
+	/** What to show over a place being cleared: who it still needs, or how far along it is. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static FString GetClearingText(const FDungeonLocation& Location, const TArray<int32>& WorkerCells, int32 GridSide);
+
+	/**
+	 * Puts Seconds of work into every place that has workers standing in it. WorkerCells is one
+	 * entry per worker that has stopped walking. Returns the places finished by this call.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
+	static TArray<FDungeonLocation> AdvanceClearing(UPARAM(ref) TArray<FDungeonLocation>& Locations, const TArray<int32>& WorkerCells, int32 GridSide, float Seconds);
 };

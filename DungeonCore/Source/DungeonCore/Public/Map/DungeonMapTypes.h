@@ -59,4 +59,12 @@ struct FDungeonLocation
 
 	UPROPERTY(BlueprintReadWrite)
 	bool bRevealed = false;
+
+	/** Dealt with for good. Its dressing goes and it becomes an ordinary room. */
+	UPROPERTY(BlueprintReadWrite)
+	bool bCleared = false;
+
+	/** Worker-seconds already put into clearing it. Kept when the workers leave. */
+	UPROPERTY(BlueprintReadWrite)
+	float WorkDone = 0.0f;
 };

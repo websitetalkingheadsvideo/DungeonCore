@@ -42,6 +42,12 @@ namespace DungeonMapSettings
 
 	constexpr int32 MinEntranceDistance = 8;
 
+	/** Workers that count toward clearing a lake at once; any more just stand there. */
+	constexpr int32 MaxLakeWorkers = 2;
+
+	/** Total work in a lake, in worker-seconds: 20 minutes for one worker, 10 for two. */
+	constexpr float LakeWorkSeconds = 20.0f * 60.0f;
+
 	/** Places per run, entrances included. */
 	constexpr int32 GetLocationCount(const EDungeonMapSize Size)
 	{

@@ -214,12 +214,27 @@ from before still load, with no places in them.
 - [x] Counts 3 / 5 / 8 with 1 / 1 / 2 waterfalls. **Placeholder sizes:** Vein of Ore 2x2, Dark Cathedral 3x5
 - [x] `RollLocations` in `InitGrid`; `OpenLocations` at the top of `Rebuild` catches every way of digging, opens
       the whole footprint and shows "FOUND: ..."
-- [x] `DressPlaces` and one `Dress...` function per place furnish them from the owned packs (approved art, matches `L_ItemsGallery` 61-66; Vein of Ore is still the first pass)
+- [x] `DressPlaces` and one `Dress...` function per place furnish them from the owned packs (approved art, matches `L_ItemsGallery` 61-66; Vein of Ore uses the blue mana stone look, `BlueCrystal`)
 - [x] Saved in `FDungeonSnapshot.Locations`. `dc.locations` lists them; `dc.debug.grid` draws hidden ones orange
 - [x] Tests: `tmp/test-location-layouts.py` (900 rolls), `tmp/test-locations.py`; `tmp/show-places.py` for a look
 - [x] Waterfall is a real fall: rocks and a recolored stream mesh (`WetFalls`), pool water in `WetPool`
-- [ ] What each place does: clearing the lake, working the vein, looting the camp ([locations.md](../Design/Map/locations.md))
-- [ ] Decide whether store items may be placed inside a found place
+- [x] **Lake clearing** (24 Dec 2026): workers standing in a lake clear it, at most 2 counting. 20 minutes of work in total
+      (one worker 20, two 10), kept if they leave and saved in `FDungeonLocation.WorkDone` / `bCleared`. Rules in
+      `DungeonMapLibrary` (`AdvanceClearing`), numbers in `DungeonMapSettings.h`; `WorkPlaces` runs it each tick,
+      `UpdateWorkLabels` shows progress, `SendWorker` leaves working workers alone. A cleared place loses its art and is
+      a plain room. No XP yet: the game has none. Test: `tmp/test-lake-clearing.py`
+- [ ] What the other places do: working the vein, looting the camp ([locations.md](../Design/Map/locations.md))
+- [x] Store items inside a found place (Andy, 24 Dec 2026): it must be **cleared** first, the player must **control** it, and
+      nothing goes on what the place is about (crystals, altar, eggs). `CheckPlaceRules` sets `PlaceReason`, used by
+      `CanPlaceAt` and `PlaceEntrance`. Control = one of your monsters stands inside. Taken squares are read from the
+      `DressParts` bounds, so moving art moves them. The camp and the infested cave stay locked until
+      clearing exists; the vein, cathedral and waterfall have nothing to clear. Test: `tmp/test-place-rules.py`
+- [ ] **Gollum** on the island lake. Model is in `/Game/Denizen/Golumn`; he needs a walk and an attack animation.
+      Waits on the island, slips out when the lake is found, kills a worker or minion he catches alone
+      ([location-events.md](../Design/Random%20Events/location-events.md))
+  - [ ] **Sneak** (Andy, 24 Dec 2026): the player and their monsters have only a very small chance of seeing him
+        until he attacks. Proposed, not settled: 5% roll each time he passes within 2 squares of a monster; a spotted
+        Gollum shows for a few seconds, an unspotted one is almost invisible; attacking always shows him
 - [ ] **Fog tell:** a subtle hint beside an unrevealed footprint, so digging has a direction. Written
       as a faint value into the Phase 2b fog mask; it must not reveal the footprint's own cells or
       touch `RevealRadius`
