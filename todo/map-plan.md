@@ -244,7 +244,7 @@ from before still load, with no places in them.
         (he shows for 4 s and runs home), 2% chance per square of a split-second glimpse. The numbers were
         approved by Andy; they are properties on `ADungeonSneaker`
   - [ ] Nothing can fight or kill him until combat exists
-- [ ] **Infested Cave** (numbers from Andy, 24 Dec 2026). Built and tested, waiting for Andy to approve. 20 minutes of work, at most
+- [x] **Infested Cave** (numbers from Andy, 24 Dec 2026). Built, tested and approved 25 Dec. 20 minutes of work, at most
       2 workers counting. After 2 minutes of work with no guard an egg hatches and kills one worker; any minion or
       stronger standing in the cave holds that clock (`AdvanceHatching`). Clearing gives the plain room. The other
       egg events ([location-events.md](../Design/Random%20Events/location-events.md)) are not built. Test: `tmp/test-infested-cave.py`
@@ -272,7 +272,7 @@ from before still load, with no places in them.
 - [x] Lanterns (23 Dec 2026): the glass is its own slot on `Entrance` using the wall lamp's `M_LanternWall`, and
       `HangEntranceDoors` puts a point light at each of the four lanterns.
       `TintEntranceLamps` gives them a softer version of the theme's lamp color. Test: `tmp/test-entrance-themes.py`
-- [ ] **Your own monsters walk through it** (Andy, 24 Dec 2026): it only blocks the side that touches the outside, open or
+- [x] **Your own monsters walk through it** (Andy, 24 Dec 2026, approved 25 Dec): it only blocks the side that touches the outside, open or
       closed. Every other item is walked around, and a monster with no way through stays put with a NO WAY THROUGH alert
       instead of walking in place (`BfsVisit`, `NextStep`, `OrderMove`, `AutoMove`). Test: `tmp/test-walk-past-items.py`
 - [ ] Invaders use `IsBreachOpen`: open door / no module = they can enter; closed door = sealed
