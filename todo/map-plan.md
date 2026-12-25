@@ -223,18 +223,31 @@ from before still load, with no places in them.
       `DungeonMapLibrary` (`AdvanceClearing`), numbers in `DungeonMapSettings.h`; `WorkPlaces` runs it each tick,
       `UpdateWorkLabels` shows progress, `SendWorker` leaves working workers alone. A cleared place loses its art and is
       a plain room. No XP yet: the game has none. Test: `tmp/test-lake-clearing.py`
-- [ ] What the other places do: working the vein, looting the camp ([locations.md](../Design/Map/locations.md))
+- [x] **Vein of Ore** (numbers from Andy, 24 Dec 2026). Built, tested and approved. Up to 2 workers mine it, 1 mana
+      a second each, and it never runs out. Finding it raises the worker limit from 3 to 5 (`WorkerLimit`). The dig
+      discount still stops at 3 workers. No XP yet: the game has none
+- [x] **Bandit Camp** (numbers from Andy, 24 Dec 2026). Built, tested and approved. One worker loots it in 1 minute for
+      one free Loot Bait (`FreeLootBaits`, saved), then it becomes a plain room. The bandits' return waits for combat
+      Tests for both: `tmp/test-vein-camp.py`, `tmp/test-label-squares.py`. Numbers: `DungeonMapSettings.h`
 - [x] Store items inside a found place (Andy, 24 Dec 2026): it must be **cleared** first, the player must **control** it, and
       nothing goes on what the place is about (crystals, altar, eggs). `CheckPlaceRules` sets `PlaceReason`, used by
       `CanPlaceAt` and `PlaceEntrance`. Control = one of your monsters stands inside. Taken squares are read from the
-      `DressParts` bounds, so moving art moves them. The camp and the infested cave stay locked until
-      clearing exists; the vein, cathedral and waterfall have nothing to clear. Test: `tmp/test-place-rules.py`
-- [ ] **Gollum** on the island lake. Model is in `/Game/Denizen/Golumn`; he needs a walk and an attack animation.
-      Waits on the island, slips out when the lake is found, kills a worker or minion he catches alone
+      `DressParts` bounds, so moving art moves them. Lakes, camp and infested cave stay locked until their job is
+      done; the vein, cathedral and waterfall have nothing to clear. Test: `tmp/test-place-rules.py`
+- [x] **Gollum** on the island lake. Built, tested and approved 24 Dec 2026. `ADungeonSneaker`
+      (`Source/DungeonCore/*/Denizen`), driven by `HuntPlaces` on `BP_DungeonGrid`; animations in
+      `/Game/Denizen/Golumn/Motion`. Rests 60 s once the island is found, then kills a worker or minion that has no
+      other monster within 2 squares, runs home and rests 3 minutes. Clearing the lake drives him off. Saved with
+      the dungeon. Test: `tmp/test-gollum.py`
       ([location-events.md](../Design/Random%20Events/location-events.md))
-  - [ ] **Sneak** (Andy, 24 Dec 2026): the player and their monsters have only a very small chance of seeing him
-        until he attacks. Proposed, not settled: 5% roll each time he passes within 2 squares of a monster; a spotted
-        Gollum shows for a few seconds, an unspotted one is almost invisible; attacking always shows him
+  - [x] **Sneak:** hidden until he strikes. 5% chance to be noticed each time he comes within 2 squares of a monster
+        (he shows for 4 s and runs home), 2% chance per square of a split-second glimpse. The numbers were
+        approved by Andy; they are properties on `ADungeonSneaker`
+  - [ ] Nothing can fight or kill him until combat exists
+- [ ] **Infested Cave** (numbers from Andy, 24 Dec 2026). Built and tested, waiting for Andy to approve. 20 minutes of work, at most
+      2 workers counting. After 2 minutes of work with no guard an egg hatches and kills one worker; any minion or
+      stronger standing in the cave holds that clock (`AdvanceHatching`). Clearing gives the plain room. The other
+      egg events ([location-events.md](../Design/Random%20Events/location-events.md)) are not built. Test: `tmp/test-infested-cave.py`
 - [ ] **Fog tell:** a subtle hint beside an unrevealed footprint, so digging has a direction. Written
       as a faint value into the Phase 2b fog mask; it must not reveal the footprint's own cells or
       touch `RevealRadius`
@@ -259,6 +272,9 @@ from before still load, with no places in them.
 - [x] Lanterns (23 Dec 2026): the glass is its own slot on `Entrance` using the wall lamp's `M_LanternWall`, and
       `HangEntranceDoors` puts a point light at each of the four lanterns.
       `TintEntranceLamps` gives them a softer version of the theme's lamp color. Test: `tmp/test-entrance-themes.py`
+- [ ] **Your own monsters walk through it** (Andy, 24 Dec 2026): it only blocks the side that touches the outside, open or
+      closed. Every other item is walked around, and a monster with no way through stays put with a NO WAY THROUGH alert
+      instead of walking in place (`BfsVisit`, `NextStep`, `OrderMove`, `AutoMove`). Test: `tmp/test-walk-past-items.py`
 - [ ] Invaders use `IsBreachOpen`: open door / no module = they can enter; closed door = sealed
 - [ ] Distinguish from the interior Door / archway theme shells
 - [ ] PIE: seal a breach, confirm the stub reports the path closed; reopen and confirm it returns

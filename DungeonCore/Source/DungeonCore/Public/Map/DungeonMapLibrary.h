@@ -44,15 +44,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool NeedsClearing(const FDungeonLocation& Location);
 
-	/** True when workers can clear this place by working in it. Only the lakes, so far. */
+	/** True when workers can clear this place by working in it: the lakes, the infested cave, and the camp by looting it. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool CanWorkersClear(const FDungeonLocation& Location);
 
-	/** True when Cell is inside a found place that workers are able to clear, so a worker there has a job. */
+	/** True when Cell is inside a found place that workers can clear or mine, so a worker there has a job. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool IsWorkCell(const TArray<FDungeonLocation>& Locations, int32 Cell, int32 GridSide);
 
-	/** What to show over a place being cleared: who it still needs, or how far along it is. */
+	/** What to show over a place that takes workers: who it still needs, or how the work is going. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static FString GetClearingText(const FDungeonLocation& Location, const TArray<int32>& WorkerCells, int32 GridSide);
 
@@ -62,4 +62,23 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
 	static TArray<FDungeonLocation> AdvanceClearing(UPARAM(ref) TArray<FDungeonLocation>& Locations, const TArray<int32>& WorkerCells, int32 GridSide, float Seconds);
+
+	/**
+	 * Runs the eggs in every found infested cave. MonsterCells and MonsterIdx are parallel, as in
+	 * BP_DungeonGrid. Returns the index of the worker a hatchling just killed, or -1; at most one per call.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
+	static int32 AdvanceHatching(UPARAM(ref) TArray<FDungeonLocation>& Locations, const TArray<int32>& WorkerCells, const TArray<int32>& MonsterCells, const TArray<int32>& MonsterIdx, int32 GridSide, float Seconds);
+
+	/** True when this is a found vein of ore, which workers mine and never use up. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static bool CanWorkersMine(const FDungeonLocation& Location);
+
+	/** Mana per second coming from every found vein. WorkerCells is as in AdvanceClearing. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static float GetVeinIncome(const TArray<FDungeonLocation>& Locations, const TArray<int32>& WorkerCells, int32 GridSide);
+
+	/** Extra workers the player may own because of the veins found so far. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static int32 GetWorkerLimitBonus(const TArray<FDungeonLocation>& Locations);
 };

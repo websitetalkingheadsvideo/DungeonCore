@@ -341,6 +341,24 @@ TArray<int32> UDungeonMapLibrary::GetLocationCells(const FDungeonLocation& Locat
 
 namespace DungeonMapPrivate
 {
+	int32 MaxWorkers(const EDungeonLocationType Type)
+	{
+		switch (Type)
+		{
+		case EDungeonLocationType::VeinOfOre:
+			return DungeonMapSettings::MaxVeinWorkers;
+		case EDungeonLocationType::BanditCamp:
+			return DungeonMapSettings::MaxCampWorkers;
+		default:
+			return DungeonMapSettings::MaxLakeWorkers;
+		}
+	}
+
+	float WorkSeconds(const EDungeonLocationType Type)
+	{
+		return Type == EDungeonLocationType::BanditCamp ? DungeonMapSettings::CampWorkSeconds : DungeonMapSettings::LakeWorkSeconds;
+	}
+
 	int32 CountWorkers(const FDungeonLocation& Location, const TArray<int32>& WorkerCells, const int32 GridSide)
 	{
 		const TArray<int32> Footprint = UDungeonMapLibrary::GetLocationCells(Location, GridSide);
@@ -351,7 +369,7 @@ namespace DungeonMapPrivate
 			Count += Footprint.Contains(Cell) ? 1 : 0;
 		}
 
-		return FMath::Min(Count, DungeonMapSettings::MaxLakeWorkers);
+		return FMath::Min(Count, MaxWorkers(Location.Type));
 	}
 }
 
@@ -376,33 +394,156 @@ bool UDungeonMapLibrary::NeedsClearing(const FDungeonLocation& Location)
 
 bool UDungeonMapLibrary::CanWorkersClear(const FDungeonLocation& Location)
 {
-	const bool bLake = Location.Type == EDungeonLocationType::UndergroundLake
-		|| Location.Type == EDungeonLocationType::UndergroundLakeIsland;
+	const bool bHasWork = Location.Type == EDungeonLocationType::UndergroundLake
+		|| Location.Type == EDungeonLocationType::UndergroundLakeIsland
+		|| Location.Type == EDungeonLocationType::InfestedCave
+		|| Location.Type == EDungeonLocationType::BanditCamp;
 
-	return bLake && Location.bRevealed && !Location.bCleared;
+	return bHasWork && Location.bRevealed && !Location.bCleared;
 }
 
 bool UDungeonMapLibrary::IsWorkCell(const TArray<FDungeonLocation>& Locations, const int32 Cell, const int32 GridSide)
 {
 	return Locations.ContainsByPredicate([Cell, GridSide](const FDungeonLocation& Location)
 	{
-		return CanWorkersClear(Location) && GetLocationCells(Location, GridSide).Contains(Cell);
+		return (CanWorkersClear(Location) || CanWorkersMine(Location)) && GetLocationCells(Location, GridSide).Contains(Cell);
 	});
 }
 
 FString UDungeonMapLibrary::GetClearingText(const FDungeonLocation& Location, const TArray<int32>& WorkerCells, const int32 GridSide)
 {
 	const int32 Workers = DungeonMapPrivate::CountWorkers(Location, WorkerCells, GridSide);
-	const int32 Percent = FMath::Clamp(FMath::FloorToInt32(100.0f * Location.WorkDone / DungeonMapSettings::LakeWorkSeconds), 0, 99);
+	const int32 Most = DungeonMapPrivate::MaxWorkers(Location.Type);
+
+	if (CanWorkersMine(Location))
+	{
+		return Workers > 0
+			? FString::Printf(TEXT("Mining +%g mana/sec  (%d of %d workers)"), Workers * DungeonMapSettings::VeinManaPerWorker, Workers, Most)
+			: FString::Printf(TEXT("Send up to %d workers to mine"), Most);
+	}
+
+	const int32 Percent = FMath::Clamp(FMath::FloorToInt32(100.0f * Location.WorkDone / DungeonMapPrivate::WorkSeconds(Location.Type)), 0, 99);
+
+	if (Location.Type == EDungeonLocationType::BanditCamp)
+	{
+		if (Workers > 0)
+		{
+			return FString::Printf(TEXT("Looting %d%%"), Percent);
+		}
+
+		return Percent > 0
+			? FString::Printf(TEXT("%d%% looted - needs a worker"), Percent)
+			: FString(TEXT("Send a worker to loot"));
+	}
+
+	const bool bNeedsGuard = Location.Type == EDungeonLocationType::InfestedCave && !Location.bGuarded;
 
 	if (Workers > 0)
 	{
-		return FString::Printf(TEXT("Clearing %d%%  (%d of %d workers)"), Percent, Workers, DungeonMapSettings::MaxLakeWorkers);
+		return FString::Printf(TEXT("Clearing %d%%  (%d of %d workers)%s"), Percent, Workers, Most, bNeedsGuard ? TEXT("  -  NO GUARD") : TEXT(""));
+	}
+
+	if (bNeedsGuard && Percent == 0)
+	{
+		return FString::Printf(TEXT("Send up to %d workers and a guard to clear"), Most);
 	}
 
 	return Percent > 0
 		? FString::Printf(TEXT("%d%% cleared - needs workers"), Percent)
-		: FString::Printf(TEXT("Send up to %d workers to clear"), DungeonMapSettings::MaxLakeWorkers);
+		: FString::Printf(TEXT("Send up to %d workers to clear"), Most);
+}
+
+int32 UDungeonMapLibrary::AdvanceHatching(
+	TArray<FDungeonLocation>& Locations,
+	const TArray<int32>& WorkerCells,
+	const TArray<int32>& MonsterCells,
+	const TArray<int32>& MonsterIdx,
+	const int32 GridSide,
+	const float Seconds
+)
+{
+	int32 Killed = INDEX_NONE;
+
+	if (GridSide <= 0 || Seconds <= 0.0f || MonsterCells.Num() != MonsterIdx.Num())
+	{
+		return Killed;
+	}
+
+	for (FDungeonLocation& Location : Locations)
+	{
+		if (Location.Type != EDungeonLocationType::InfestedCave || !CanWorkersClear(Location))
+		{
+			continue;
+		}
+
+		const TArray<int32> Footprint = GetLocationCells(Location, GridSide);
+		int32 Worker = INDEX_NONE;
+		Location.bGuarded = false;
+
+		for (int32 Index = 0; Index < MonsterCells.Num(); ++Index)
+		{
+			if (!Footprint.Contains(MonsterCells[Index]))
+			{
+				continue;
+			}
+
+			// Four tiers to a family; the first is the worker, anything above it can stand guard.
+			if (MonsterIdx[Index] % 4 != 0)
+			{
+				Location.bGuarded = true;
+			}
+			else if (Worker == INDEX_NONE)
+			{
+				Worker = Index;
+			}
+		}
+
+		// The eggs only stir while the cave is being worked. A guard holds the clock, it does not wind it back.
+		if (Location.bGuarded || Worker == INDEX_NONE || DungeonMapPrivate::CountWorkers(Location, WorkerCells, GridSide) == 0)
+		{
+			continue;
+		}
+
+		Location.HatchTime += Seconds;
+
+		if (Location.HatchTime >= DungeonMapSettings::HatchSeconds && Killed == INDEX_NONE)
+		{
+			Location.HatchTime = 0.0f;
+			Killed = Worker;
+			UE_LOG(LogDungeonCore, Log, TEXT("An egg hatched in %s at %d,%d"), *Location.Name, Location.X, Location.Y);
+		}
+	}
+
+	return Killed;
+}
+
+bool UDungeonMapLibrary::CanWorkersMine(const FDungeonLocation& Location)
+{
+	return Location.Type == EDungeonLocationType::VeinOfOre && Location.bRevealed;
+}
+
+float UDungeonMapLibrary::GetVeinIncome(const TArray<FDungeonLocation>& Locations, const TArray<int32>& WorkerCells, const int32 GridSide)
+{
+	int32 Miners = 0;
+
+	for (const FDungeonLocation& Location : Locations)
+	{
+		Miners += CanWorkersMine(Location) ? DungeonMapPrivate::CountWorkers(Location, WorkerCells, GridSide) : 0;
+	}
+
+	return Miners * DungeonMapSettings::VeinManaPerWorker;
+}
+
+int32 UDungeonMapLibrary::GetWorkerLimitBonus(const TArray<FDungeonLocation>& Locations)
+{
+	int32 Veins = 0;
+
+	for (const FDungeonLocation& Location : Locations)
+	{
+		Veins += CanWorkersMine(Location) ? 1 : 0;
+	}
+
+	return Veins * DungeonMapSettings::VeinWorkerLimitBonus;
 }
 
 TArray<FDungeonLocation> UDungeonMapLibrary::AdvanceClearing(
@@ -428,7 +569,7 @@ TArray<FDungeonLocation> UDungeonMapLibrary::AdvanceClearing(
 
 		Location.WorkDone += Seconds * DungeonMapPrivate::CountWorkers(Location, WorkerCells, GridSide);
 
-		if (Location.WorkDone >= DungeonMapSettings::LakeWorkSeconds)
+		if (Location.WorkDone >= DungeonMapPrivate::WorkSeconds(Location.Type))
 		{
 			Location.bCleared = true;
 			Finished.Add(Location);

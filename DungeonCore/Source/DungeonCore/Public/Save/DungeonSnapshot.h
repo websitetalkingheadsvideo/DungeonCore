@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Denizen/DungeonSneakerTypes.h"
 #include "Map/DungeonMapTypes.h"
 #include "Run/DungeonRunDifficulty.h"
 #include "Run/DungeonRunSettings.h"
@@ -106,6 +107,10 @@ struct FDungeonSnapshot
     UPROPERTY(BlueprintReadWrite)
     TArray<FDungeonLocation> Locations;
 
+    /** Gollum, once his island is found. Older saves load with him inactive. No version bump, as above. */
+    UPROPERTY(BlueprintReadWrite)
+    FDungeonSneakerSave Sneaker;
+
     UPROPERTY(BlueprintReadWrite)
     int32 RevealRadius = 0;
 
@@ -181,6 +186,10 @@ struct FDungeonSnapshot
 
     UPROPERTY(BlueprintReadWrite)
     int32 MapTableCount = 0;
+
+    /** Loot Baits the player may still place for free, from looted camps. */
+    UPROPERTY(BlueprintReadWrite)
+    int32 FreeLootBaits = 0;
 
     UPROPERTY(BlueprintReadWrite)
     TArray<int32> MonsterIdx;

@@ -31,7 +31,7 @@ for kind, name, x, y, sx, sy in SPOTS:
 s = call("CaptureSnapshot"); s.set_editor_property("Locations", out); s.set_editor_property("Cells", C); s.set_editor_property("Revealed", R)
 call("ApplySnapshot", (s,)); lake, isle, camp = 0, 1, 2
 
-check("one label per lake", len(g("WorkLabels")) == 2)
+check("one label per place with work", len(g("WorkLabels")) == 3)
 work(5); check("nothing happens with no workers", L(lake).work_done == 0, text(lake))
 spawn(1, cells(lake)[0]); work(5); check("a minion does not count", L(lake).work_done == 0)
 spawn(0, cells(lake)[4]); work(5); check("one worker, 5 minutes = a quarter", near(L(lake).work_done, 300), text(lake))
@@ -44,8 +44,8 @@ snap = call("CaptureSnapshot"); call("ApplySnapshot", (snap,)); check("progress 
 check("still locked", not call("CanPlaceAt", (cells(lake)[4] % n, cells(lake)[4] // n)), g("PlaceReason"))
 before = len(g("DressParts")); work(5)
 check("cleared at 20 minutes of work", L(lake).cleared and not L(isle).cleared)
-check("the water is gone, the rest stays", 0 < len(g("DressParts")) < before and len(g("WorkLabels")) == 1, (before, len(g("DressParts"))))
+check("the water is gone, the rest stays", 0 < len(g("DressParts")) < before and len(g("WorkLabels")) == 2, (before, len(g("DressParts"))))
 check("every square takes an item", all(call("CanPlaceAt", (c % n, c // n)) for c in cells(lake)), g("PlaceReason"))
-call("SendWorkersToDig"); snap = call("CaptureSnapshot"); call("ApplySnapshot", (snap,)); check("stays cleared after a load", L(lake).cleared and len(g("WorkLabels")) == 1)
-spawn(0, cells(camp)[4]); work(30); check("workers can't clear a bandit camp", not L(camp).cleared and L(camp).work_done == 0)
+call("SendWorkersToDig"); snap = call("CaptureSnapshot"); call("ApplySnapshot", (snap,)); check("stays cleared after a load", L(lake).cleared and len(g("WorkLabels")) == 2)
+check("the camp is untouched", not L(camp).cleared and L(camp).work_done == 0)
 print("LAKETEST RESULT", "ALL PASS" if not fails else f"FAILED: {fails}")

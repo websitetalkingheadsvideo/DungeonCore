@@ -48,6 +48,20 @@ namespace DungeonMapSettings
 	/** Total work in a lake, in worker-seconds: 20 minutes for one worker, 10 for two. */
 	constexpr float LakeWorkSeconds = 20.0f * 60.0f;
 
+	/** An infested cave takes the same work as a lake. An egg hatches after this long with workers in it and no guard. */
+	constexpr float HatchSeconds = 120.0f;
+
+	/** Looting the bandit camp is a quick job for one worker. */
+	constexpr int32 MaxCampWorkers = 1;
+	constexpr float CampWorkSeconds = 60.0f;
+
+	/** Workers that can mine a vein at once, and the mana each brings in per second. A vein never runs dry. */
+	constexpr int32 MaxVeinWorkers = 2;
+	constexpr float VeinManaPerWorker = 1.0f;
+
+	/** How far each found vein raises the worker limit. */
+	constexpr int32 VeinWorkerLimitBonus = 2;
+
 	/** Places per run, entrances included. */
 	constexpr int32 GetLocationCount(const EDungeonMapSize Size)
 	{

@@ -67,4 +67,12 @@ struct FDungeonLocation
 	/** Worker-seconds already put into clearing it. Kept when the workers leave. */
 	UPROPERTY(BlueprintReadWrite)
 	float WorkDone = 0.0f;
+
+	/** Infested cave: seconds workers have spent in it with no guard since the last egg hatched. */
+	UPROPERTY(BlueprintReadWrite)
+	float HatchTime = 0.0f;
+
+	/** Infested cave: a minion or stronger is standing in it right now. Worked out each tick. */
+	UPROPERTY(BlueprintReadWrite)
+	bool bGuarded = false;
 };

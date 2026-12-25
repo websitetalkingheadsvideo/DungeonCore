@@ -53,8 +53,12 @@ for k in range(len(L)):
 fall = next(l for l in places() if l.type == FALL); door = (set(cells(fall)) & set(g("BreachCells"))).pop()
 cmd("dc.mana 100"); cmd(f"dc.place entrance {door % n} {door // n}")
 check("no Entrance until a monster holds the waterfall", g("Placed")[door] == 0)
-call("DebugSpawnMonster", (0, door % n, door // n)); cmd(f"dc.place entrance {door % n} {door // n}")
-check("an Entrance fits on the waterfall", g("Placed")[door] == 18 and not call("IsBreachOpen", (door,)))
+call("DebugSpawnMonster", (1, door % n, door // n)); s = call("CaptureSnapshot")
+for k in ("MonsterCell", "MonsterTarget", "MonsterNext"): s.set_editor_property(k, [door])  # a new monster steps out into the tunnel on some maps
+call("ApplySnapshot", (s,))
+cmd(f"dc.place entrance {door % n} {door // n}")
+check("an Entrance fits on the waterfall", g("Placed")[door] == 18 and not call("IsBreachOpen", (door,)),
+      (door % n, door // n, g("PlaceReason"), g("Placed")[door], [(c % n, c // n) for c in g("MonsterCell")]))
 check("found places are furnished", len(g("DressParts")) >= 5 * len(L))
 check("nothing moved", [f[:-1] for f in flat(places())] == [f[:-1] for f in first])
 
