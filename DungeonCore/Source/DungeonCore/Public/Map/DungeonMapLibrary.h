@@ -70,6 +70,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
 	static int32 AdvanceHatching(UPARAM(ref) TArray<FDungeonLocation>& Locations, const TArray<int32>& WorkerCells, const TArray<int32>& MonsterCells, const TArray<int32>& MonsterIdx, int32 GridSide, float Seconds);
 
+	/**
+	 * Where the fog hints at hidden places: X and Y are the square beside the place that faces the nearest
+	 * clear ground (or the nearest fog beside it, once that square is clear), Z how strong the hint is (0-1). Places too far from clear ground give nothing.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static TArray<FVector> GetFogHints(const TArray<FDungeonLocation>& Locations, const TArray<bool>& Revealed, int32 GridSide);
+
 	/** True when this is a found vein of ore, which workers mine and never use up. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool CanWorkersMine(const FDungeonLocation& Location);

@@ -62,6 +62,10 @@ namespace DungeonMapSettings
 	/** How far each found vein raises the worker limit. */
 	constexpr int32 VeinWorkerLimitBonus = 2;
 
+	/** A hidden place shows a hint in the fog once clear ground is this near, in squares, growing from faint to full. */
+	constexpr int32 HintRange = 8;
+	constexpr float FaintestHint = 0.3f;
+
 	/** Places per run, entrances included. */
 	constexpr int32 GetLocationCount(const EDungeonMapSize Size)
 	{

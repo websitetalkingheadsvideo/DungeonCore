@@ -517,6 +517,91 @@ int32 UDungeonMapLibrary::AdvanceHatching(
 	return Killed;
 }
 
+TArray<FVector> UDungeonMapLibrary::GetFogHints(const TArray<FDungeonLocation>& Locations, const TArray<bool>& Revealed, const int32 GridSide)
+{
+	TArray<FVector> Hints;
+
+	if (GridSide <= 0 || Revealed.Num() != GridSide * GridSide)
+	{
+		return Hints;
+	}
+
+	for (const FDungeonLocation& Location : Locations)
+	{
+		if (Location.bRevealed)
+		{
+			continue;
+		}
+
+		float Nearest = DungeonMapSettings::HintRange + 1.0f;
+		FVector Hint = FVector::ZeroVector;
+
+		for (int32 Cell = 0; Cell < Revealed.Num(); ++Cell)
+		{
+			if (!Revealed[Cell])
+			{
+				continue;
+			}
+
+			const FVector2D Clear(Cell % GridSide, Cell / GridSide);
+			const FVector2D Edge(
+				FMath::Clamp<double>(Clear.X, Location.X, Location.X + Location.SizeX - 1),
+				FMath::Clamp<double>(Clear.Y, Location.Y, Location.Y + Location.SizeY - 1)
+			);
+			const float Distance = FVector2D::Distance(Clear, Edge);
+
+			if (Distance >= Nearest)
+			{
+				continue;
+			}
+
+			// One square out from the place, toward the clear ground, so the hint never sits on the place itself.
+			const FVector2D Beside = Edge + (Clear - Edge).GetSafeNormal();
+			const float Closeness = 1.0f - (Distance - 1.0f) / DungeonMapSettings::HintRange;
+			Nearest = Distance;
+			Hint = FVector(
+				FMath::RoundToDouble(Beside.X),
+				FMath::RoundToDouble(Beside.Y),
+				FMath::Lerp(DungeonMapSettings::FaintestHint, 1.0f, FMath::Clamp(Closeness, 0.0f, 1.0f))
+			);
+		}
+
+		if (Nearest > DungeonMapSettings::HintRange)
+		{
+			continue;
+		}
+
+		// Clear ground has reached the place: move the hint to the closest fog still standing beside it.
+		const int32 HintCell = FMath::RoundToInt32(Hint.Y) * GridSide + FMath::RoundToInt32(Hint.X);
+
+		if (Revealed.IsValidIndex(HintCell) && Revealed[HintCell])
+		{
+			const FVector2D From(Hint.X, Hint.Y);
+			double Closest = TNumericLimits<double>::Max();
+
+			for (int32 Y = FMath::Max(0, Location.Y - 2); Y < FMath::Min(GridSide, Location.Y + Location.SizeY + 2); ++Y)
+			{
+				for (int32 X = FMath::Max(0, Location.X - 2); X < FMath::Min(GridSide, Location.X + Location.SizeX + 2); ++X)
+				{
+					const bool bInside = X >= Location.X && X < Location.X + Location.SizeX && Y >= Location.Y && Y < Location.Y + Location.SizeY;
+					const double Distance = FVector2D::Distance(From, FVector2D(X, Y));
+
+					if (!bInside && !Revealed[Y * GridSide + X] && Distance < Closest)
+					{
+						Closest = Distance;
+						Hint.X = X;
+						Hint.Y = Y;
+					}
+				}
+			}
+		}
+
+		Hints.Add(Hint);
+	}
+
+	return Hints;
+}
+
 bool UDungeonMapLibrary::CanWorkersMine(const FDungeonLocation& Location)
 {
 	return Location.Type == EDungeonLocationType::VeinOfOre && Location.bRevealed;

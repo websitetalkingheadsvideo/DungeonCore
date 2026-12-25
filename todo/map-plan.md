@@ -248,9 +248,11 @@ from before still load, with no places in them.
       2 workers counting. After 2 minutes of work with no guard an egg hatches and kills one worker; any minion or
       stronger standing in the cave holds that clock (`AdvanceHatching`). Clearing gives the plain room. The other
       egg events ([location-events.md](../Design/Random%20Events/location-events.md)) are not built. Test: `tmp/test-infested-cave.py`
-- [ ] **Fog tell:** a subtle hint beside an unrevealed footprint, so digging has a direction. Written
-      as a faint value into the Phase 2b fog mask; it must not reveal the footprint's own cells or
-      touch `RevealRadius`
+- [ ] **Fog tell:** built and tested 25 Dec 2026, look approved by Andy. A soft paler patch in the fog beside a hidden
+      place, on the side facing the dungeon, the same for every place. Shows from 8 squares away and grows clearer
+      (`GetFogHints`, `HintRange` in `DungeonMapSettings.h`). Drawn in the blue channel of the fog mask by
+      `UpdateFogMask`; color is `HintColor` in `M_DungeonFog`. Test: `tmp/test-fog-hints.py`
+  - [ ] The patch is covered once clear ground reaches the place, so nothing shows for the last square or two
 - [ ] Core level 4 unlocks stratum 2, level 7 stratum 3, **level 10 stratum 4**, `Interior` locations
       only. Generator written and tested but **not wired** until core levels exist
 - [x] PIE: Medium shows the expected count; digging into a footprint reveals it; fog hid it until contact
