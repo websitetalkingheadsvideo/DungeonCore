@@ -386,6 +386,7 @@ bool UDungeonMapLibrary::NeedsClearing(const FDungeonLocation& Location)
 	case EDungeonLocationType::UndergroundLakeIsland:
 	case EDungeonLocationType::BanditCamp:
 	case EDungeonLocationType::InfestedCave:
+	case EDungeonLocationType::DarkCathedral:
 		return true;
 	default:
 		return false;
@@ -397,6 +398,7 @@ bool UDungeonMapLibrary::CanWorkersClear(const FDungeonLocation& Location)
 	const bool bHasWork = Location.Type == EDungeonLocationType::UndergroundLake
 		|| Location.Type == EDungeonLocationType::UndergroundLakeIsland
 		|| Location.Type == EDungeonLocationType::InfestedCave
+		|| Location.Type == EDungeonLocationType::DarkCathedral
 		|| Location.Type == EDungeonLocationType::BanditCamp;
 
 	return bHasWork && Location.bRevealed && !Location.bCleared;
@@ -434,6 +436,20 @@ FString UDungeonMapLibrary::GetClearingText(const FDungeonLocation& Location, co
 		return Percent > 0
 			? FString::Printf(TEXT("%d%% looted - needs a worker"), Percent)
 			: FString(TEXT("Send a worker to loot"));
+	}
+
+	if (Location.Type == EDungeonLocationType::DarkCathedral)
+	{
+		const TCHAR* Haunted = IsHaunted(Location) ? TEXT("HAUNTED  -  ") : TEXT("");
+
+		if (Workers > 0)
+		{
+			return FString::Printf(TEXT("%sCleansing %d%%  (%d of %d workers)"), Haunted, Percent, Workers, Most);
+		}
+
+		return Percent > 0
+			? FString::Printf(TEXT("%s%d%% cleansed - needs workers"), Haunted, Percent)
+			: FString::Printf(TEXT("%sSend up to %d workers to cleanse"), Haunted, Most);
 	}
 
 	const bool bNeedsGuard = Location.Type == EDungeonLocationType::InfestedCave && !Location.bGuarded;
@@ -515,6 +531,44 @@ int32 UDungeonMapLibrary::AdvanceHatching(
 	}
 
 	return Killed;
+}
+
+TArray<FDungeonLocation> UDungeonMapLibrary::AdvanceHaunting(TArray<FDungeonLocation>& Locations, const float Seconds)
+{
+	TArray<FDungeonLocation> Woken;
+
+	for (FDungeonLocation& Location : Locations)
+	{
+		const bool bAsleep = Location.Type == EDungeonLocationType::DarkCathedral && CanWorkersClear(Location) && !IsHaunted(Location);
+
+		if (!bAsleep || Seconds <= 0.0f)
+		{
+			continue;
+		}
+
+		Location.HauntTime += Seconds;
+
+		if (IsHaunted(Location))
+		{
+			Woken.Add(Location);
+			UE_LOG(LogDungeonCore, Log, TEXT("Ghosts woke in %s at %d,%d"), *Location.Name, Location.X, Location.Y);
+		}
+	}
+
+	return Woken;
+}
+
+bool UDungeonMapLibrary::IsHaunted(const FDungeonLocation& Location)
+{
+	return Location.Type == EDungeonLocationType::DarkCathedral
+		&& Location.bRevealed
+		&& !Location.bCleared
+		&& Location.HauntTime >= DungeonMapSettings::HauntSeconds;
+}
+
+bool UDungeonMapLibrary::ShowsScenery(const FDungeonLocation& Location)
+{
+	return Location.bRevealed && (!Location.bCleared || Location.Type == EDungeonLocationType::DarkCathedral);
 }
 
 TArray<FVector> UDungeonMapLibrary::GetFogHints(const TArray<FDungeonLocation>& Locations, const TArray<bool>& Revealed, const int32 GridSide)

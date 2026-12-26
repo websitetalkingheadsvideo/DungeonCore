@@ -51,6 +51,9 @@ namespace DungeonMapSettings
 	/** An infested cave takes the same work as a lake. An egg hatches after this long with workers in it and no guard. */
 	constexpr float HatchSeconds = 120.0f;
 
+	/** Ghosts wake this long after a dark cathedral is found. Cleansing it takes the same work as a lake. */
+	constexpr float HauntSeconds = 120.0f;
+
 	/** Looting the bandit camp is a quick job for one worker. */
 	constexpr int32 MaxCampWorkers = 1;
 	constexpr float CampWorkSeconds = 60.0f;

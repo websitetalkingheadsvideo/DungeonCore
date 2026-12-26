@@ -46,3 +46,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## GameDev Superpowers
+
+`verify-dungeon-core` adapts ideas from the `game-verify` skill (the
+verification loop and the project-local verify skill layout). The runner script
+is written for this project.
+
+Source: https://github.com/gamedev-superpowers/gamedev-superpowers (`skills/game-verify`)
+Retrieved at commit `78cc8f7`, 2026-12-25.
+
+### MIT License
+
+Copyright (c) 2026 GameDev Superpowers contributors
+
+The permission and warranty text is the same MIT License text printed above.

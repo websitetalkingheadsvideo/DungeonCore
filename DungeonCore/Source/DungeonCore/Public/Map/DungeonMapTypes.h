@@ -75,4 +75,8 @@ struct FDungeonLocation
 	/** Infested cave: a minion or stronger is standing in it right now. Worked out each tick. */
 	UPROPERTY(BlueprintReadWrite)
 	bool bGuarded = false;
+
+	/** Dark cathedral: seconds since it was found. Its ghosts are awake once this reaches HauntSeconds. */
+	UPROPERTY(BlueprintReadWrite)
+	float HauntTime = 0.0f;
 };

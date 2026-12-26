@@ -51,4 +51,22 @@ for mesh_path, rig_path, clip, scale in JOBS:
     made.set_editor_property("rate_scale", rate); made.set_editor_property("enable_root_motion", False)
     ok = EA.rename_asset(made.get_path_name().split(".")[0], final) and EA.save_asset(final, False)
     print("WALKS made", name, clip, ok, note, bone, "drift", round(d.length()), "->", round(drift(bone).length(), 1), "rate", round(rate, 2))
+# The pickaxe is in the right hand: that arm keeps the idle's carry, with the hand turned as in the idle, so the pickaxe points ahead. Safe to run again.
+AP, LOCAL, WORLD = unreal.AnimPoseExtensions, unreal.AnimPoseSpaces.LOCAL, unreal.AnimPoseSpaces.WORLD
+# Copy every bone below the shoulder, not only the arm: three of the pickaxes hang from cc_base_pivot, which the fitting throws off to the side.
+for mesh_path, idle_path in (("Orcs/OrcWorker/SK_OrcWorker_Pickaxe", "Orcs/OrcWorker/SK_OrcWorker_Pickaxe_Anim"), ("Fungal/FungalWorker/SK_FungalWorker_Pickaxe_v4", "Fungal/FungalWorker/SK_FungalWorker_Pickaxe_Anim"),
+                             ("Undead/Worker/Undead_Worker", "Undead/Worker/Undead_Worker_Anim"), ("Mutants/Worker/SK_MutantWorker_Pickaxe", "Mutants/Worker/SK_MutantWorker_Pickaxe_Anim")):
+    mesh, idle, walk = EA.load_asset(M + mesh_path), EA.load_asset(M + idle_path), EA.load_asset(M + mesh_path + "_Walk"); assert mesh and idle and walk, mesh_path
+    opt = unreal.AnimPoseEvaluationOptions(); opt.optional_skeletal_mesh = mesh
+    bone = lambda pose, b, space: AP.get_bone_pose(pose, b, space)
+    rest = AP.get_anim_pose_at_time(idle, 0.0, opt); n = AL.get_num_frames(walk)
+    arm = [b for b in map(str, AL.get_animation_track_names(walk)) if "clavicle_r" in [str(x) for x in AL.find_bone_path_to_root(walk, b)]]; keep = {b: bone(rest, b, LOCAL) for b in arm}; aim = bone(rest, "hand_r", WORLD).rotation
+    chain = ("clavicle_r", "upperarm_r", "lowerarm_r"); up = str(AL.find_bone_path_to_root(walk, "clavicle_r")[1]); wrist = []
+    for f in range(n + 1):
+        at = bone(AP.get_anim_pose_at_time(walk, min(walk.get_play_length(), f * walk.get_play_length() / n), opt), up, WORLD).rotation
+        for b in chain: at = at * keep[b].rotation
+        wrist.append((at.inversed() * aim).normalized())
+    c = walk.get_editor_property("controller"); c.open_bracket(unreal.Text("Carry the pickaxe ahead"))
+    ok = all([c.set_bone_track_keys(b, [keep[b].translation] * (n + 1), wrist if b == "hand_r" else [keep[b].rotation] * (n + 1), [keep[b].scale3d] * (n + 1)) for b in arm]); c.close_bracket()
+    print("WALKS carry", mesh.get_name(), ok, up, len(arm), "cc_base_pivot" in arm, EA.save_loaded_asset(walk, False))
 print("WALKS DONE")

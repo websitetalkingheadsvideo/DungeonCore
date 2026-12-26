@@ -44,7 +44,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool NeedsClearing(const FDungeonLocation& Location);
 
-	/** True when workers can clear this place by working in it: the lakes, the infested cave, and the camp by looting it. */
+	/** True when workers can clear this place by working in it: the lakes, the infested cave, the cathedral by cleansing it, and the camp by looting it. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool CanWorkersClear(const FDungeonLocation& Location);
 
@@ -69,6 +69,18 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
 	static int32 AdvanceHatching(UPARAM(ref) TArray<FDungeonLocation>& Locations, const TArray<int32>& WorkerCells, const TArray<int32>& MonsterCells, const TArray<int32>& MonsterIdx, int32 GridSide, float Seconds);
+
+	/** Counts down to the ghosts in every found cathedral that isn't cleansed. Returns the places where they woke during this call. */
+	UFUNCTION(BlueprintCallable, Category = "Dungeon|Map")
+	static TArray<FDungeonLocation> AdvanceHaunting(UPARAM(ref) TArray<FDungeonLocation>& Locations, float Seconds);
+
+	/** True while ghosts are awake in this place. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static bool IsHaunted(const FDungeonLocation& Location);
+
+	/** True when a place shows its scenery: once found, until cleared. A cathedral keeps its scenery for good. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static bool ShowsScenery(const FDungeonLocation& Location);
 
 	/**
 	 * Where the fog hints at hidden places: X and Y are the square beside the place that faces the nearest

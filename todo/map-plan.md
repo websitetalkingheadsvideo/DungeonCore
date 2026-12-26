@@ -233,7 +233,9 @@ from before still load, with no places in them.
       nothing goes on what the place is about (crystals, altar, eggs). `CheckPlaceRules` sets `PlaceReason`, used by
       `CanPlaceAt` and `PlaceEntrance`. Control = one of your monsters stands inside. Taken squares are read from the
       `DressParts` bounds, so moving art moves them. Lakes, camp and infested cave stay locked until their job is
-      done; the vein, cathedral and waterfall have nothing to clear. Test: `tmp/test-place-rules.py`
+      done, and so does the cathedral until it is cleansed; the vein and waterfall have nothing to clear. A cleared
+      place counts as controlled, so it needs no monster in it. When a drop is refused, Will says why (`WillSay` on
+      `WBP_DungeonHUD`, `tmp/test-will-says.py`). Test: `tmp/test-place-rules.py`
 - [x] **Gollum** on the island lake. Built, tested and approved 24 Dec 2026. `ADungeonSneaker`
       (`Source/DungeonCore/*/Denizen`), driven by `HuntPlaces` on `BP_DungeonGrid`; animations in
       `/Game/Denizen/Golumn/Motion`. Rests 60 s once the island is found, then kills a worker or minion that has no
@@ -244,6 +246,12 @@ from before still load, with no places in them.
         (he shows for 4 s and runs home), 2% chance per square of a split-second glimpse. The numbers were
         approved by Andy; they are properties on `ADungeonSneaker`
   - [ ] Nothing can fight or kill him until combat exists
+- [ ] **Dark Cathedral ghosts** (rules from Andy, 25 Dec 2026). Built and tested 25 Dec, waiting for Andy to see it. Three ghosts
+      wake 2 minutes after it is found and drift about the cathedral only. 20 minutes of work, at most 2 workers
+      counting, cleanses it; until then nothing can be placed there. The scenery stays afterward and the empty squares
+      take items. The ghosts harm nobody until combat exists. Rules: `AdvanceHaunting`, `ShowsScenery`; ghosts:
+      `ADungeonHaunt`, driven by `HauntPlaces` on `BP_DungeonGrid`. The choir and consecrated ground
+      ([location-events.md](../Design/Random%20Events/location-events.md)) are not built. Test: `tmp/test-ghosts.py`
 - [x] **Infested Cave** (numbers from Andy, 24 Dec 2026). Built, tested and approved 25 Dec. 20 minutes of work, at most
       2 workers counting. After 2 minutes of work with no guard an egg hatches and kills one worker; any minion or
       stronger standing in the cave holds that clock (`AdvanceHatching`). Clearing gives the plain room. The other
@@ -252,7 +260,7 @@ from before still load, with no places in them.
       place, on the side facing the dungeon, the same for every place. Shows from 8 squares away and grows clearer
       (`GetFogHints`, `HintRange` in `DungeonMapSettings.h`). Drawn in the blue channel of the fog mask by
       `UpdateFogMask`; color is `HintColor` in `M_DungeonFog`. Test: `tmp/test-fog-hints.py`
-  - [ ] The patch is covered once clear ground reaches the place, so nothing shows for the last square or two
+  - [ ] Fixed 25 Dec 2026, waiting for Andy to see it: once clear ground reaches the place, the patch moves to the fog right beside it, so it shows until the place is found. Before, nothing showed for the last square or two
 - [ ] Core level 4 unlocks stratum 2, level 7 stratum 3, **level 10 stratum 4**, `Interior` locations
       only. Generator written and tested but **not wired** until core levels exist
 - [x] PIE: Medium shows the expected count; digging into a footprint reveals it; fog hid it until contact
