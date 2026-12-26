@@ -8,6 +8,7 @@
 #include "DungeonHaunt.generated.h"
 
 class UAnimSequence;
+class UPointLightComponent;
 class USkeletalMesh;
 class USkeletalMeshComponent;
 
@@ -40,12 +41,27 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haunt")
 	int32 GhostsPerPlace = 3;
 
+	/** The pale light each ghost carries, so it can be seen from far off. Kept clear of the reserved colors in Design/General.md. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haunt")
+	FLinearColor GlowColor = FLinearColor(0.62f, 0.76f, 1.0f);
+
+	/** In candelas. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haunt")
+	float GlowStrength = 15.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haunt")
+	float GlowRadius = 350.0f;
+
 private:
 	/** Adds or removes bodies until there are Count of them. */
 	void SetGhostCount(int32 Count);
 
 	UPROPERTY()
 	TArray<TObjectPtr<USkeletalMeshComponent>> Ghosts;
+
+	/** One for each entry in Ghosts. */
+	UPROPERTY()
+	TArray<TObjectPtr<UPointLightComponent>> Glows;
 
 	UPROPERTY()
 	TObjectPtr<USkeletalMesh> Mesh;

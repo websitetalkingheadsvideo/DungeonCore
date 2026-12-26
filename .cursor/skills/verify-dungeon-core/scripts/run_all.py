@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import shutil
 import sys
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[4]
 TMP = ROOT / "tmp"
 SAVES = ROOT / "DungeonCore" / "Saved" / "SaveGames"
 EVIDENCE = ROOT / "DungeonCore" / "Saved" / "Verify"
+MADE = EVIDENCE / "test_saves.json"  # test saves this script made and still has to remove
 REMOTE = Path(r"C:\Program Files\Epic Games\UE_5.8\Engine\Plugins\Experimental\PythonScriptPlugin\Content\Python")
 LEVEL = "/Game/Maps/L_NewGame"
 LIMIT = 120  # seconds one call may take before it counts as stuck
@@ -41,6 +43,7 @@ GROUPS = [
     (["test-vein-camp"], True),
     (["test-infested-cave"], True),
     (["test-gollum"], True),
+    (["test-ghosts"], True),
     (["test-place-rules"], True),
     (["test-label-squares"], True),
     (["test-will-says"], True),
@@ -56,10 +59,12 @@ GROUPS = [
 ]
 
 # Failures already explained. Every FAIL line must start with this exact text, so a new problem still shows as FAIL.
-KNOWN = {
-    "check-loads": ("LOADCHK FAIL slot 0 side 25 mountain 625 mountains 396 rock 212 floor 17 open 19 core 312 buried 2 bad lamps 0",
-                    "save slot 0 (4 Dec 2026) has two squares dug inside its mountain; old data, see todo/console-plan.md"),
-}
+# Form: "test-name": ("start of the FAIL line", "why it fails, in plain words")
+KNOWN: dict[str, tuple[str, str]] = {}
+
+# These load slot 0 (small map) and slot 1 (medium map). An empty slot gets a test save for the run, removed after.
+NEEDS_SAVES = {"test-rock-fog", "test-entrance", "test-snapshot-items", "check-loads"}
+TEST_SAVES = {0: 0, 1: 1}  # slot: map size on the New Game card
 
 FIND_WORLD = "import unreal\nw = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()\n"
 IS_PLAYING = "import unreal\nprint('PLAYING', unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor())"
@@ -67,11 +72,24 @@ BEGIN = "import unreal\nunreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 END = "import unreal\nunreal.get_editor_subsystem(unreal.LevelEditorSubsystem).editor_request_end_play()"
 CURRENT = ("import unreal\nl = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()\n"
            "print('LEVEL', l.get_path_name().split('.')[0])")
-START = FIND_WORLD + (
+START = FIND_WORLD + (  # SIZE is filled in: 0 small, 1 medium, 2 large
     "c = unreal.load_object(None, '/Game/UI/WBP_NewGame.WBP_NewGame_C')\n"
     "s = unreal.WidgetLibrary.get_all_widgets_of_class(w, c, False) if w else []\n"
     "print('STARTED', len(s))\n"
+    "for b in unreal.ObjectIterator(unreal.Button):\n"
+    "    if b.get_world() == w and b.get_name() == 'Btn_MapSize_SIZE': b.on_clicked.broadcast(); break\n"
     "if s: s[0].call_method('StartDungeon')")
+FILL = FIND_WORLD + (  # no hidden places, a tunnel, a room with two items, a worker, then save
+    "ss = next(o for o in unreal.ObjectIterator(unreal.DungeonSaveSubsystem) if 'Default__' not in o.get_name())\n"
+    "g = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor) if 'BP_DungeonGrid' in a.get_class().get_name())\n"
+    "o = g.call_method('CaptureSnapshot'); o.set_editor_property('Locations', []); g.call_method('ApplySnapshot', (o,))\n"
+    "c = g.get_editor_property('GridSize') // 2\n"
+    "for x in (f'dc.dig {c + 2} {c}', f'dc.dig {c + 4} {c} 2', f'dc.place mana gen {c + 4} {c}', f'dc.place stair {c + 4} {c + 1}',\n"
+    "          f'dc.monster orc worker {c - 1} {c - 1}'):\n"
+    "    unreal.SystemLibrary.execute_console_command(w, x)\n"
+    "assert not ss.does_slot_exist(SLOT)\n"
+    "unreal.SystemLibrary.execute_console_command(w, 'dc.save SLOT')\n"
+    "print('SAVED', ss.does_slot_exist(SLOT), 'side', g.get_editor_property('GridSize'), 'items', sum(1 for v in g.get_editor_property('Placed') if v))")
 HAS_GRID = FIND_WORLD + (
     "a = unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor) if w else []\n"
     "print('GRID', any('BP_DungeonGrid' in x.get_class().get_name() for x in a))")
@@ -159,17 +177,42 @@ class Editor:
             self.wait(IS_PLAYING, "PLAYING False", 30, "the play session did not stop")
             time.sleep(1)
 
-    def start_dungeon(self) -> None:
+    def start_dungeon(self, size: int = 1) -> None:
         self.stop_play()
         self.run(BEGIN)
         self.wait(IS_PLAYING, "PLAYING True", 60, "play did not start")
         self.wait(FIND_WORLD + "print('WORLD', bool(w))", "WORLD True", 30, "the level did not load")
         time.sleep(1)
-        text, bad = self.run(START)
+        text, bad = self.run(START.replace("SIZE", str(size)))
         if bad or "STARTED 1" not in text:
             raise CannotRun(f"The New Game screen did not start a dungeon: {text.strip()}")
         self.wait(HAS_GRID, "GRID True", 30, "the dungeon did not appear")
         time.sleep(2)
+
+
+    def make_test_saves(self) -> None:
+        for slot, size in TEST_SAVES.items():
+            path = SAVES / f"DungeonSlot_{slot}.sav"
+            if path.exists():
+                continue
+            self.start_dungeon(size)
+            text, bad = self.run(FILL.replace("SLOT", str(slot)))
+            if bad or "SAVED True" not in text or "items 2" not in text:
+                raise CannotRun(f"Could not make a test save in slot {slot}: {text.strip()}")
+            made = json.loads(MADE.read_text()) if MADE.exists() else {}
+            made[path.name] = hashlib.md5(path.read_bytes()).hexdigest()
+            MADE.write_text(json.dumps(made))
+            print(f"Made a test save in empty slot {slot} ({text.strip()})", flush=True)
+
+    def remove_test_saves(self) -> None:
+        """Only files this script wrote, and only if nothing has changed them since."""
+        if not MADE.exists():
+            return
+        for name, digest in json.loads(MADE.read_text()).items():
+            path = SAVES / name
+            if path.exists() and hashlib.md5(path.read_bytes()).hexdigest() == digest:
+                path.unlink()
+        MADE.unlink()
 
 
 def saves() -> dict[str, str]:
@@ -194,7 +237,8 @@ def self_test() -> int:
              ("FOGTEST reset equals start: True | cells untouched: False", False, "FAIL"),
              ("FOGTEST reset equals start: True | cells untouched: True", False, "PASS")]
     bad = [(t, judge(t, c), want) for t, c, want in cases if judge(t, c) != want]
-    k = KNOWN["check-loads"][0]
+    k = "LOADCHK FAIL slot 0 old"
+    KNOWN["check-loads"] = (k, "made up for this check")
     bad += [w for w, ok in (("known failure", known("check-loads", "FAIL", k)), ("new failure hidden as known", not known("check-loads", "FAIL", k + "\nLOADCHK FAIL slot 1 x")),
                             ("another test hidden as known", not known("test-fog", "FAIL", k))) if not ok]
     print("SELF-TEST", "ALL PASS" if not bad else f"FAILED: {bad}")
@@ -223,6 +267,7 @@ def main() -> int:
         ed.link.stop()
         return 0
 
+    ed.remove_test_saves()  # left over if an earlier run was cut off
     stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
     log = EVIDENCE / f"{stamp}.txt"
     backup = EVIDENCE / f"{stamp}_saves"
@@ -233,6 +278,8 @@ def main() -> int:
 
     results: list[tuple[str, str]] = []
     try:
+        if any(f.stem in NEEDS_SAVES for files, _ in groups for f in files):
+            ed.make_test_saves()
         for files, need in groups:
             if need:
                 ed.start_dungeon()
@@ -254,6 +301,7 @@ def main() -> int:
                     for l in [x for x in text.splitlines() if " FAIL" in x or "Error" in x][:8]:
                         print("           ", l[:300], flush=True)
     finally:
+        ed.remove_test_saves()
         ed.stop_play()
         ed.link.stop()
 

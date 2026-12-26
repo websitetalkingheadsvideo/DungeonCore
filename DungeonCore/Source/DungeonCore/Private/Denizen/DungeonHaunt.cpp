@@ -3,6 +3,7 @@
 #include "Denizen/DungeonHaunt.h"
 
 #include "Animation/AnimSequence.h"
+#include "Components/PointLightComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "DungeonCore.h"
 #include "Engine/SkeletalMesh.h"
@@ -21,6 +22,10 @@ namespace DungeonHauntPrivate
 	constexpr float SwayX = 0.31f;
 	constexpr float SwayY = 0.19f;
 	constexpr float SwayZ = 1.3f;
+
+	/** The glow sits at chest height and slowly swells and fades. */
+	constexpr float GlowHeight = 95.0f;
+	constexpr float GlowPulse = 0.9f;
 }
 
 ADungeonHaunt::ADungeonHaunt()
@@ -89,6 +94,10 @@ void ADungeonHaunt::Drift(
 		const float Yaw = FMath::RadiansToDegrees(FMath::Atan2(Heading.Y, Heading.X)) + FacingYaw;
 
 		Ghosts[Index]->SetWorldLocationAndRotation(Middle + Offset, FRotator(0.0f, Yaw, 0.0f));
+		Glows[Index]->SetWorldLocation(Middle + Offset + FVector(0.0f, 0.0f, GlowHeight));
+		Glows[Index]->SetLightColor(GlowColor);
+		Glows[Index]->SetAttenuationRadius(GlowRadius);
+		Glows[Index]->SetIntensity(GlowStrength * (0.8f + 0.2f * FMath::Sin(GlowPulse * Age + Phase)));
 	}
 }
 
@@ -97,6 +106,7 @@ void ADungeonHaunt::SetGhostCount(const int32 Count)
 	while (Ghosts.Num() > Count)
 	{
 		Ghosts.Pop()->DestroyComponent();
+		Glows.Pop()->DestroyComponent();
 	}
 
 	while (Ghosts.Num() < Count)
@@ -111,5 +121,13 @@ void ADungeonHaunt::SetGhostCount(const int32 Count)
 		Ghost->PlayAnimation(Anim, true);
 		Ghost->SetPosition(Anim->GetPlayLength() * FMath::Frac(0.37f * Ghosts.Num()), false);
 		Ghosts.Add(Ghost);
+
+		UPointLightComponent* Glow = NewObject<UPointLightComponent>(this);
+		Glow->SetupAttachment(RootComponent);
+		Glow->SetMobility(EComponentMobility::Movable);
+		Glow->SetIntensityUnits(ELightUnits::Candelas);
+		Glow->SetCastShadows(false);
+		Glow->RegisterComponent();
+		Glows.Add(Glow);
 	}
 }

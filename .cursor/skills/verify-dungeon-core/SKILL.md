@@ -76,6 +76,7 @@ copies stay and the run says where. Never delete those without asking.
 | Where hidden places land, finding them | `test-location-layouts`, `test-locations` |
 | Jobs in places | `test-lake-clearing`, `test-vein-camp`, `test-infested-cave` |
 | Gollum | `test-gollum` |
+| Dark Cathedral ghosts | `test-ghosts` |
 | Placing rules, Will's refusals | `test-place-rules`, `test-label-squares`, `test-will-says` |
 | Mana Reservoir | `test-reservoir` |
 | Entrance and its door, theme lamps | `test-entrance`, `test-entrance-door`, `test-entrance-themes` |
@@ -91,7 +92,12 @@ Combat, raids and core health do not exist yet; give each its own test as it is 
 real assets, so never run them as tests. `test-dc-mana`, `test-grid-rebuild`,
 `test-overlay` and `check-mountain` only print information.
 
-**Known gap:** `test-commands` checks saving only when a save slot is empty.
+**Test saves:** `test-rock-fog`, `test-entrance`, `test-snapshot-items` and
+`check-loads` load slot 0 (small map) and slot 1 (medium). If a slot is empty the
+runner makes a save there and removes it at the end. It never writes over a save
+Andy made. Run those tests through the runner, or they load nothing and pass anyway.
+
+**Known gap:** `test-commands` checks saving only when a save slot is empty. Keep slot 2 free.
 
 ## Adding a test
 
