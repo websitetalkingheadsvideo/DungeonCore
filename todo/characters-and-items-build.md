@@ -59,7 +59,7 @@
 - [x] 69- Great bones — Environments/AncientCrypt (SM_Bone_01/02, SM_Skull)
 - [x] 70- Sealed door — Environments/GothicCathedral (SM_Entrance_Door) · alt AncientCrypt SM_Gate_01 · **built with Mayan_Cave SM_Door_01**
 - [x] 71- Rubble pile — Environments/SoulCave (SM_Cave_Brick_Pile02, SM_RockPile) · alt Scene_OldMine debris
-- [ ] 72- Bat roost dressing — no Environments match (Niagara / new prop)
+- [ ] 72- Bat roost dressing — Environments/LaChambre_Cave (SM_LaChambre_Cave) · 4DATUM, CC-BY
 - [ ] 73- Rat nest — no Environments match (Niagara / new prop)
 - [ ] 74- Mine rails + cart — Environments/Scene_OldMine (Ind_Min_Rail_*, Ind_Min_Cart_*)
 - [x] 75- Spring basin — Environments/Modular_Sewer_Kit (SM_water_stream_*) · alt Cave_Camp BP_water · **built with Cave_Camp water**
