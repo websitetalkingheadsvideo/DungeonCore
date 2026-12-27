@@ -31,7 +31,8 @@ namespace DungeonMapSettings
 		{ EDungeonLocationType::VeinOfOre, TEXT("Vein of Ore"), 2, 2, false },
 		{ EDungeonLocationType::DarkCathedral, TEXT("Dark Cathedral"), 3, 5, false },
 		{ EDungeonLocationType::BanditCamp, TEXT("Bandit Camp"), 3, 3, false },
-		{ EDungeonLocationType::InfestedCave, TEXT("Infested Cave"), 3, 3, false }
+		{ EDungeonLocationType::InfestedCave, TEXT("Infested Cave"), 3, 3, false },
+		{ EDungeonLocationType::RatNest, TEXT("Rat Nest"), 3, 3, false }
 	};
 
 	/** Squares of plain rock kept around every place, so no two open into each other. */
@@ -53,6 +54,28 @@ namespace DungeonMapSettings
 
 	/** Ghosts wake this long after a dark cathedral is found. Cleansing it takes the same work as a lake. */
 	constexpr float HauntSeconds = 120.0f;
+
+	/** What rats go for, as BP_DungeonGrid.Placed holds them (the store's item number plus one). */
+	constexpr int32 MonsterGeneratorItem = 1;
+	constexpr int32 ManaGeneratorItem = 2;
+
+	constexpr bool IsGenerator(const int32 PlacedItem)
+	{
+		return PlacedItem == MonsterGeneratorItem || PlacedItem == ManaGeneratorItem;
+	}
+
+	/** Rest between raids, and how soon the rats look again when there was nothing to go for. The first wait is FDungeonLocation::RatRest. */
+	constexpr float RatRestSeconds = 180.0f;
+	constexpr float RatRetrySeconds = 10.0f;
+
+	/** Gnawing time before a generator stops. */
+	constexpr float RatChewSeconds = 10.0f;
+
+	/** A minion or stronger this near a generator, in squares, keeps the rats off it. */
+	constexpr int32 RatGuardSquares = 2;
+
+	/** How long one worker beside a chewed generator takes to mend it. */
+	constexpr float RepairSeconds = 30.0f;
 
 	/** Looting the bandit camp is a quick job for one worker. */
 	constexpr int32 MaxCampWorkers = 1;

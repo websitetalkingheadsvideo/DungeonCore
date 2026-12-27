@@ -387,6 +387,7 @@ bool UDungeonMapLibrary::NeedsClearing(const FDungeonLocation& Location)
 	case EDungeonLocationType::BanditCamp:
 	case EDungeonLocationType::InfestedCave:
 	case EDungeonLocationType::DarkCathedral:
+	case EDungeonLocationType::RatNest:
 		return true;
 	default:
 		return false;
@@ -399,7 +400,8 @@ bool UDungeonMapLibrary::CanWorkersClear(const FDungeonLocation& Location)
 		|| Location.Type == EDungeonLocationType::UndergroundLakeIsland
 		|| Location.Type == EDungeonLocationType::InfestedCave
 		|| Location.Type == EDungeonLocationType::DarkCathedral
-		|| Location.Type == EDungeonLocationType::BanditCamp;
+		|| Location.Type == EDungeonLocationType::BanditCamp
+		|| Location.Type == EDungeonLocationType::RatNest;
 
 	return bHasWork && Location.bRevealed && !Location.bCleared;
 }
@@ -409,11 +411,24 @@ int32 UDungeonMapLibrary::GetMaxWorkers(const FDungeonLocation& Location)
 	return DungeonMapPrivate::MaxWorkers(Location.Type);
 }
 
+bool UDungeonMapLibrary::IsChewed(const TArray<FDungeonLocation>& Locations, const int32 Cell)
+{
+	return Locations.ContainsByPredicate([Cell](const FDungeonLocation& Location)
+	{
+		return Location.Chewed.ContainsByPredicate([Cell](const FDungeonChewedItem& Chewed) { return Chewed.Cell == Cell; });
+	});
+}
+
 bool UDungeonMapLibrary::IsWorkCell(const TArray<FDungeonLocation>& Locations, const int32 Cell, const int32 GridSide)
 {
 	return Locations.ContainsByPredicate([Cell, GridSide](const FDungeonLocation& Location)
 	{
-		return (CanWorkersClear(Location) || CanWorkersMine(Location)) && GetLocationCells(Location, GridSide).Contains(Cell);
+		const bool bMending = GridSide > 0 && Location.Chewed.ContainsByPredicate([Cell, GridSide](const FDungeonChewedItem& Chewed)
+		{
+			return FMath::Abs(Chewed.Cell % GridSide - Cell % GridSide) <= 1 && FMath::Abs(Chewed.Cell / GridSide - Cell / GridSide) <= 1;
+		});
+
+		return bMending || ((CanWorkersClear(Location) || CanWorkersMine(Location)) && GetLocationCells(Location, GridSide).Contains(Cell));
 	});
 }
 

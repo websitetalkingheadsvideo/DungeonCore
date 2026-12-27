@@ -262,6 +262,12 @@ from before still load, with no places in them.
       2 workers counting. After 2 minutes of work with no guard an egg hatches and kills one worker; any minion or
       stronger standing in the cave holds that clock (`AdvanceHatching`). Clearing gives the plain room. The other
       egg events ([location-events.md](../Design/Random%20Events/location-events.md)) are not built. Test: `tmp/test-infested-cave.py`
+- [ ] **Rat Nest** (rules from Andy, 27 Dec 2026). Built and tested 27 Dec, waiting for Andy to see it. A hidden 3x3 place. 60 s after
+      it is found, and every 3 minutes, its rats run for the nearest Mana or Monster Generator, chew it for 10 s and stop it (no mana,
+      no monster menu). A worker beside it mends it in 30 s. A minion or stronger within 2 squares of a generator keeps the rats off it.
+      Clearing is 20 minutes of work, at most 2 workers counting (Andy has not picked this one). Rats: `ADungeonRats`, driven by `RatPlaces`
+      on `BP_DungeonGrid`; scenery: `DressRatNest`; numbers: `DungeonMapSettings.h`; saved in `FDungeonLocation.RatRest` / `Chewed`.
+      Route-finding is shared with Gollum in `DungeonGridPath`. Show map: `L_RatNest`. Test: `tmp/test-rat-nest.py`, look: `tmp/show-rat-nest.py`
 - [ ] **Fog tell:** built and tested 25 Dec 2026, look approved by Andy. A soft paler patch in the fog beside a hidden
       place, on the side facing the dungeon, the same for every place. Shows from 8 squares away and grows clearer
       (`GetFogHints`, `HintRange` in `DungeonMapSettings.h`). Drawn in the blue channel of the fog mask by

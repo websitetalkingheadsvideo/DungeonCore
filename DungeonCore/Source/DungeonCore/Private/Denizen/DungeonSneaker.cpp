@@ -4,6 +4,7 @@
 
 #include "Animation/AnimSequence.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Denizen/DungeonGridPath.h"
 #include "DungeonCore.h"
 #include "Engine/SkeletalMesh.h"
 
@@ -264,37 +265,7 @@ int32 ADungeonSneaker::Distance(const int32 A, const int32 B) const
 
 TArray<int32> ADungeonSneaker::Flood(const TArray<int32>& Cells, const int32 Goal) const
 {
-	TArray<int32> Steps;
-	Steps.Init(INDEX_NONE, Cells.Num());
-
-	if (!Cells.IsValidIndex(Goal))
-	{
-		return Steps;
-	}
-
-	TArray<int32> Queue;
-	Queue.Add(Goal);
-	Steps[Goal] = 0;
-
-	for (int32 Head = 0; Head < Queue.Num(); ++Head)
-	{
-		const int32 At = Queue[Head];
-		const int32 X = At % GridSide;
-
-		for (const int32 Move : { -1, 1, -GridSide, GridSide })
-		{
-			const int32 To = At + Move;
-			const bool bWraps = (Move == -1 && X == 0) || (Move == 1 && X == GridSide - 1);
-
-			if (!bWraps && Cells.IsValidIndex(To) && Cells[To] != 0 && Steps[To] == INDEX_NONE)
-			{
-				Steps[To] = Steps[At] + 1;
-				Queue.Add(To);
-			}
-		}
-	}
-
-	return Steps;
+	return DungeonGridPath::Flood(Cells, GridSide, Goal);
 }
 
 int32 ADungeonSneaker::FindLonePrey(const TArray<int32>& Cells, const TArray<int32>& MonsterCells, const TArray<int32>& MonsterIdx) const
@@ -352,28 +323,17 @@ int32 ADungeonSneaker::FindVictim(const TArray<int32>& MonsterCells, const TArra
 
 bool ADungeonSneaker::StepToward(const TArray<int32>& Cells, const int32 Goal)
 {
-	const TArray<int32> Steps = Flood(Cells, Goal);
+	const int32 To = Cell == Goal ? INDEX_NONE : DungeonGridPath::NextCell(Flood(Cells, Goal), GridSide, Cell);
 
-	if (Cell == Goal || !Steps.IsValidIndex(Cell) || Steps[Cell] <= 0)
+	if (To == INDEX_NONE)
 	{
 		return false;
 	}
 
-	for (const int32 Move : { -1, 1, -GridSide, GridSide })
-	{
-		const int32 To = Cell + Move;
-
-		// Steps can only be one lower across a real neighbour, so a wrapped edge never matches.
-		if (Steps.IsValidIndex(To) && Steps[To] == Steps[Cell] - 1 && Distance(Cell, To) == 1)
-		{
-			NextCell = To;
-			Walked = 0.0f;
-			SetActorRotation(FRotator(0.0f, (CellToWorld(To) - CellToWorld(Cell)).Rotation().Yaw, 0.0f));
-			return true;
-		}
-	}
-
-	return false;
+	NextCell = To;
+	Walked = 0.0f;
+	SetActorRotation(FRotator(0.0f, (CellToWorld(To) - CellToWorld(Cell)).Rotation().Yaw, 0.0f));
+	return true;
 }
 
 void ADungeonSneaker::Flee(const float ShowSeconds)

@@ -23,7 +23,32 @@ enum class EDungeonLocationType : uint8
 	InfestedCave UMETA(DisplayName = "Infested Cave"),
 
 	/** The only one on the mountain's edge: a way in from outside once it is found. */
-	WaterfallEntrance UMETA(DisplayName = "Waterfall Entrance")
+	WaterfallEntrance UMETA(DisplayName = "Waterfall Entrance"),
+
+	/** Its rats go out and chew generators. Saves store the number, so new places go at the end. */
+	RatNest UMETA(DisplayName = "Rat Nest")
+};
+
+/** A generator the rats have stopped, until a worker mends it. */
+USTRUCT(BlueprintType)
+struct FDungeonChewedItem
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadWrite)
+	int32 Cell = INDEX_NONE;
+
+	/** What stood there, as in BP_DungeonGrid.Placed. */
+	UPROPERTY(BlueprintReadWrite)
+	int32 Item = 0;
+
+	/** Seconds of mending done. Kept when the worker leaves. */
+	UPROPERTY(BlueprintReadWrite)
+	float Repaired = 0.0f;
+
+	/** A worker is mending it right now. Worked out each tick. */
+	UPROPERTY(BlueprintReadWrite)
+	bool bWorked = false;
 };
 
 /**
@@ -79,4 +104,12 @@ struct FDungeonLocation
 	/** Dark cathedral: seconds since it was found. Its ghosts are awake once this reaches HauntSeconds. */
 	UPROPERTY(BlueprintReadWrite)
 	float HauntTime = 0.0f;
+
+	/** Rat nest: seconds until the rats next go out. The first wait is shorter than the rest between raids. */
+	UPROPERTY(BlueprintReadWrite)
+	float RatRest = 60.0f;
+
+	/** Rat nest: every generator its rats have stopped that is not mended yet. Stays after the nest is cleared. */
+	UPROPERTY(BlueprintReadWrite)
+	TArray<FDungeonChewedItem> Chewed;
 };

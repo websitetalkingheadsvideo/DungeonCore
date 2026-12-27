@@ -44,7 +44,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool NeedsClearing(const FDungeonLocation& Location);
 
-	/** True when workers can clear this place by working in it: the lakes, the infested cave, the cathedral by cleansing it, and the camp by looting it. */
+	/** True when workers can clear this place by working in it: the lakes, the infested cave, the rat nest, the cathedral by cleansing it, and the camp by looting it. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool CanWorkersClear(const FDungeonLocation& Location);
 
@@ -52,7 +52,11 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static int32 GetMaxWorkers(const FDungeonLocation& Location);
 
-	/** True when Cell is inside a found place that workers can clear or mine, so a worker there has a job. */
+	/** True when the rats have stopped the generator on this square and nobody has mended it yet. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static bool IsChewed(const TArray<FDungeonLocation>& Locations, int32 Cell);
+
+	/** True when Cell is inside a found place that workers can clear or mine, or beside a chewed generator, so a worker there has a job. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool IsWorkCell(const TArray<FDungeonLocation>& Locations, int32 Cell, int32 GridSide);
 
