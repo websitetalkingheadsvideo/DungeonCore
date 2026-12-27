@@ -246,7 +246,13 @@ from before still load, with no places in them.
         (he shows for 4 s and runs home), 2% chance per square of a split-second glimpse. The numbers were
         approved by Andy; they are properties on `ADungeonSneaker`
   - [ ] Nothing can fight or kill him until combat exists
-- [ ] **Dark Cathedral ghosts** (rules from Andy, 25 Dec 2026). Built and tested 25 Dec, waiting for Andy to see it. Three ghosts
+- [ ] **Workers at work** (Andy, 26 Dec 2026). Built and tested 26 Dec, waiting for Andy to see it. Workers with a job in a lake,
+      cave, camp, vein or cathedral step up to the nearest rock wall and swing at it, and at the floor a third of the
+      time; only as many as count toward the job. Who works and where: `GetWorkSides`, `ShowWork` in
+      `DungeonWorkerLibrary`, called by `ShowWorkers` on `BP_DungeonGrid`. Clips `<model>_MineWall` and `_MineFloor` come
+      from `tmp/make-worker-swings.py`, set by `tmp/set-worker-swings.py`. The spider has no tool and only fidgets.
+      Test: `tmp/test-worker-swings.py`
+- [x] **Dark Cathedral ghosts** (rules from Andy, 25 Dec 2026). Built, tested and approved 26 Dec. Three ghosts
       wake 2 minutes after it is found and drift about the cathedral only. 20 minutes of work, at most 2 workers
       counting, cleanses it; until then nothing can be placed there. The scenery stays afterward and the empty squares
       take items. The ghosts harm nobody until combat exists. Rules: `AdvanceHaunting`, `ShowsScenery`; ghosts:

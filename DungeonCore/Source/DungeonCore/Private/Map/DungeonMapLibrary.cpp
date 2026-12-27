@@ -404,6 +404,11 @@ bool UDungeonMapLibrary::CanWorkersClear(const FDungeonLocation& Location)
 	return bHasWork && Location.bRevealed && !Location.bCleared;
 }
 
+int32 UDungeonMapLibrary::GetMaxWorkers(const FDungeonLocation& Location)
+{
+	return DungeonMapPrivate::MaxWorkers(Location.Type);
+}
+
 bool UDungeonMapLibrary::IsWorkCell(const TArray<FDungeonLocation>& Locations, const int32 Cell, const int32 GridSide)
 {
 	return Locations.ContainsByPredicate([Cell, GridSide](const FDungeonLocation& Location)

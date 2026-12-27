@@ -75,7 +75,7 @@ so nothing can be won or lost. Combat, invaders and core health come first becau
 ## 4. Map and hidden places
 
 - [ ] `[PART]` **Deeper levels** at core levels 4, 7 and 10. The generator is written, but there is no way to view or dig them.
-- [ ] `[PART]` **Dark Cathedral:** ghosts wake and workers cleanse it (built 25 Dec, waiting for Andy to see it); the choir and consecrated ground do not exist
+- [ ] `[PART]` **Dark Cathedral:** ghosts wake and workers cleanse it (approved 26 Dec); the choir and consecrated ground do not exist
 - [ ] `[NEW]` **Bandit Camp:** the bandits come back
 - [ ] `[PART]` **Infested Cave:** hatching works; clutch warning, take an egg and biomass creep do not exist
 - [ ] `[PART]` **Gollum:** he hunts, but nothing can fight or kill him, and he does not steal

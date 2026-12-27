@@ -48,6 +48,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool CanWorkersClear(const FDungeonLocation& Location);
 
+	/** Workers that count at once in this place; any more just stand there. */
+	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
+	static int32 GetMaxWorkers(const FDungeonLocation& Location);
+
 	/** True when Cell is inside a found place that workers can clear or mine, so a worker there has a job. */
 	UFUNCTION(BlueprintPure, Category = "Dungeon|Map")
 	static bool IsWorkCell(const TArray<FDungeonLocation>& Locations, int32 Cell, int32 GridSide);
