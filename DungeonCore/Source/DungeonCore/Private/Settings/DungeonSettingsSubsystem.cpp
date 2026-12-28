@@ -18,6 +18,63 @@ namespace
 {
     /** Path of the engine sound class every unassigned SoundWave ends up on. */
     const TCHAR* MasterSoundClassPath = TEXT("/Engine/EngineSounds/Master.Master");
+
+    /** One rebindable keyboard action: its enum value, factory key, save id, label and section. */
+    struct FDungeonKeyActionInfo
+    {
+        EDungeonInputAction Action;
+        FKey DefaultKey;
+        const TCHAR* Id;
+        const TCHAR* Label;
+        const TCHAR* Section;
+    };
+
+    /** Canonical table: this order is the order the Keybinds popup lists the actions in. */
+    const TArray<FDungeonKeyActionInfo>& GetKeyActionTable()
+    {
+        static const TArray<FDungeonKeyActionInfo> Table = {
+            { EDungeonInputAction::OpenSettings,  EKeys::Escape, TEXT("OpenSettings"),  TEXT("Open / Close Settings"),       TEXT("Interface") },
+            { EDungeonInputAction::ToggleInventory, EKeys::I,    TEXT("ToggleInventory"), TEXT("Inventory"),                  TEXT("Interface") },
+            { EDungeonInputAction::FollowMonster, EKeys::F,      TEXT("FollowMonster"), TEXT("Follow Selected Monster"),    TEXT("Monster") },
+            { EDungeonInputAction::NextMonster,   EKeys::N,      TEXT("NextMonster"),   TEXT("Select Next Monster"),        TEXT("Monster") },
+            { EDungeonInputAction::HideOthers,    EKeys::H,      TEXT("HideOthers"),    TEXT("Hide / Show Other Monsters"), TEXT("Monster") },
+            { EDungeonInputAction::CenterCamera,  EKeys::C,      TEXT("CenterCamera"),  TEXT("Center Camera"),              TEXT("Camera") },
+            { EDungeonInputAction::ToggleCinematic, EKeys::L,    TEXT("ToggleCinematic"), TEXT("Cinematic / Roam View"),    TEXT("Camera") },
+            { EDungeonInputAction::RotateLeft,    EKeys::Left,   TEXT("RotateLeft"),    TEXT("Rotate Item / Core Left"),    TEXT("Editing") },
+            { EDungeonInputAction::RotateRight,   EKeys::Right,  TEXT("RotateRight"),   TEXT("Rotate Item / Core Right"),   TEXT("Editing") },
+            { EDungeonInputAction::PanForward,    EKeys::W,      TEXT("PanForward"),    TEXT("Pan Camera Forward"),         TEXT("Camera") },
+            { EDungeonInputAction::PanBack,       EKeys::S,      TEXT("PanBack"),       TEXT("Pan Camera Back"),            TEXT("Camera") },
+            { EDungeonInputAction::PanLeft,       EKeys::A,      TEXT("PanLeft"),       TEXT("Pan Camera Left"),            TEXT("Camera") },
+            { EDungeonInputAction::PanRight,      EKeys::D,      TEXT("PanRight"),      TEXT("Pan Camera Right"),           TEXT("Camera") },
+            { EDungeonInputAction::TurnLeft,      EKeys::Q,      TEXT("TurnLeft"),      TEXT("Rotate Camera Left"),         TEXT("Camera") },
+            { EDungeonInputAction::TurnRight,     EKeys::E,      TEXT("TurnRight"),     TEXT("Rotate Camera Right"),        TEXT("Camera") },
+        };
+        return Table;
+    }
+
+    const FDungeonKeyActionInfo* FindKeyActionInfo(const EDungeonInputAction Action)
+    {
+        for (const FDungeonKeyActionInfo& Info : GetKeyActionTable())
+        {
+            if (Info.Action == Action)
+            {
+                return &Info;
+            }
+        }
+        return nullptr;
+    }
+
+    FName KeyActionId(const EDungeonInputAction Action)
+    {
+        const FDungeonKeyActionInfo* Info = FindKeyActionInfo(Action);
+        return FName(Info ? Info->Id : TEXT(""));
+    }
+
+    /** Only plain keyboard keys can be bound: no mouse, gamepad, touch or modifier keys. */
+    bool IsKeyboardBindableKey(const FKey& Key)
+    {
+        return Key.IsValid() && Key != EKeys::AnyKey && !Key.IsMouseButton() && !Key.IsGamepadKey() && !Key.IsTouch() && !Key.IsModifierKey();
+    }
 }
 
 const FString UDungeonSettingsSubsystem::SettingsSlotName = TEXT("DungeonSettings");
@@ -40,8 +97,9 @@ void UDungeonSettingsSubsystem::Initialize(FSubsystemCollectionBase& Collection)
     LoadSettings();
 
     UE_LOG(LogDungeonSettings, Log,
-        TEXT("Settings subsystem ready (volume %.2f, labels %d, window %d, quality %d)."),
-        MasterVolume, bShowItemLabels ? 1 : 0, WindowModeIndex, QualityPreset);
+        TEXT("Settings subsystem ready (volume %.2f, labels %d, window %d, quality %d, %d keybinds)."),
+        MasterVolume, bShowItemLabels ? 1 : 0, WindowModeIndex, QualityPreset, GetKeyActionTable().Num());
+    UE_LOG(LogDungeonSettings, Log, TEXT("Active keybinds: %s"), *DescribeKeybindings());
 }
 
 void UDungeonSettingsSubsystem::Deinitialize()
@@ -63,6 +121,21 @@ void UDungeonSettingsSubsystem::Deinitialize()
     CachedSettings = nullptr;
 
     Super::Deinitialize();
+}
+
+UDungeonSettingsSubsystem* UDungeonSettingsSubsystem::Get(const UObject* WorldContextObject)
+{
+    if (!WorldContextObject)
+    {
+        return nullptr;
+    }
+    const UWorld* World = WorldContextObject->GetWorld();
+    if (!World)
+    {
+        return nullptr;
+    }
+    const UGameInstance* GameInstance = World->GetGameInstance();
+    return GameInstance ? GameInstance->GetSubsystem<UDungeonSettingsSubsystem>() : nullptr;
 }
 
 void UDungeonSettingsSubsystem::HandleWorldInitializedActors(const FActorsInitializedParams& Params)
@@ -260,6 +333,246 @@ void UDungeonSettingsSubsystem::ReadFromGameUserSettings()
 }
 
 // ---------------------------------------------------------------------------
+// Keybinds
+// ---------------------------------------------------------------------------
+
+TArray<EDungeonInputAction> UDungeonSettingsSubsystem::GetBindableActions() const
+{
+    TArray<EDungeonInputAction> Actions;
+    for (const FDungeonKeyActionInfo& Info : GetKeyActionTable())
+    {
+        Actions.Add(Info.Action);
+    }
+    return Actions;
+}
+
+FText UDungeonSettingsSubsystem::GetActionLabel(const EDungeonInputAction Action) const
+{
+    const FDungeonKeyActionInfo* Info = FindKeyActionInfo(Action);
+    return FText::FromString(Info ? Info->Label : TEXT("Unknown Action"));
+}
+
+FText UDungeonSettingsSubsystem::GetActionSection(const EDungeonInputAction Action) const
+{
+    const FDungeonKeyActionInfo* Info = FindKeyActionInfo(Action);
+    return FText::FromString(Info ? Info->Section : TEXT(""));
+}
+
+FKey UDungeonSettingsSubsystem::GetKeyForAction(const EDungeonInputAction Action) const
+{
+    if (const FKey* Bound = Keybindings.Find(KeyActionId(Action)))
+    {
+        return *Bound;
+    }
+    const FDungeonKeyActionInfo* Info = FindKeyActionInfo(Action);
+    return Info ? Info->DefaultKey : FKey();
+}
+
+FKey UDungeonSettingsSubsystem::GetDefaultKeyForAction(const EDungeonInputAction Action) const
+{
+    const FDungeonKeyActionInfo* Info = FindKeyActionInfo(Action);
+    return Info ? Info->DefaultKey : FKey();
+}
+
+FText UDungeonSettingsSubsystem::GetKeyDisplayName(const FKey Key) const
+{
+    if (!Key.IsValid())
+    {
+        return FText::FromString(TEXT("Unbound"));
+    }
+    return Key.GetDisplayName();
+}
+
+bool UDungeonSettingsSubsystem::IsDefaultBinding(const EDungeonInputAction Action) const
+{
+    const FDungeonKeyActionInfo* Info = FindKeyActionInfo(Action);
+    return Info && GetKeyForAction(Action) == Info->DefaultKey;
+}
+
+bool UDungeonSettingsSubsystem::FindActionForKey(const EDungeonInputAction Excluding, const FKey Key, EDungeonInputAction& OutAction) const
+{
+    OutAction = Excluding;
+    if (!Key.IsValid())
+    {
+        return false;
+    }
+
+    for (const FDungeonKeyActionInfo& Info : GetKeyActionTable())
+    {
+        if (Info.Action != Excluding && GetKeyForAction(Info.Action) == Key)
+        {
+            OutAction = Info.Action;
+            return true;
+        }
+    }
+    return false;
+}
+
+void UDungeonSettingsSubsystem::ApplyDefaultKeybindings()
+{
+    Keybindings.Reset();
+    for (const FDungeonKeyActionInfo& Info : GetKeyActionTable())
+    {
+        Keybindings.Add(FName(Info.Id), Info.DefaultKey);
+    }
+}
+
+void UDungeonSettingsSubsystem::AssignKey(const EDungeonInputAction Action, const FKey& Key, EDungeonInputAction* OutSwappedAction)
+{
+    if (OutSwappedAction)
+    {
+        *OutSwappedAction = Action;
+    }
+
+    if (!FindKeyActionInfo(Action) || !Key.IsValid())
+    {
+        return;
+    }
+
+    const FKey OldKey = GetKeyForAction(Action);
+    EDungeonInputAction Holder = Action;
+    if (FindActionForKey(Action, Key, Holder) && Holder != Action)
+    {
+        // Swap: the action that held the wanted key takes this action's old key.
+        Keybindings.Add(KeyActionId(Holder), OldKey);
+        if (OutSwappedAction)
+        {
+            *OutSwappedAction = Holder;
+        }
+    }
+    Keybindings.Add(KeyActionId(Action), Key);
+}
+
+void UDungeonSettingsSubsystem::LoadKeybindingsFromSave()
+{
+    ApplyDefaultKeybindings();
+    if (!CachedSettings)
+    {
+        return;
+    }
+
+    for (const FDungeonKeyActionInfo& Info : GetKeyActionTable())
+    {
+        const FName* SavedKeyName = CachedSettings->KeyBindings.Find(FName(Info.Id));
+        if (!SavedKeyName)
+        {
+            continue;
+        }
+
+        const FKey SavedKey(*SavedKeyName);
+        if (!IsKeyboardBindableKey(SavedKey) || SavedKey == EKeys::Escape)
+        {
+            UE_LOG(LogDungeonSettings, Warning, TEXT("Saved keybind for %s ('%s') cannot be bound; keeping its default."),
+                Info.Id, *SavedKeyName->ToString());
+            continue;
+        }
+
+        AssignKey(Info.Action, SavedKey);
+    }
+
+    UE_LOG(LogDungeonSettings, Log, TEXT("Keybinds loaded from slot '%s': %s"), *SettingsSlotName, *DescribeKeybindings());
+}
+
+void UDungeonSettingsSubsystem::WriteKeybindingsToSave()
+{
+    if (!CachedSettings)
+    {
+        return;
+    }
+
+    CachedSettings->KeyBindings.Reset();
+    for (const FDungeonKeyActionInfo& Info : GetKeyActionTable())
+    {
+        CachedSettings->KeyBindings.Add(FName(Info.Id), GetKeyForAction(Info.Action).GetFName());
+    }
+}
+
+bool UDungeonSettingsSubsystem::RebindAction(const EDungeonInputAction Action, const FKey NewKey)
+{
+    const FDungeonKeyActionInfo* Info = FindKeyActionInfo(Action);
+    if (!Info)
+    {
+        UE_LOG(LogDungeonSettings, Warning, TEXT("Rebind ignored: unknown action %d."), static_cast<int32>(Action));
+        return false;
+    }
+
+    if (!IsKeyboardBindableKey(NewKey) || NewKey == EKeys::Escape)
+    {
+        UE_LOG(LogDungeonSettings, Warning, TEXT("Rebind %s refused key '%s': only keyboard keys can be bound and Esc cancels."),
+            Info->Id, *NewKey.GetFName().ToString());
+        return false;
+    }
+
+    if (GetKeyForAction(Action) == NewKey)
+    {
+        UE_LOG(LogDungeonSettings, Log, TEXT("Rebind %s: already bound to %s."), Info->Label, *GetKeyDisplayName(NewKey).ToString());
+        return false;
+    }
+
+    const FKey OldKey = GetKeyForAction(Action);
+
+    // Escape is the popup's cancel key and may never end up bound to an action, so a swap with
+    // the Settings action (the only one that can hold Escape) is refused: pick an unused key.
+    if (OldKey == EKeys::Escape)
+    {
+        EDungeonInputAction Holder = Action;
+        if (FindActionForKey(Action, NewKey, Holder) && Holder != Action)
+        {
+            const FDungeonKeyActionInfo* HolderInfo = FindKeyActionInfo(Holder);
+            UE_LOG(LogDungeonSettings, Warning,
+                TEXT("Rebind %s refused key '%s': %s already uses it and moving the Settings key would give Escape away."),
+                Info->Id, *GetKeyDisplayName(NewKey).ToString(), HolderInfo ? HolderInfo->Id : TEXT("another action"));
+            return false;
+        }
+    }
+
+    EDungeonInputAction Swapped = Action;
+    AssignKey(Action, NewKey, &Swapped);
+
+    if (Swapped != Action)
+    {
+        const FDungeonKeyActionInfo* SwappedInfo = FindKeyActionInfo(Swapped);
+        UE_LOG(LogDungeonSettings, Log, TEXT("Keybind %s: %s -> %s (swapped with %s, which now uses %s)."),
+            Info->Id,
+            *GetKeyDisplayName(OldKey).ToString(),
+            *GetKeyDisplayName(NewKey).ToString(),
+            SwappedInfo ? SwappedInfo->Id : TEXT("?"),
+            *GetKeyDisplayName(GetKeyForAction(Swapped)).ToString());
+    }
+    else
+    {
+        UE_LOG(LogDungeonSettings, Log, TEXT("Keybind %s: %s -> %s."),
+            Info->Id, *GetKeyDisplayName(OldKey).ToString(), *GetKeyDisplayName(NewKey).ToString());
+    }
+
+    SaveSettings();
+    OnKeyBindingsChanged.Broadcast();
+    return true;
+}
+
+void UDungeonSettingsSubsystem::ResetKeybindingsToDefaults()
+{
+    ApplyDefaultKeybindings();
+    SaveSettings();
+    OnKeyBindingsChanged.Broadcast();
+    UE_LOG(LogDungeonSettings, Log, TEXT("Keybinds reset to defaults: %s"), *DescribeKeybindings());
+}
+
+FString UDungeonSettingsSubsystem::DescribeKeybindings() const
+{
+    FString Summary;
+    for (const FDungeonKeyActionInfo& Info : GetKeyActionTable())
+    {
+        if (!Summary.IsEmpty())
+        {
+            Summary += TEXT(", ");
+        }
+        Summary += FString::Printf(TEXT("%s=%s"), Info.Id, *GetKeyDisplayName(GetKeyForAction(Info.Action)).ToString());
+    }
+    return Summary;
+}
+
+// ---------------------------------------------------------------------------
 // Persistence
 // ---------------------------------------------------------------------------
 
@@ -288,6 +601,7 @@ void UDungeonSettingsSubsystem::LoadSettings()
         bVSync = CachedSettings->bVSync;
         FrameRateLimit = CachedSettings->FrameRateLimit;
         QualityPreset = FMath::Clamp(CachedSettings->QualityPreset, 0, 4);
+        LoadKeybindingsFromSave();
 
         UE_LOG(LogDungeonSettings, Log, TEXT("Settings loaded from slot '%s'."), *SettingsSlotName);
     }
@@ -295,12 +609,14 @@ void UDungeonSettingsSubsystem::LoadSettings()
     {
         // First run: mirror what the engine is already doing so the panel is truthful.
         ReadFromGameUserSettings();
+        ApplyDefaultKeybindings();
         UE_LOG(LogDungeonSettings, Log, TEXT("No settings slot yet; seeded from current engine state."));
     }
 
     ApplyVideo();
     ApplyAudio();
     OnSettingsChanged.Broadcast();
+    OnKeyBindingsChanged.Broadcast();
 }
 
 void UDungeonSettingsSubsystem::SaveSettings()
@@ -324,6 +640,7 @@ void UDungeonSettingsSubsystem::SaveSettings()
     CachedSettings->bVSync = bVSync;
     CachedSettings->FrameRateLimit = FrameRateLimit;
     CachedSettings->QualityPreset = QualityPreset;
+    WriteKeybindingsToSave();
 
     const bool bSaved = UGameplayStatics::SaveGameToSlot(CachedSettings, SettingsSlotName, SettingsUserIndex);
     UE_LOG(LogDungeonSettings, Log, TEXT("Settings save to slot '%s': %s."),
@@ -337,12 +654,14 @@ void UDungeonSettingsSubsystem::ResetToDefaults()
     bVSync = true;
     FrameRateLimit = 0.0f;
     QualityPreset = 2;
+    ApplyDefaultKeybindings();
 
     // Window mode and resolution keep the live values: "default" there is whatever the display is.
     ReadFromGameUserSettings();
 
     ApplyAll();
     SaveSettings();
+    OnKeyBindingsChanged.Broadcast();
 
-    UE_LOG(LogDungeonSettings, Log, TEXT("Settings reset to defaults."));
+    UE_LOG(LogDungeonSettings, Log, TEXT("Settings reset to defaults. Keybinds: %s"), *DescribeKeybindings());
 }

@@ -3,6 +3,8 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "InputCoreTypes.h"
+#include "Settings/DungeonInputAction.h"
 #include "Subsystems/GameInstanceSubsystem.h"
 #include "DungeonSettingsSubsystem.generated.h"
 
@@ -11,6 +13,7 @@ class UDungeonSettingsSaveGame;
 struct FActorsInitializedParams;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FDungeonSettingsChanged);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FDungeonKeyBindingsChanged);
 
 /**
  * Single owner of player settings for the dungeon.
@@ -28,6 +31,9 @@ class DUNGEONCORE_API UDungeonSettingsSubsystem : public UGameInstanceSubsystem
 public:
     virtual void Initialize(FSubsystemCollectionBase& Collection) override;
     virtual void Deinitialize() override;
+
+    /** Convenience accessor for widgets and actors: resolves the game-instance subsystem. */
+    static UDungeonSettingsSubsystem* Get(const UObject* WorldContextObject);
 
     // ---- Master volume -------------------------------------------------
 
@@ -86,6 +92,57 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Dungeon|Settings")
     TArray<FIntPoint> GetAvailableResolutions() const;
 
+    // ---- Keybinds ------------------------------------------------------
+
+    /** Every action the Keybinds popup lists, in display order. */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    TArray<EDungeonInputAction> GetBindableActions() const;
+
+    /** Human-readable action name, e.g. "Follow Selected Monster". */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    FText GetActionLabel(EDungeonInputAction Action) const;
+
+    /** Section header the action is grouped under in the popup (Interface, Monster, Camera, Editing). */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    FText GetActionSection(EDungeonInputAction Action) const;
+
+    /** Current key bound to the action (the default key when the player never changed it). */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    FKey GetKeyForAction(EDungeonInputAction Action) const;
+
+    /** Factory key for the action, as shipped. */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    FKey GetDefaultKeyForAction(EDungeonInputAction Action) const;
+
+    /** Key name ready for the popup, e.g. "Escape", "I", "Left". */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    FText GetKeyDisplayName(FKey Key) const;
+
+    /** True when the action still uses its default key and no other action took it. */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    bool IsDefaultBinding(EDungeonInputAction Action) const;
+
+    /** Returns the action currently bound to Key, optionally excluding one action. */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    bool FindActionForKey(EDungeonInputAction Excluding, FKey Key, EDungeonInputAction& OutAction) const;
+
+    /**
+     * Binds NewKey to Action and saves. When another action already holds NewKey the two swap
+     * keys, so every rebindable action always keeps a distinct key. Esc, mouse buttons and
+     * gamepad buttons are refused (Esc is the popup's cancel key). Returns true when the
+     * binding changed.
+     */
+    UFUNCTION(BlueprintCallable, Category = "Dungeon|Settings|Keybinds")
+    bool RebindAction(EDungeonInputAction Action, FKey NewKey);
+
+    /** Puts every action back on its factory key, saves and notifies listeners. */
+    UFUNCTION(BlueprintCallable, Category = "Dungeon|Settings|Keybinds")
+    void ResetKeybindingsToDefaults();
+
+    /** One-line summary of every binding, for logs and debug output. */
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings|Keybinds")
+    FString DescribeKeybindings() const;
+
     // ---- Bulk operations -----------------------------------------------
 
     /** Pushes every cached value into the engine (video + audio) and notifies listeners. */
@@ -107,6 +164,10 @@ public:
     UPROPERTY(BlueprintAssignable, Category = "Dungeon|Settings")
     FDungeonSettingsChanged OnSettingsChanged;
 
+    /** Fires whenever a key binding changes or keybinds are reset. */
+    UPROPERTY(BlueprintAssignable, Category = "Dungeon|Settings|Keybinds")
+    FDungeonKeyBindingsChanged OnKeyBindingsChanged;
+
 protected:
     /** Applies the master volume to the engine Master sound class in the current world. */
     void ApplyAudio();
@@ -119,6 +180,18 @@ protected:
 
     /** Re-applies audio for each new game world: the audio device is per-world. */
     void HandleWorldInitializedActors(const FActorsInitializedParams& Params);
+
+    /** Puts every action back on its factory key without saving or notifying. */
+    void ApplyDefaultKeybindings();
+
+    /** Binds Action to Key, swapping with whichever action held Key. Reports the swap. */
+    void AssignKey(EDungeonInputAction Action, const FKey& Key, EDungeonInputAction* OutSwappedAction = nullptr);
+
+    /** Rebuilds the live table from the saved map, falling back to defaults for missing entries. */
+    void LoadKeybindingsFromSave();
+
+    /** Copies the live table into the save payload. */
+    void WriteKeybindingsToSave();
 
     /** Runtime mix used to attenuate the Master sound class. Kept referenced so it is not GC'd. */
     UPROPERTY(Transient)
@@ -150,6 +223,10 @@ protected:
 
     UPROPERTY(Transient)
     int32 QualityPreset = 2;
+
+    /** Live bindings: action id (enum name) -> key. Every action always has an entry. */
+    UPROPERTY(Transient)
+    TMap<FName, FKey> Keybindings;
 
     /** Settings save slot name. */
     static const FString SettingsSlotName;

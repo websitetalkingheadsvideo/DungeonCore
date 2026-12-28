@@ -46,4 +46,11 @@ public:
     /** Overall scalability level: 0 Low, 1 Medium, 2 High, 3 Epic, 4 Cinematic. */
     UPROPERTY()
     int32 QualityPreset = 2;
+
+    /**
+     * Player keybinds, action id -> key name (e.g. "ToggleInventory" -> "B").
+     * Actions missing from the map keep their default key, so old saves stay valid.
+     */
+    UPROPERTY()
+    TMap<FName, FName> KeyBindings;
 };
