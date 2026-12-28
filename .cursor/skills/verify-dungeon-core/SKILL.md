@@ -79,6 +79,7 @@ copies stay and the run says where. Never delete those without asking.
 | Dark Cathedral ghosts | `test-ghosts` |
 | Rat Nest, chewed generators | `test-rat-nest` |
 | Monsters standing on rocks | `test-stand-on-rocks` |
+| Clicking the Monster Generator | `test-generator-click` |
 | Placing rules, Will's refusals | `test-place-rules`, `test-label-squares`, `test-will-says` |
 | Mana Reservoir | `test-reservoir` |
 | Entrance and its door, theme lamps | `test-entrance`, `test-entrance-door`, `test-entrance-themes` |

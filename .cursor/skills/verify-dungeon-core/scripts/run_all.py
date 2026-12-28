@@ -46,6 +46,7 @@ GROUPS = [
     (["test-ghosts"], True),
     (["test-rat-nest"], True),
     (["test-stand-on-rocks"], True),
+    (["test-generator-click"], True),
     (["test-place-rules"], True),
     (["test-label-squares"], True),
     (["test-will-says"], True),
