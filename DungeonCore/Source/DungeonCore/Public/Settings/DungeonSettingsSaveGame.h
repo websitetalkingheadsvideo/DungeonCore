@@ -22,6 +22,14 @@ public:
     UPROPERTY()
     float MasterVolume = 1.0f;
 
+    /** 0..1 linear music volume. */
+    UPROPERTY()
+    float MusicVolume = 1.0f;
+
+    /** 0..1 linear sound-effects volume. */
+    UPROPERTY()
+    float EffectsVolume = 1.0f;
+
     /** Whether floating world labels over placed store items are shown. */
     UPROPERTY()
     bool bShowItemLabels = true;

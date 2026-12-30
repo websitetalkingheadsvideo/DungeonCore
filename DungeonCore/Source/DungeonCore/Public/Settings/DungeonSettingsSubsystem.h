@@ -44,6 +44,20 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Dungeon|Settings")
     void SetMasterVolume(const float InVolume);
 
+    // ---- Music and effects volume --------------------------------------
+
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings")
+    float GetMusicVolume() const { return MusicVolume; }
+
+    UFUNCTION(BlueprintCallable, Category = "Dungeon|Settings")
+    void SetMusicVolume(const float InVolume);
+
+    UFUNCTION(BlueprintPure, Category = "Dungeon|Settings")
+    float GetEffectsVolume() const { return EffectsVolume; }
+
+    UFUNCTION(BlueprintCallable, Category = "Dungeon|Settings")
+    void SetEffectsVolume(const float InVolume);
+
     // ---- Item labels ---------------------------------------------------
 
     UFUNCTION(BlueprintPure, Category = "Dungeon|Settings")
@@ -202,6 +216,12 @@ protected:
 
     UPROPERTY(Transient)
     float MasterVolume = 1.0f;
+
+    UPROPERTY(Transient)
+    float MusicVolume = 1.0f;
+
+    UPROPERTY(Transient)
+    float EffectsVolume = 1.0f;
 
     UPROPERTY(Transient)
     bool bShowItemLabels = true;

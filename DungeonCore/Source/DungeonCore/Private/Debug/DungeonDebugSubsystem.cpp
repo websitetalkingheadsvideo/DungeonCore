@@ -9,6 +9,7 @@
 #include "GameFramework/Actor.h"
 #include "Kismet/GameplayStatics.h"
 #include "Map/DungeonMapLibrary.h"
+#include "Meta/DungeonMetaSubsystem.h"
 #include "Run/DungeonTimeSubsystem.h"
 #include "Save/DungeonSaveSubsystem.h"
 #include "TimerManager.h"
@@ -561,6 +562,14 @@ void UDungeonDebugSubsystem::HandleSave(const TArray<FString>& Args, UWorld* Wor
 	const bool bSaved = IDungeonDebugTarget::Execute_DebugSaveSlot(Target, Slot);
 	const UDungeonSaveSubsystem* Saves = GetGameInstance()->GetSubsystem<UDungeonSaveSubsystem>();
 
+	if (bSaved)
+	{
+		if (UDungeonMetaSubsystem* Meta = World->GetSubsystem<UDungeonMetaSubsystem>())
+		{
+			Meta->SaveMeta(Slot);
+		}
+	}
+
 	if (bSaved && Saves != nullptr)
 	{
 		Ar.Logf(TEXT("Saved slot %d: %s"), Slot, *Saves->GetSlotSummary(Slot));
@@ -600,6 +609,11 @@ void UDungeonDebugSubsystem::HandleLoad(const TArray<FString>& Args, UWorld* Wor
 		Ar.Logf(ELogVerbosity::Warning, TEXT("Slot %d was not loaded: it is from an older version of the game or unreadable."), Slot);
 
 		return;
+	}
+
+	if (UDungeonMetaSubsystem* Meta = World->GetSubsystem<UDungeonMetaSubsystem>())
+	{
+		Meta->LoadMeta(Slot);
 	}
 
 	Ar.Logf(TEXT("Loaded slot %d: %s"), Slot, *Saves->GetSlotSummary(Slot));

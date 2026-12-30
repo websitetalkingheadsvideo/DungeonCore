@@ -166,6 +166,20 @@ void UDungeonSettingsSubsystem::SetMasterVolume(const float InVolume)
     OnSettingsChanged.Broadcast();
 }
 
+void UDungeonSettingsSubsystem::SetMusicVolume(const float InVolume)
+{
+    MusicVolume = FMath::Clamp(InVolume, 0.0f, 1.0f);
+    SaveSettings();
+    OnSettingsChanged.Broadcast();
+}
+
+void UDungeonSettingsSubsystem::SetEffectsVolume(const float InVolume)
+{
+    EffectsVolume = FMath::Clamp(InVolume, 0.0f, 1.0f);
+    SaveSettings();
+    OnSettingsChanged.Broadcast();
+}
+
 void UDungeonSettingsSubsystem::ApplyAudio()
 {
     if (!RuntimeSoundMix)
@@ -594,6 +608,8 @@ void UDungeonSettingsSubsystem::LoadSettings()
     if (CachedSettings)
     {
         MasterVolume = FMath::Clamp(CachedSettings->MasterVolume, 0.0f, 1.0f);
+        MusicVolume = FMath::Clamp(CachedSettings->MusicVolume, 0.0f, 1.0f);
+        EffectsVolume = FMath::Clamp(CachedSettings->EffectsVolume, 0.0f, 1.0f);
         bShowItemLabels = CachedSettings->bShowItemLabels;
         WindowModeIndex = FMath::Clamp(CachedSettings->WindowModeIndex, 0, 2);
         ResolutionX = CachedSettings->ResolutionX;
@@ -633,6 +649,8 @@ void UDungeonSettingsSubsystem::SaveSettings()
     }
 
     CachedSettings->MasterVolume = MasterVolume;
+    CachedSettings->MusicVolume = MusicVolume;
+    CachedSettings->EffectsVolume = EffectsVolume;
     CachedSettings->bShowItemLabels = bShowItemLabels;
     CachedSettings->WindowModeIndex = WindowModeIndex;
     CachedSettings->ResolutionX = ResolutionX;
@@ -650,6 +668,8 @@ void UDungeonSettingsSubsystem::SaveSettings()
 void UDungeonSettingsSubsystem::ResetToDefaults()
 {
     MasterVolume = 1.0f;
+    MusicVolume = 1.0f;
+    EffectsVolume = 1.0f;
     bShowItemLabels = true;
     bVSync = true;
     FrameRateLimit = 0.0f;

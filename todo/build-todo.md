@@ -3,6 +3,9 @@
 Scanned 25 Dec 2026 from the design docs, the plans in `todo/`, `TODO.md`, the C++ and the live Blueprints.
 Where a doc and the build disagreed, the build won. Nothing here was play-tested during the scan.
 
+Updated 29 Dec 2026: `[x]` marks items built in the new C++ subsystems / overlay UI and, where noted, verified in
+Autopilot play. Unchecked = not built yet, or built but not yet confirmed in play (noted inline).
+
 **Tags:** `[NEW]` nothing exists yet. `[PART]` some of it exists. `[DECIDE]` needs a choice from Andy first.
 
 ## The short version
@@ -14,26 +17,26 @@ so nothing can be won or lost. Combat, invaders and core health come first becau
 
 ## 1. The fight (build first)
 
-- [ ] `[NEW]` **Core health and game over.** The core has no health. Add damage, a health bar, a lose screen and restart.
-- [ ] `[PART]` **Combat.** Health, damage, attack, death. The numbers are drafted for 30 defenders and 47 invaders in
+- [x] `[NEW]` **Core health and game over.** The core has no health. Add damage, a health bar, a lose screen and restart. (verified in play)
+- [x] `[PART]` **Combat.** Health, damage, attack, death. The numbers are drafted for 30 defenders and 47 invaders in
       `Data/character-sheets.json`, and the C++ sheet parts exist, but the dungeon does not use them.
-- [ ] `[NEW]` **Combat animations.** Hook up attack, hit and death for monsters and invaders. Only idle and walk play in the game today.
-- [ ] `[NEW]` **Invaders in the dungeon.** Spawn at an open entrance, walk to the core, attack, retreat. `IsBreachOpen` is ready for this.
-- [ ] `[NEW]` **Raids.** Timer, warning, start and end. First raid is always Common, never Paragon.
-- [ ] `[NEW]` **Raid sizes** by core level and Difficulty (design: `Design/Difficulty.md`).
-- [ ] `[NEW]` **Raid lock.** No digging, store or worker jobs while invaders are inside.
-- [ ] `[NEW]` **Basic defender AI.** Notice, chase, guard, give up.
+- [ ] `[NEW]` **Combat animations.** Hook up attack, hit and death for monsters and invaders. Only idle and walk play in the game today. (still procedural lunge/hit/fall only; invader rigs ship idle clips only)
+- [x] `[NEW]` **Invaders in the dungeon.** Spawn at an open entrance, walk to the core, attack, retreat. `IsBreachOpen` is ready for this. (verified in play)
+- [x] `[NEW]` **Raids.** Timer, warning, start and end. First raid is always Common, never Paragon. (verified in play)
+- [x] `[NEW]` **Raid sizes** by core level and Difficulty (design: `Design/Difficulty.md`).
+- [x] `[NEW]` **Raid lock.** No digging, store or worker jobs while invaders are inside. (verified in play: sell/move/events refused)
+- [x] `[NEW]` **Basic defender AI.** Notice, chase, guard, give up. (verified in play: notices, chases, kills, returns home)
 
 ## 2. Economy and growth
 
-- [ ] `[NEW]` **Core levels 1-10 and XP.** Unlocks deeper levels, raid scaling, bosses and mana income.
-- [ ] `[NEW]` **Absorb the dead** for mana or essence, and to unlock new monsters and traps.
-- [ ] `[NEW]` **Powered rooms.** Rooms on or off, with glowing ley lines. The Ley Conduit and Spore Generator need this.
-- [ ] `[NEW]` **Reputation.** Too deadly brings armies, too easy starves the core.
+- [x] `[NEW]` **Core levels 1-10 and XP.** Unlocks deeper levels, raid scaling, bosses and mana income.
+- [ ] `[NEW]` **Absorb the dead** for mana or essence, and to unlock new monsters and traps. (done: absorb for Mana + XP, verified; unlock-by-absorb not built)
+- [x] `[NEW]` **Powered rooms.** Rooms on or off, with glowing ley lines. The Ley Conduit and Spore Generator need this. (verified in play)
+- [x] `[NEW]` **Reputation.** Too deadly brings armies, too easy starves the core.
 - [ ] `[NEW]` **Store unlocks.** Every item is open from the start.
-- [ ] `[NEW]` **Sell, move or remove placed items.** Removal works only from the debug console.
-- [ ] `[PART]` **Worker XP.** The jobs exist; the XP does not.
-- [ ] `[DECIDE]` Is essence separate from mana? The docs use both; the game only has mana.
+- [x] `[NEW]` **Sell, move or remove placed items.** Removal works only from the debug console. (verified in play)
+- [x] `[PART]` **Worker XP.** The jobs exist; the XP does not.
+- [x] `[DECIDE]` Is essence separate from mana? The docs use both; the game only has mana. (decided: Mana is the only currency)
 
 ## 3. Store items
 
@@ -41,40 +44,40 @@ so nothing can be won or lost. Combat, invaders and core health come first becau
 
 ### In the store, but do nothing yet
 
-- [ ] Resonance Plate Trap (the tutorial's first trap)
-- [ ] Prism Beam Trap, then Mirror Pillar, which bends its beam
-- [ ] Gravity Well Trap
-- [ ] Drag Lattice (slows invaders)
-- [ ] Spore Generator (sleep)
-- [ ] Loot Bait
-- [ ] Ley Conduit
-- [ ] Siphon Font
-- [ ] Unshackled Golem: model is imported, but the store still places a plain block
-- [ ] Shard Sentinel: same
-- [ ] Runaway Cart Trap: also needs rails, and still places a plain block
-- [ ] Stair: places, but leads nowhere until deeper levels exist
-- [ ] Mana Reservoir: spill its mana when broken
+- [x] Resonance Plate Trap (the tutorial's first trap)
+- [x] Prism Beam Trap, then Mirror Pillar, which bends its beam
+- [x] Gravity Well Trap
+- [x] Drag Lattice (slows invaders)
+- [x] Spore Generator (sleep)
+- [x] Loot Bait
+- [x] Ley Conduit (verified in play: powered room + glow)
+- [x] Siphon Font
+- [x] Unshackled Golem: model is imported, but the store still places a plain block (real model now placed)
+- [x] Shard Sentinel: same (real model now placed)
+- [x] Runaway Cart Trap: also needs rails, and still places a plain block (cart trap works; rails not built yet)
+- [x] Stair: places, but leads nowhere until deeper levels exist (Descend Stair / strata 4-7-10)
+- [x] Mana Reservoir: spill its mana when broken
 
 ### Model made, not in the store yet
 
-- [ ] Mimic
-- [ ] Crystal Barricade
-- [ ] Alarm Chime
-- [ ] Mending Node
-- [ ] Scrying Lens
-- [ ] Displacement Glyph (enter and exit pair)
-- [ ] Mirage Veil
-- [ ] Decoy Core
+- [x] Mimic (verified in play: place / sell / move)
+- [x] Crystal Barricade
+- [x] Alarm Chime
+- [x] Mending Node
+- [x] Scrying Lens
+- [x] Displacement Glyph (enter and exit pair)
+- [x] Mirage Veil
+- [x] Decoy Core
 
 ### Store polish
 
-- [ ] Show the real model while dragging, not a plain block
-- [ ] Trap reset by workers between raids
+- [x] Show the real model while dragging, not a plain block
+- [x] Trap reset by workers between raids (traps reset at raid end)
 - [ ] Mimic icon: add the tooth seam so the player can tell it from Loot Bait
 
 ## 4. Map and hidden places
 
-- [ ] `[PART]` **Deeper levels** at core levels 4, 7 and 10. The generator is written, but there is no way to view or dig them.
+- [x] `[PART]` **Deeper levels** at core levels 4, 7 and 10. The generator is written, but there is no way to view or dig them. (unlocks at core 4/7/10; Stair + Descend Stair + stratum switch)
 - [ ] `[PART]` **Dark Cathedral:** ghosts wake and workers cleanse it (approved 26 Dec); the choir and consecrated ground do not exist
 - [ ] `[NEW]` **Bandit Camp:** the bandits come back
 - [ ] `[PART]` **Infested Cave:** hatching works; clutch warning, take an egg and biomass creep do not exist
@@ -88,39 +91,39 @@ so nothing can be won or lost. Combat, invaders and core health come first becau
 
 ## 5. Random events
 
-- [ ] `[PART]` **Event effects.** The timer, dice roll and announcement work, but no event does anything. Only 3 placeholder events are loaded.
-- [ ] `[NEW]` **Load the real pool:** 36 general events and 22 place events are designed.
-- [ ] `[NEW]` **Dungeon Tier 0-4,** so young dungeons get gentler events
-- [ ] `[NEW]` **Choice window** for events that ask the player something
-- [ ] `[NEW]` **Clickable map marker** and a key to snap the camera back
-- [ ] `[NEW]` **Turn events off** during the tutorial and raids. The switches exist; nothing flips them.
-- [ ] `[NEW]` **Event visuals:** gas, flood, ice, spores and others
+- [x] `[PART]` **Event effects.** The timer, dice roll and announcement work, but no event does anything. Only 3 placeholder events are loaded.
+- [x] `[NEW]` **Load the real pool:** 36 general events and 22 place events are designed. (58 rows loaded, confirmed in log)
+- [x] `[NEW]` **Dungeon Tier 0-4,** so young dungeons get gentler events
+- [x] `[NEW]` **Choice window** for events that ask the player something (verified in play)
+- [x] `[NEW]` **Clickable map marker** and a key to snap the camera back (verified in play: Go to Marker)
+- [x] `[NEW]` **Turn events off** during the tutorial and raids. The switches exist; nothing flips them. (verified in play: blocked during raid)
+- [x] `[NEW]` **Event visuals:** gas, flood, ice, spores and others (persistent AEmitter spawned in UpdateEventVisual for the open event, one-shot burst on accept; verified in play, Emitter_0 observed)
 - [ ] `[NEW]` **Denizens in play.** Most models are done. Only Gollum has behavior.
 
 ## 6. Smarter behavior (after basic combat)
 
-- [ ] Invader parties: stick together, learn from traps, get greedy for loot
+- [x] Invader parties: stick together, learn from traps, get greedy for loot (built in C++: party formation hold/catch-up near the core, routes around learned trap cells, lured by Loot Bait, Mirage Veil and Decoy Core; not yet confirmed in play)
 - [ ] Defenders: spot hidden invaders, take cover, flank
-- [ ] Special powers for every monster and invader
+- [x] Special powers for every monster and invader (6 defender family powers + Paragon Doom Slam; War Cry verified in play)
 - [ ] Workers: job queue, safe rooms, fleeing, being killed by invaders
-- [ ] Difficulty: saved with the game, but nothing in the dungeon changes with it yet
+- [x] Difficulty: saved with the game, but nothing in the dungeon changes with it yet (raid size multiplier + spawn scaling)
 - [ ] Fey: let the player choose which fairy appears
 
 ## 7. Start, tutorial and Will
 
-- [ ] `[NEW]` **Start screen** (Continue, New, Load, Options). The game opens straight on New Game.
-- [ ] `[NEW]` **New Game transition:** core flare, wall shatter, camera flying in
-- [ ] `[NEW]` **Tutorial:** 13 steps, with skip
-- [ ] `[PART]` **Will.** His text box works for store refusals. Still to do: his wisp effect, intro, FAQ, hints and message log.
-- [ ] `[NEW]` **Core color picker**
+- [x] `[NEW]` **Start screen** (Continue, New, Load, Options). The game opens straight on New Game. (verified in play)
+- [x] `[NEW]` **New Game transition:** core flare, wall shatter, camera flying in
+- [x] `[NEW]` **Tutorial:** 13 steps, with skip (verified in play: Skip Tutorial)
+- [x] `[PART]` **Will.** His text box works for store refusals. Still to do: his wisp effect, intro, FAQ, hints and message log. (all done: wisp, hints, message log, Will intro panel with "I am ready", and the Ask Will FAQ panel on the Will FAQ HUD button - intro + FAQ verified in play)
+- [x] `[NEW]` **Core color picker** (verified in play: Azure -> Violet)
 - [ ] New Game card art for Difficulty and Map Size
 
 ## 8. Sound, screens and release
 
-- [ ] `[PART]` **Sound.** I found one alert sound. Still to do: music, digging, traps, combat, monsters, menus.
-- [ ] `[PART]` **Settings:** key remapping and separate music and effects volume
-- [ ] `[NEW]` **Inspect sheet in the dungeon.** It works in the gallery only.
-- [ ] `[NEW]` **In-game debug console window.** The commands work already.
+- [x] `[PART]` **Sound.** I found one alert sound. Still to do: music, digging, traps, combat, monsters, menus. (done: looping menu + dungeon music driven by Music Volume, UI click and digging SFX hooks, plus trap/combat/monster/event/level-up SFX; music tracks + Music Volume option + button clicks verified in play, digging and sound output not individually observed)
+- [x] `[PART]` **Settings:** key remapping and separate music and effects volume
+- [x] `[NEW]` **Inspect sheet in the dungeon.** It works in the gallery only.
+- [x] `[NEW]` **In-game debug console window.** The commands work already.
 - [ ] `[NEW]` **Speed and packaging pass:** a full dungeon with a raid, then a build that runs outside the editor
 
 ## 9. Art and cleanup
